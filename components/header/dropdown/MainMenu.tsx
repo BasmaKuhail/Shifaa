@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Dispatch } from "react";
 import { useRouter } from "next/router";
+import { useTheme } from "next-themes";
+import { Contrast } from "lucide-react";
 
 import AttachmentProfileIcon from "@/components/AttachmentProfileIcon";
 import profile from "@/public/icons/profile/profile.svg";
@@ -25,6 +27,7 @@ type Props = {
 
 export default function MainMenu({ user, setIsSettingsOpen }: Props) {
   const router = useRouter();
+  const { theme, setTheme } = useTheme();
 
   const dropDownItems = [
     {
@@ -145,6 +148,24 @@ export default function MainMenu({ user, setIsSettingsOpen }: Props) {
             <p className="text-sm text-black-500">{user.email}</p>
           </div>
         </div>
+      </div>
+      <div className="flex items-center justify-between gap-4 px-6 pt-5">
+        <label htmlFor="profile-theme" className="flex items-center gap-4 text-sm font-[500]">
+          <Contrast size={24} aria-hidden="true" />
+          المظهر
+        </label>
+        <select
+          id="profile-theme"
+          aria-label="المظهر"
+          className="rounded-sm border border-black-200 bg-white p-2 text-sm text-black-600"
+          value={theme ?? "system"}
+          disabled={!theme}
+          onChange={(event) => setTheme(event.target.value)}
+        >
+          <option value="system">تلقائي (حسب الجهاز)</option>
+          <option value="light">فاتح</option>
+          <option value="dark">داكن</option>
+        </select>
       </div>
       <div className="flex flex-col gap-2 pt-5">
         {itemsToShow.map((item, index) => (
