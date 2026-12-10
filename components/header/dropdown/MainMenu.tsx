@@ -1,19 +1,19 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import { Dispatch } from "react";
 import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 import { Contrast } from "lucide-react";
 
 import AttachmentProfileIcon from "@/components/AttachmentProfileIcon";
-import profile from "@/public/icons/profile/profile.svg";
-import logout from "@/public/icons/profile/logout.svg";
-import medication from "@/public/icons/profile/medication.svg";
-import settings from "@/public/icons/profile/settings.svg";
-import switchTo from "@/public/icons/profile/switch.svg";
-import createPharm from "@/public/icons/profile/createPharm.svg";
-import invitaions from "@/public/icons/invitations.svg"
-import ArrowRight from "@/public/icons/profile/arrowRight.svg";
-import joinPharm from "@/public/icons/profile/joinPharm.svg";
+import profile from "@/public/icons/profile/profile";
+import logout from "@/public/icons/profile/logout";
+import medication from "@/public/icons/profile/medication";
+import settings from "@/public/icons/profile/settings";
+import switchTo from "@/public/icons/profile/switch";
+import createPharm from "@/public/icons/profile/createPharm";
+import invitaions from "@/public/icons/invitations"
+import ArrowRight from "@/public/icons/profile/arrowRight";
+import joinPharm from "@/public/icons/profile/joinPharm";
 
 import { logout as logoutService } from "@/services/auth";
 import { User } from "@/types/UserType";

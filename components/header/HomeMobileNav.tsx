@@ -1,6 +1,7 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
+import { StaticImageData } from "next/image";
 import ProNotCont from "./ProfileNotification/ProfileNotificationsContainer";
-import x from "@/public/icons/header/x.svg"
+import x from "@/public/icons/header/x"
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useContext } from "react";

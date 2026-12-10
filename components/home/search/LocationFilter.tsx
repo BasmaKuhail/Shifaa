@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 
-import filterArrowDown from "@/public/icons/filterArrowDown.svg";
+import filterArrowDown from "@/public/icons/filterArrowDown";
 import { showAlert } from "@/components/alerts/AlertContainer";
 import { getRegions, getSubRegions } from "@/services/regions";
 import { Region } from "@/types/RegionType";

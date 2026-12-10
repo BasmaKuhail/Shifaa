@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useState } from "react";
 import DropDownMenu from "./DropDownMenu";
-import Image from "next/image";
-import filterArrowDown from "@/public/icons/filterArrowDown.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import filterArrowDown from "@/public/icons/filterArrowDown"
 import MinimumDistanceSlider from "./PriceSlider";
 
 

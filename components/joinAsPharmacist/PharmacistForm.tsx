@@ -4,8 +4,8 @@ import { UserContext } from "@/contexts/UserContext";
 import { validateInput } from "@/utils/ValidateInput";
 import Link from "next/link";
 
-import Image from "next/image";
-import arrowL from "@/public/icons/switchToPharmacist/arrowL.svg";
+import { IconImage as Image } from "@/components/home/Icon";
+import arrowL from "@/public/icons/switchToPharmacist/arrowL";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext"
 
 

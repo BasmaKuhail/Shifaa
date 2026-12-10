@@ -1,6 +1,6 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import Card from "../PharmacyInfo/CardContainer";
-import search from "@/public/icons/search.svg"
+import search from "@/public/icons/search"
 import Row from "../PharmacyInfo/pharmacistsTable/Row";
 import StatusHolder from "../MedicineRequests/StatusHolder";
 import Sent from "@/public/icons/invitations/sent";

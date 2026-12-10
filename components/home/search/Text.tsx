@@ -1,6 +1,6 @@
-import heartBeat from "@/public/icons/heartBeat.svg"
+import heartBeat from "@/public/icons/heartBeat"
 
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import HeaderText from "../HeaderText";
 import SubHeader from "../SubHeader";
 

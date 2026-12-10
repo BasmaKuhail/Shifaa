@@ -1,5 +1,5 @@
-import Image from "next/image";
-import plus from "@/public/icons/about/plus.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import plus from "@/public/icons/about/plus"
 import { useState } from "react";
 import { motion } from "framer-motion";
 export default function Quastion({question}:{question:{id:number, question:string, answer:string}}){

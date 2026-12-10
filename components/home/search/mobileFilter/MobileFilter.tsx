@@ -1,5 +1,6 @@
-import Image, { StaticImageData } from "next/image";
-import x from "@/public/icons/header/x.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import { StaticImageData } from "next/image";
+import x from "@/public/icons/header/x"
 import Box from "./FilterItemBox";
 import { Dispatch, SetStateAction } from "react";
 import MinimumDistanceSlider from "../PriceSlider";

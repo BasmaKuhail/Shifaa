@@ -1,5 +1,5 @@
-import arrowHeadR from "@/public/icons/switchToPharmacist/arrowHeadR.svg"
-import Image from "next/image"
+import arrowHeadR from "@/public/icons/switchToPharmacist/arrowHeadR"
+import { IconImage as Image } from "@/components/home/Icon";
 import Link from "next/link"
 import { useRouter } from "next/router"
 

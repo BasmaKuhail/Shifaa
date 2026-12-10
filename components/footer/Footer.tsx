@@ -1,14 +1,14 @@
-import logo from "@/public/icons/logo.svg";
-import Image from "next/image";
+import logo from "@/public/icons/logo";
+import { IconImage as Image } from "@/components/home/Icon";
 
 import Link from "next/link";
 
-import phone from "@/public/icons/footer/phone.svg"
-import msg from "@/public/icons/footer/message.svg"
+import phone from "@/public/icons/footer/phone"
+import msg from "@/public/icons/footer/message"
 
-import instegram from "@/public/icons/footer/instegram.svg"
-import facebook from "@/public/icons/footer/facebook.svg"
-import linkedin from "@/public/icons/footer/linkedin.svg"
+import instegram from "@/public/icons/footer/instegram"
+import facebook from "@/public/icons/footer/facebook"
+import linkedin from "@/public/icons/footer/linkedin"
 import Arrow from "@/public/icons/pharmacies/arrowHeadR";
 import ArrowRight from "@/public/icons/error/arrowRight";
 

@@ -1,9 +1,9 @@
-import { StaticImageData } from "next/image";
+import type { ImageSource } from "@/components/home/Icon";
 import Icon from "../home/Icon";
 
 export type ContactCardItem = {
     id?: number;
-    icon: StaticImageData;
+    icon: ImageSource;
     title: string;
     text?: string;
     mobileRow?:boolean

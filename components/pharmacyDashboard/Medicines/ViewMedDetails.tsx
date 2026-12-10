@@ -13,7 +13,7 @@ import {
   Medicine,
 } from "@/services/medication";
 import { showAlert } from "@/components/alerts/AlertContainer";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import ArrowRight from "@/public/icons/error/arrowRight";
 import { getDosageFormImage } from "@/config/medicationFormImages";
 import DeleteMedPopup from "./DeletePopup";

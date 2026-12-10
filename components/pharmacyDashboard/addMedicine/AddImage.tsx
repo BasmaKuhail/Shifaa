@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 
-import chooseImageIcon from "@/public/icons/pharmInfo/chooseImg.svg";
+import chooseImageIcon from "@/public/icons/pharmInfo/chooseImg";
 
 const acceptedImageTypes = ".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg";
 

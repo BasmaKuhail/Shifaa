@@ -1,6 +1,6 @@
-import Image from "next/image";
-import logo from "@/public/icons/logo.svg";
-import menu from "@/public/icons/header/burgerMenu.svg";
+import { IconImage as Image } from "@/components/home/Icon";
+import logo from "@/public/icons/logo";
+import menu from "@/public/icons/header/burgerMenu";
 import { useContext, useState } from "react";
 import HomeNav from "./HomeMobileNav";
 import profile from "@/public/icons/profile.jpg"

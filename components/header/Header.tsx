@@ -1,7 +1,7 @@
 import IconHolder from "./IconHolder";
 
-import loggout from "@/public/icons/profile/logout.svg"
-import languge from "@/public/icons/languge.svg"
+import loggout from "@/public/icons/profile/logout"
+import languge from "@/public/icons/languge"
 import ProNotCont from "./ProfileNotification/ProfileNotificationsContainer";
 import { useContext } from "react";
 import { UserContext } from "@/contexts/UserContext";

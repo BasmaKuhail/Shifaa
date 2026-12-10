@@ -1,5 +1,5 @@
-import Image from "next/image"
-import x from "@/public/icons/dashboard/x.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import x from "@/public/icons/dashboard/x"
 import { ReactNode, useContext, useState } from "react";
 import { UserContext } from "@/contexts/UserContext";
 import ProNotContSkeleton from "../header/ProfileNotification/ProNotContSkeleton";
@@ -7,7 +7,7 @@ import ProNotCont from "../header/ProfileNotification/ProfileNotificationsContai
 import Profile from "../header/Profile";
 import HeaderDeopDown from "@/components/header/dropdown/DropDown"
 import ProfileIconContainer from "../header/ProfileIconContainer";
-import downArrow from "@/public/icons/profile/downArrowHead.svg"
+import downArrow from "@/public/icons/profile/downArrowHead"
 
 type mobileNavProps ={
     children:ReactNode,

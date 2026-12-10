@@ -1,11 +1,11 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image, type ImageSource } from "@/components/home/Icon";
 import UserIcon from "@/public/icons/editProfile/user";
 
 type ProfileIconProps = {
   imageUrl: string | null;
   width: number;
   isCircle?: boolean;
-  fallbackImage?: StaticImageData;
+  fallbackImage?: ImageSource;
 };
 
 export default function ProfileIcon({
