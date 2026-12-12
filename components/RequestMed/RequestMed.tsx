@@ -52,7 +52,6 @@ const handleSubmit = async () => {
             region_id: regionId ? Number(regionId) : undefined,
             sub_regions_id: subRegionId ? Number(subRegionId) : undefined,
         });
-
         showAlert({
             title: "نجح",
             type: "Success",

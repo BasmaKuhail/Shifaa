@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export default function Regions({isRequired=true, regionId, setRegionId, subRegionId, setSubRegionId}: {isRequired?:boolean, regionId?: string, setRegionId: (id: string | undefined) => void, subRegionId?: string, setSubRegionId: (id: string | undefined) => void}) {
     const [regions, setRegions] = useState<Region[]>([]);
     const [subRegions, setSubRegions] = useState<Region[]>([]);
-    const [subRegionsLoading, setSubRegionsLoading] = useState(false);
+    const [subRegionsLoading, setSubRegionsLoading] = useState(Boolean(regionId));
 
     useEffect(() => {
         void getRegions().then(setRegions).catch((error) => {
@@ -15,30 +15,31 @@ export default function Regions({isRequired=true, regionId, setRegionId, subRegi
 
     useEffect(() => {
         if (!regionId) {
-            setSubRegions([]);
             return;
         }
-        setSubRegionsLoading(true);
+        // Ignore a previous region's response if the selection changes while loading.
+        let active = true;
         void getSubRegions(Number(regionId))
-            .then(setSubRegions)
+            .then((regions) => {
+                if (active) setSubRegions(regions);
+            })
             .catch((error) => console.error("Failed to load sub-regions", error))
-            .finally(() => setSubRegionsLoading(false));
+            .finally(() => {
+                if (active) setSubRegionsLoading(false);
+            });
+        return () => { active = false; };
     }, [regionId]);
 
-    const handleRegionChange = async (regionId: string) => {
-        setRegionId(regionId);
+    const handleRegionChange = (regionId: string) => {
+        // A sub-region belongs to its previous parent, so clear it on region changes.
+        setRegionId(regionId || undefined);
+        setSubRegionId(undefined);
         setSubRegions([]);
-        if (!regionId) return;
-
-        try {
-            setSubRegionsLoading(true);
-            setSubRegions(await getSubRegions(Number(regionId)));
-        } catch (error) {
-            console.error("Failed to load sub-regions", error);
-        } finally {
-            setSubRegionsLoading(false);
-            }
-        };
+        setSubRegionsLoading(Boolean(regionId));
+    };
+    const handleSubRegionChange = (sub_id:string) => {
+        setSubRegionId(sub_id || undefined);
+    }
     return (
         <>
             <div className="flex flex-col gap-2" dir="rtl">
@@ -49,7 +50,7 @@ export default function Regions({isRequired=true, regionId, setRegionId, subRegi
                 </nav>
                 <select
                     value={regionId || ""}
-                    onChange={(event) => void handleRegionChange(event.target.value)}
+                    onChange={(event) => handleRegionChange(event.target.value)}
                     className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                 >
                     <option value="">{!regions ? "جاري التحميل..." : "اختر المنطقة الرئيسية"}</option>
@@ -64,7 +65,7 @@ export default function Regions({isRequired=true, regionId, setRegionId, subRegi
                 </nav>
                     <select
                         value={subRegionId || ""}
-                        onChange={(event) => setSubRegionId(event.target.value)}
+                        onChange={(event) => handleSubRegionChange(event.target.value)}
                         disabled={!regionId || subRegionsLoading}
                         className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
                     >
