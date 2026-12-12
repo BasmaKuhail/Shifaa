@@ -11,7 +11,7 @@ export default function NavItem({ icon: Icon, label, link }: NavItemProps){
         <div 
             className={
                 `w-full flex flex-row gap-3 p-2 text-21px items-center
-                rounded-[5px] text-black-1000 
+                rounded-[5px] text-black-600
                 cursor-pointer 
                 border-r-2 border-transparent
                 hover:bg-blue-100 

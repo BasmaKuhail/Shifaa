@@ -1,6 +1,7 @@
-import Image, { StaticImageData } from "next/image"
-import pharm from "@/public/icons/pharmacies/pharm.svg"
-import loc from "@/public/icons/pharmacies/loc.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import { StaticImageData } from "next/image";
+import pharm from "@/public/icons/pharmacies/pharm"
+import loc from "@/public/icons/pharmacies/loc"
 import { getDosageFormImage } from "@/config/medicationFormImages"
 import { useRouter } from "next/router"
 type medCardProps ={

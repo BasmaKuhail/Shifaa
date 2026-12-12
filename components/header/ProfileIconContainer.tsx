@@ -1,8 +1,9 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
+import { StaticImageData } from "next/image";
 import UserIcon from "@/public/icons/editProfile/user";
-import User from "@/public/icons/users/user.svg";
-import admin from "@/public/icons/users/admin.svg";
-import pharm from "@/public/icons/users/pharm.svg";
+import User from "@/public/icons/users/user";
+import admin from "@/public/icons/users/admin";
+import pharm from "@/public/icons/users/pharm";
 import { useContext } from "react";
 import { UserContext } from "@/contexts/UserContext";
 type ProfileIconProps = {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
-import notification from "@/public/icons/notifications.svg";
+import notification from "@/public/icons/notifications";
 import IconHolder from "../IconHolder";
 import NotificationsDropDown from "../NotificationsDropDown";
 import Profile from "../Profile";

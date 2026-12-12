@@ -1,4 +1,4 @@
-import Image, { StaticImageData } from "next/image";
+import type { ImageSource } from "@/components/home/Icon";
 import { useRouter } from "next/router";
 
 import Icon from "../Icon"
@@ -7,7 +7,7 @@ import ArrowRight from "@/public/icons/error/arrowRight";
 
 
 type sectionProps = {
-    icon: StaticImageData,
+    icon: ImageSource,
     header:string,
     text: string,
     link: string

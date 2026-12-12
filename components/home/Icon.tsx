@@ -1,7 +1,20 @@
-import Image, { StaticImageData } from "next/image";
+import NextImage, { type ImageProps, type StaticImageData } from "next/image";
+import type { ComponentType, SVGProps } from "react";
+
+export type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
+export type ImageSource = string | StaticImageData | SvgIcon;
+
+export function IconImage({ src, alt, width, height, className, style, onClick, ...props }: Omit<ImageProps, "src"> & { src: ImageSource }) {
+    if (typeof src !== "function") {
+        return <NextImage src={src} alt={alt} width={width} height={height} className={className} style={style} onClick={onClick} {...props} />;
+    }
+
+    const Svg = src;
+    return <Svg {...(width != null ? { width } : {})} {...(height != null ? { height } : {})} className={className} style={width && !height ? { height: "auto", ...style } : style} onClick={onClick as SVGProps<SVGSVGElement>["onClick"]} role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={!alt || undefined} />;
+}
 
 type iconProps = {
-    icon: StaticImageData,
+    icon: ImageSource,
     width: number,
     className?: string,
 }
@@ -21,7 +34,7 @@ export default function Icon ({icon, width, className = ""}:iconProps){
                 text-white
                 ${className}`}
         >
-            <Image src={icon} alt="Icon" width={width}/>
+            <IconImage src={icon} alt="Icon" width={width}/>
         </div>
     )
 }

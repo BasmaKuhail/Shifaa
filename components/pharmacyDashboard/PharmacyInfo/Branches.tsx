@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Btn from "./Btn";
 import Card from "./CardContainer";
-import editIcon from "@/public/icons/editProfile/edit.svg"
+import editIcon from "@/public/icons/editProfile/edit"
 
 export default function Branches(){
     const selectedStyle = "flex p-2 bg-blue-1000 rounded-[12px] text-white text-inpt font-semibold text-center items-center justify-center"

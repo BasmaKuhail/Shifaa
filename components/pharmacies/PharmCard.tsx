@@ -1,15 +1,16 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
+import type { ImageSource } from "@/components/home/Icon";
 import { useRouter } from "next/router";
 
 import pharm from "@/public/images/pharm-info/deafultPharm.png";
-import location from "@/public/icons/pharmacy-card/location.svg";
-import contact from "@/public/icons/pharmacy-card/contact.svg";
-import verified from "@/public/icons/pharmacies/verified.svg";
+import location from "@/public/icons/pharmacy-card/location";
+import contact from "@/public/icons/pharmacy-card/contact";
+import verified from "@/public/icons/pharmacies/verified";
 
 import { PharmacyApiResponse } from "@/services/pharmacy";
 
 type BtnProps = {
-    image?: StaticImageData;
+    image?: ImageSource;
     text: string;
 };
 

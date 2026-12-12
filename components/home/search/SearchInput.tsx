@@ -1,8 +1,7 @@
-import search from "@/public/icons/search.svg"
-import fillter from "@/public/icons/fillterBlue.svg"
-import arrow from "@/public/icons/arrowLeft.svg"
+import search from "@/public/icons/search"
+import fillter from "@/public/icons/fillterBlue"
 
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import GradientBtn from "../GradiantBtn";
 import { useState } from "react";
 import MobileFilter from "./mobileFilter/MobileFilter";
@@ -136,7 +135,7 @@ export default function SearchInput({
                         onClick={handleSearchClick} px={10} rounded="30"/>
                 </div>
                 <div className="block lg:hidden md:hidden h-[90%]">
-                    <GradientBtn image={arrow} onClick={handleSearchClick} px={5} rounded="30"/>
+                    <GradientBtn image onClick={handleSearchClick} px={5} rounded="30"/>
                 </div>
             </div>
             

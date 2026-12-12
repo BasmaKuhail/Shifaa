@@ -1,7 +1,7 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image, type ImageSource } from "@/components/home/Icon";
 
 type IconHolderProps = {
-    icon: StaticImageData;
+    icon: ImageSource;
     isNotification?: boolean;
     width: number;
     height: number;

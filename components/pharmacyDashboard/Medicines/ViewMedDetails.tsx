@@ -13,7 +13,7 @@ import {
   Medicine,
 } from "@/services/medication";
 import { showAlert } from "@/components/alerts/AlertContainer";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import ArrowRight from "@/public/icons/error/arrowRight";
 import { getDosageFormImage } from "@/config/medicationFormImages";
 import DeleteMedPopup from "./DeletePopup";
@@ -166,7 +166,7 @@ export default function MedDetails() {
       className="mb-40 mt-13 flex w-full flex-col gap-10"
     >
       <div className="flex flex-row items-center gap-5 cursor-pointer ">
-        <div onClick={() => router.push("/pharmacy-dashboard/my-medicines")}><ArrowRight className="text-black hover:text-blue-1000" /></div>
+          <div onClick={() => router.push("/pharmacy-dashboard/my-medicines")}><ArrowRight className="text-black-600 hover:text-blue-1000" /></div>
         
         <h1 className="text-27px font-semibold">
           بيانات الدواء

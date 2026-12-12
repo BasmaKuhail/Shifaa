@@ -1,10 +1,10 @@
-import aidKit from "@/public/icons/aidKit.svg"
-import blog from "@/public/icons/blog.svg"
-import contact from "@/public/icons/contact.svg"
+import aidKit from "@/public/icons/aidKit"
+import blog from "@/public/icons/blog"
+import contact from "@/public/icons/contact"
 
-import med from "@/public/icons/med.svg"
-import brain from "@/public/icons/brain.svg"
-import time from "@/public/icons/time.svg"
+import med from "@/public/icons/med"
+import brain from "@/public/icons/brain"
+import time from "@/public/icons/time"
 
 
 export const services =[

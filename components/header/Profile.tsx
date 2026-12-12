@@ -1,7 +1,7 @@
 import { User } from "@/types/UserType";
 import AttachmentProfileIcon from "../AttachmentProfileIcon";
-import Image from "next/image";
-import downArrow from "@/public/icons/profile/downArrowHead.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import downArrow from "@/public/icons/profile/downArrowHead"
 import ProfileIconContainer from "./ProfileIconContainer";
 type ProfileProps = {
     user : User

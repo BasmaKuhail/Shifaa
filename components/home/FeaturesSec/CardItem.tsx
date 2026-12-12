@@ -1,10 +1,10 @@
-import { StaticImageData } from "next/image"
+import type { ImageSource } from "@/components/home/Icon"
 import Icon from "../Icon"
 
 import { motion , Variants  } from "framer-motion";
 
 type itemProps = {
-    logo:StaticImageData,
+    logo:ImageSource,
     text:string
 }
 

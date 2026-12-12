@@ -76,9 +76,41 @@ module.exports = {
             "21px": "1.3125rem", //21px
             "27px":"1.688rem", //title mobile
         },
+        // Surface and text colors follow the active theme; brand colors stay unchanged.
         backgroundColor: {
-            lightBlue: "#BDD6E1",
-            white: "#FFFFFF",
+            white: "var(--surface)",
+            lightBlue: "var(--surface-light-blue)",
+            blue: {
+              50: "var(--surface)",
+              70: "var(--surface-subtle)",
+              100: "var(--surface-blue)",
+            },
+            black: {
+              10: "var(--surface-muted)",
+              50: "var(--surface-border)",
+              100: "var(--surface-muted)",
+              200: "var(--surface-border-strong)",
+            },
+        },
+        textColor: {
+            black: {
+              400: "var(--text-muted)",
+              500: "var(--text-muted)",
+              600: "var(--foreground)",
+              700: "var(--text-strong)",
+            },
+            blue: {
+              600: "var(--text-blue-deep)",
+              800: "var(--text-blue-deep)",
+              900: "var(--text-blue)",
+              1100: "var(--text-blue-deep)",
+            },
+        },
+        borderColor: {
+            black: {
+              50: "var(--surface-border)",
+              200: "var(--surface-border-strong)",
+            },
         },
         borderRadius: {
             'sm': '5px',

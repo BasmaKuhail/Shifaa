@@ -3,9 +3,9 @@ import Card from "../PharmacyInfo/CardContainer";
 import PetrolBtn from "../PharmacyInfo/invitePopup/PetrolBtn";
 import { useContext, useEffect, useRef, useState } from "react";
 import Row from "../PharmacyInfo/pharmacistsTable/Row";
-import add from "@/public/icons/medicine/add.svg"
-import search from "@/public/icons/medicine/search.svg"
-import Image from "next/image";
+import add from "@/public/icons/medicine/add"
+import search from "@/public/icons/medicine/search"
+import { IconImage as Image } from "@/components/home/Icon";
 import InteractMed from "./interactMed";
 
 import { editMedicine, getPharmacyMedicines, Medicine, MedicinesPaginationMeta } from "@/services/medication";

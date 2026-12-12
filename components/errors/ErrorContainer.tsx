@@ -1,7 +1,8 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
+import { StaticImageData } from "next/image";
 import Link from "next/link";
 import bg from "@/public/images/errors/bg.svg"
-import arrow from "@/public/icons/error/arrowRight.svg"
+import arrow from "@/public/icons/error/arrowRight"
 export default function ErrorContatiner ({image, title, message}:{image:StaticImageData, title:string, message:string}){
     return(
         <div dir="rtl" className="flex flex-col items-center justify-start w-full min-h-screen  md:p-0">

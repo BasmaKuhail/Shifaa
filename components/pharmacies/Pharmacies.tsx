@@ -1,8 +1,8 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import MobileHeader from "../header/MobileHeader";
 import SecondaryHeader from "../home/secondaryHeader/SecondaryHeader";
 
-import search from "@/public/icons/search.svg"
+import search from "@/public/icons/search"
 import { useEffect, useState } from "react";
 import HeaderText from "../home/HeaderText";
 import SubHeader from "../home/SubHeader";
@@ -13,9 +13,9 @@ import PharmCardSkeleton from "./CardSkelleton";
 import Arrow from "@/public/icons/pharmacies/arrowHeadR"
 
 import pharmaciesBg from "@/public/images/pharmaciesbg.svg"
-import verifyIcon from "@/public/icons/pharmacies/verify.svg";
-import locationIcon from "@/public/icons/pharmacies/location2.svg";
-import timeIcon from "@/public/icons/pharmacies/time.svg";
+import verifyIcon from "@/public/icons/pharmacies/verify";
+import locationIcon from "@/public/icons/pharmacies/location2";
+import timeIcon from "@/public/icons/pharmacies/time";
 import PharmacyNetworkFeature, {
   PharmacyNetworkFeatureItem,
 } from "./PharmacyNetworkFeature";

@@ -1,6 +1,6 @@
 import Btn from "./Btn";
-import invite from "@/public/icons/phcyInfo/invite.svg";
-import edit from "@/public/icons/phcyInfo/edit.svg";
+import invite from "@/public/icons/phcyInfo/invite";
+import edit from "@/public/icons/phcyInfo/edit";
 import Table from "./pharmacistsTable/Table";
 import InvitePopup from "./invitePopup/InvitePopup";
 import { useContext, useState } from "react";

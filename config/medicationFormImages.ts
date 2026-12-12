@@ -1,135 +1,170 @@
+import type { SvgIcon } from "@/components/home/Icon";
+import DosageFormIcon0 from "@/public/icons/medForms/Cream Ointment Gel Eye Ointment Eye Gel ";
+import DosageFormIcon1 from "@/public/icons/medForms/Eye Drops Contact Lens Solution";
+import DosageFormIcon2 from "@/public/icons/medForms/Softgel Capsule";
+import DosageFormIcon3 from "@/public/icons/medForms/Injection Prefilled Syringe ";
+import DosageFormIcon4 from "@/public/icons/medForms/Syrup Oral Liquid ";
+import DosageFormIcon5 from "@/public/icons/medForms/PowderGranules";
+import DosageFormIcon6 from "@/public/icons/medForms/Suppository Vaginal Ovule";
+import DosageFormIcon7 from "@/public/icons/medForms/Topical Solution Mouth wash ";
+import DosageFormIcon8 from "@/public/icons/medForms/Oral Drops Ear Drops";
+import DosageFormIcon9 from "@/public/icons/medForms/Nasal Drops ";
+import DosageFormIcon10 from "@/public/icons/medForms/Nasal Spray";
+import DosageFormIcon11 from "@/public/icons/medForms/Eye Drops ";
+import DosageFormIcon12 from "@/public/icons/medForms/Topical Solution ";
+import DosageFormIcon13 from "@/public/icons/medForms/Vaginal Tablet";
+import DosageFormIcon14 from "@/public/icons/medForms/Capsule";
+import DosageFormIcon15 from "@/public/icons/medForms/Ampoule";
+import DosageFormIcon16 from "@/public/icons/medForms/Inhaler";
+import DosageFormIcon17 from "@/public/icons/medForms/Infusion";
+import DosageFormIcon18 from "@/public/icons/medForms/Intrauterine Device ";
+import DosageFormIcon19 from "@/public/icons/medForms/Medical Gauze ";
+import DosageFormIcon20 from "@/public/icons/medForms/Medical Implant ";
+import DosageFormIcon21 from "@/public/icons/medForms/Lotion Shampoo ";
+import DosageFormIcon22 from "@/public/icons/medForms/Lotion";
+import DosageFormIcon23 from "@/public/icons/medForms/Lozenge";
+import DosageFormIcon24 from "@/public/icons/medForms/Patch Plaster";
+import DosageFormIcon25 from "@/public/icons/medForms/Sachet";
+import DosageFormIcon26 from "@/public/icons/medForms/Spray Aerosol ";
+import DosageFormIcon27 from "@/public/icons/medForms/Spray ";
+import DosageFormIcon28 from "@/public/icons/medForms/Tablet";
+import DosageFormIcon29 from "@/public/icons/medForms/Vial";
+import DosageFormIcon30 from "@/public/icons/medForms/Emulsion";
+import DosageFormIcon31 from "@/public/icons/medForms/Enema";
+import DosageFormIcon32 from "@/public/icons/medForms/no image";
+
 type DosageFormImageRule = {
-  image: string;
+  image: SvgIcon;
   matches: string[];
 };
 
 const dosageFormImageRules: DosageFormImageRule[] = [
   {
-    image: "/icons/medForms/Cream Ointment Gel Eye Ointment Eye Gel .svg",
+    image: DosageFormIcon0,
     matches: ["cream", "ointment", "eye gel", "gel"],
   },
   {
-    image: "/icons/medForms/Eye Drops Contact Lens Solution.svg",
+    image: DosageFormIcon1,
     matches: ["eye drops contact lens solution", "contact lens solution"],
   },
   {
-    image: "/icons/medForms/Softgel Capsule.svg",
+    image: DosageFormIcon2,
     matches: ["softgel", "soft gel"],
   },
   {
-    image: "/icons/medForms/Injection Prefilled Syringe .svg",
+    image: DosageFormIcon3,
     matches: ["injection", "prefilled syringe"],
   },
   {
-    image: "/icons/medForms/Syrup Oral Liquid .svg",
+    image: DosageFormIcon4,
     matches: ["syrup", "oral liquid"],
   },
   {
-    image: "/icons/medForms/PowderGranules.svg",
+    image: DosageFormIcon5,
     matches: ["powder", "granule"],
   },
   {
-    image: "/icons/medForms/Suppository Vaginal Ovule.svg",
+    image: DosageFormIcon6,
     matches: ["suppository", "vaginal ovule", "ovule"],
   },
   {
-    image: "/icons/medForms/Topical Solution Mouth wash .svg",
+    image: DosageFormIcon7,
     matches: ["topical solution mouth wash", "mouth wash"],
   },
   {
-    image: "/icons/medForms/Oral Drops Ear Drops.svg",
+    image: DosageFormIcon8,
     matches: ["oral drop", "ear drop"],
   },
   {
-    image: "/icons/medForms/Nasal Drops .svg",
+    image: DosageFormIcon9,
     matches: ["nasal drop"],
   },
   {
-    image: "/icons/medForms/Nasal Spray.svg",
+    image: DosageFormIcon10,
     matches: ["nasal spray"],
   },
   {
-    image: "/icons/medForms/Eye Drops .svg",
+    image: DosageFormIcon11,
     matches: ["eye drop"],
   },
   {
-    image: "/icons/medForms/Topical Solution .svg",
+    image: DosageFormIcon12,
     matches: ["topical solution"],
   },
   {
-    image: "/icons/medForms/Vaginal Tablet.svg",
+    image: DosageFormIcon13,
     matches: ["vaginal tablet"],
   },
   {
-    image: "/icons/medForms/Capsule.svg",
+    image: DosageFormIcon14,
     matches: ["capsule"],
   },
   {
-    image: "/icons/medForms/Ampoule.svg",
+    image: DosageFormIcon15,
     matches: ["ampoule", "ampule"],
   },
   {
-    image: "/icons/medForms/Inhaler.svg",
+    image: DosageFormIcon16,
     matches: ["inhaler"],
   },
   {
-    image: "/icons/medForms/Infusion.svg",
+    image: DosageFormIcon17,
     matches: ["infusion"],
   },
   {
-    image: "/icons/medForms/Intrauterine Device .svg",
+    image: DosageFormIcon18,
     matches: ["intrauterine device", "intra uterine device"],
   },
   {
-    image: "/icons/medForms/Medical Gauze .svg",
+    image: DosageFormIcon19,
     matches: ["medical gauze", "gauze"],
   },
   {
-    image: "/icons/medForms/Medical Implant .svg",
+    image: DosageFormIcon20,
     matches: ["medical implant", "implant"],
   },
   {
-    image: "/icons/medForms/Lotion Shampoo .svg",
+    image: DosageFormIcon21,
     matches: ["lotion shampoo", "shampoo"],
   },
   {
-    image: "/icons/medForms/Lotion.svg",
+    image: DosageFormIcon22,
     matches: ["lotion"],
   },
   {
-    image: "/icons/medForms/Lozenge.svg",
+    image: DosageFormIcon23,
     matches: ["lozenge"],
   },
   {
-    image: "/icons/medForms/Patch Plaster.svg",
+    image: DosageFormIcon24,
     matches: ["patch plaster", "plaster", "patch"],
   },
   {
-    image: "/icons/medForms/Sachet.svg",
+    image: DosageFormIcon25,
     matches: ["sachet"],
   },
   {
-    image: "/icons/medForms/Spray Aerosol .svg",
+    image: DosageFormIcon26,
     matches: ["spray aerosol", "aerosol"],
   },
   {
-    image: "/icons/medForms/Spray .svg",
+    image: DosageFormIcon27,
     matches: ["spray"],
   },
   {
-    image: "/icons/medForms/Tablet.svg",
+    image: DosageFormIcon28,
     matches: ["tablet"],
   },
   {
-    image: "/icons/medForms/Vial.svg",
+    image: DosageFormIcon29,
     matches: ["vial"],
   },
   {
-    image: "/icons/medForms/Emulsion.svg",
+    image: DosageFormIcon30,
     matches: ["emulsion"],
   },
   {
-    image: "/icons/medForms/Enema.svg",
+    image: DosageFormIcon31,
     matches: ["enema"],
   },
 ];
@@ -148,6 +183,6 @@ export const getDosageFormImage = (dosageForm?: string | null) => {
   return (
     normalizedDosageFormImageRules.find(({ matches }) =>
       matches.some((match) => normalizedDosageForm.includes(match)),
-    )?.image ?? "/icons/medForms/no image.svg"
+    )?.image ?? DosageFormIcon32
   );
 };
