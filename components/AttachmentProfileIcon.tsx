@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StaticImageData } from "next/image";
+import type { ImageSource } from "@/components/home/Icon";
 import axios from "axios";
 
 import ProfileIcon from "./ProfileIcon";
@@ -9,7 +9,7 @@ type AttachmentProfileIconProps = {
   imageUrl: string | null;
   width: number;
   isCircle?: boolean;
-  fallbackImage?: StaticImageData;
+  fallbackImage?: ImageSource;
 };
 
 export default function AttachmentProfileIcon({

@@ -1,7 +1,7 @@
 import Input from "@/components/register/input";
 import Btn from "./Btn";
 import Card from "./CardContainer";
-import editIcon from "@/public/icons/editProfile/edit.svg"
+import editIcon from "@/public/icons/editProfile/edit"
 
 export default function ContactInfo (){
     return(

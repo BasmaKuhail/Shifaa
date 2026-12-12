@@ -1,11 +1,12 @@
 import Title from "../SectionTitle"
 import featuresImg from "@/public/images/featuresImg.svg"
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
+import type { ImageSource } from "@/components/home/Icon";
 import Item from "./CardItem";
 import { motion } from "framer-motion";
 
 type featuresProp = {
-    featuresArr : {logo: StaticImageData, text:string}[]
+    featuresArr : {logo: ImageSource, text:string}[]
 }
 const container = {
   hidden: {},

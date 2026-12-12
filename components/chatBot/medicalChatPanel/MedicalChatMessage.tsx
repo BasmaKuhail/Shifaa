@@ -1,5 +1,5 @@
-import Image from "next/image";
-import copyIcon from "@/public/icons/copy.svg";
+import { IconImage as Image } from "@/components/home/Icon";
+import copyIcon from "@/public/icons/copy";
 import { getMessageDirection, renderMessageContent } from "./messageContent";
 import { ChatMessage } from "./types";
 

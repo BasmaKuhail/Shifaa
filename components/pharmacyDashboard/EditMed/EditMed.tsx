@@ -14,7 +14,7 @@ import {
 } from "react";
 
 import { useRouter } from "next/router";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import axios from "axios";
 
 import {

@@ -1,5 +1,6 @@
-import Image, { StaticImageData} from "next/image"
-import arrowRight from "@/public/icons/error/arrowRight.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import { StaticImageData} from "next/image";
+import arrowRight from "@/public/icons/error/arrowRight"
 type gradProps = {
     text?: string;
     image?: boolean;

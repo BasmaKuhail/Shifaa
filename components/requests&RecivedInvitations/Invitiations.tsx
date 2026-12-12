@@ -43,7 +43,7 @@ export default function Invitations(){
         <div className="flex flex-col gap-10 items-center pb-5">
             {loading && <p>جاري تحميل الدعوات</p>}
             {!loading && errorMsg && <p>{errorMsg}</p>}
-            {!loading && !errorMsg && invitaions.length === 0 && <p>لم يتم دعوتك لأي صيدلية</p>}
+            {!loading && !errorMsg && invitaions.length === 0 && <p>لم يتم دعوتك لأي صيدلية <a href="/join-pharmacy-request" className="text-blue-1000 font-semibold underline">اضغط هنا لتقديم طلب انضمام لصيدلية</a></p>}
             {invitaions && invitaions.length !== 0 && 
             invitaions.map((invitation) => 
             <RowContainer>

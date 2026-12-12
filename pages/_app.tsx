@@ -14,6 +14,7 @@ import { AdminRequestProvider } from "@/contexts/AdminPharmacistsRequestsContext
 import { AdminPharmacyRequestProvider } from "@/contexts/AdminPharmcyRequestsContext";
 import { PharmacyProvider } from "@/contexts/PharmacyDataContext";
 import { OverlayProvider } from "@/contexts/OverlayContext";
+import { ThemeProvider } from "@/contexts/theme-provider";
 
 import AuthGuard from "@/components/auth/AuthGuard";
 import { AppToastContainer } from "@/components/alerts/AlertContainer";
@@ -83,18 +84,25 @@ function MyApp({
         </Head>
 
       {/* <PwaRegistration /> */}
-      <UserProvider>
-        <OverlayProvider>
-          <AuthGuard>
-            <BreadcrumbProvider>
-              <MedicinesProvider>
-                {pageWithRouteProviders}
-              </MedicinesProvider>
-              <AppToastContainer />
-            </BreadcrumbProvider>
-          </AuthGuard>
-        </OverlayProvider>
-      </UserProvider>
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="system"
+        enableSystem
+        disableTransitionOnChange
+      >
+        <UserProvider>
+          <OverlayProvider>
+            <AuthGuard>
+              <BreadcrumbProvider>
+                <MedicinesProvider>
+                  {pageWithRouteProviders}
+                </MedicinesProvider>
+                <AppToastContainer />
+              </BreadcrumbProvider>
+            </AuthGuard>
+          </OverlayProvider>
+        </UserProvider>
+      </ThemeProvider>
     </div>
   );
 }

@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 
-import profileIcon from "@/public/icons/phcyInfo/profile.svg";
-import sendInviteIcon from "@/public/icons/phcyInfo/sendInv.svg";
+import profileIcon from "@/public/icons/phcyInfo/profile";
+import sendInviteIcon from "@/public/icons/phcyInfo/sendInv";
 
 type ResultProps = {
   name: string;

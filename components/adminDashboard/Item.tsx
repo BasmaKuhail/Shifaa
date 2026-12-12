@@ -1,8 +1,8 @@
-import { StaticImageData } from "next/image";
+import type { ImageSource } from "@/components/home/Icon";
 import Icon from "../home/Icon";
 
 type ItemProps = {
-    item:{id:number, title:string, icon:StaticImageData, iconWidth:number, number?:number, date?:string}
+    item:{id:number, title:string, icon:ImageSource, iconWidth:number, number?:number, date?:string}
 }
 export default function Item({item}:ItemProps){
     return(

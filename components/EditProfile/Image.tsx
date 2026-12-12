@@ -1,8 +1,8 @@
 import ProfileIcon from "../ProfileIcon";
 import AttachmentProfileIcon from "../AttachmentProfileIcon";
-import editIcon from "@/public/icons/editProfile/edit.svg";
-import deleteIcon from "@/public/icons/editProfile/delete.svg";
-import pharmLogo from "@/public/icons/pharmInfo/pharmacyLogo.svg";
+import editIcon from "@/public/icons/editProfile/edit";
+import deleteIcon from "@/public/icons/editProfile/delete";
+import pharmLogo from "@/public/icons/pharmInfo/pharmacyLogo";
 
 import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 import Cropper, { Area } from "react-easy-crop";

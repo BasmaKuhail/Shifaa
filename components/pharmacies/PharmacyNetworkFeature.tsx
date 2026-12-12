@@ -1,7 +1,7 @@
-import Image, { StaticImageData } from "next/image";
+import { IconImage as Image, type ImageSource } from "@/components/home/Icon";
 
 export type PharmacyNetworkFeatureItem = {
-  icon: StaticImageData;
+  icon: ImageSource;
   title: string;
   description: string;
 };

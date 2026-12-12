@@ -1,8 +1,8 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import { FormEvent, useContext, useRef, useState } from "react";
 import axios from "axios";
-import invite from "@/public/icons/phcyInfo/invite.svg";
-import searchIcon from "@/public/icons/search.svg";
+import invite from "@/public/icons/phcyInfo/invite";
+import searchIcon from "@/public/icons/search";
 import Result from "./SearchResults";
 import PopupContainer from "../PopUpContainer";
 import { searchPharmacists } from "@/services/pharmacist";

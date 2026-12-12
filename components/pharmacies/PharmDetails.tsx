@@ -8,10 +8,10 @@ import {
     useState,
 } from "react";
 
-import call from "@/public/icons/pharmacies/call.svg";
-import location from "@/public/icons/pharmacies/location.svg";
-import profile from "@/public/icons/pharmacies/profile.svg";
-import verified from "@/public/icons/pharmacies/verified.svg";
+import call from "@/public/icons/pharmacies/call";
+import location from "@/public/icons/pharmacies/location";
+import profile from "@/public/icons/pharmacies/profile";
+import verified from "@/public/icons/pharmacies/verified";
 
 import ContactCard, { ContactCardItem } from "./contactCard";
 import SearchInput from "../home/search/SearchInput";
@@ -19,7 +19,7 @@ import { getPharmacyById } from "@/services/pharmacy";
 import { Pharmacy } from "@/types/PharmacyType";
 import { showAlert } from "../alerts/AlertContainer";
 import { useRouter } from "next/router";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import MedNotFoundC2A from "../searchMed.tsx/MedNotFound";
 import MedCard from "../medicen/MedCard";
 

@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 
-import filterArrowDown from "@/public/icons/filterArrowDown.svg";
+import filterArrowDown from "@/public/icons/filterArrowDown";
 import { showAlert } from "@/components/alerts/AlertContainer";
 import { getRegions, getSubRegions } from "@/services/regions";
 import { Region } from "@/types/RegionType";
@@ -126,9 +126,7 @@ const handleRegionChange = (
           src={filterArrowDown}
           width={9}
           alt=""
-          className={`transition duration-200 ${
-            dropDownOpened === title ? "brightness-0 invert" : ""
-          } group-hover:brightness-0 group-hover:invert`}
+          className="transition duration-200"
         />
         <span className="text-inpt">{title}</span>
       </button>

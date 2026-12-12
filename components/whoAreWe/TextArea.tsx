@@ -1,6 +1,6 @@
 import Text from "./TextItem";
-import vision from "@/public/icons/about/vision.svg"
-import mission from "@/public/icons/about/mission.svg"
+import vision from "@/public/icons/about/vision"
+import mission from "@/public/icons/about/mission"
 export default function TextArea(){
     return(
         <div dir="rtl" className="flex flex-col lg:flex-row md:flex-row items-center justify-between gap-10 px-10 lg:px-20 md:px-20">

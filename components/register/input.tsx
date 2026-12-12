@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import addAttatchmentIcon from "@/public/icons/switchToPharmacist/addAttatchment.svg";
-import Image from 'next/image';
+import addAttatchmentIcon from "@/public/icons/switchToPharmacist/addAttatchment";
+import showPass from "@/public/icons/showPass";
+import unshowPass from "@/public/icons/unshowPass";
+import { IconImage as Image } from "@/components/home/Icon";
 import ErrorMsg from './ErrorMsg';
 type InputProps = {
     label: string;
@@ -16,11 +18,9 @@ type InputProps = {
 
 
 const Input = React.memo(({label, type, inputText, value, onChange, isTrue, editable=true, errorMsg, isRequired = true}: InputProps) =>{
-    const [passSrc, setPassSrc] = useState<string>('/icons/unshowPass.svg');
     const [inputType, setInputType] = useState<'text' | 'email' | 'password' | 'textarea' | 'file' | 'number'>(type);
     const togglePasswordVisibility = () => {
         setInputType((prev) => (prev === 'password' ? 'text' : 'password'));
-        setPassSrc((prev) => (prev === '/icons/unshowPass.svg' ? '/icons/showPass.svg' : '/icons/unshowPass.svg'));
     };
 
 
@@ -89,11 +89,10 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
                         placeholder={inputText}
                         dir="auto"
                         maxLength={type === 'password' ? 15 : undefined}
-                        onCopy={(e) => type === 'password' && passSrc=="/icons/unshowPass.svg" && e.preventDefault()}
-                        onPaste={(e) => type === 'password' && passSrc=="/icons/unshowPass.svg" && e.preventDefault()}
-                        onContextMenu={(e) => type === 'password' && passSrc=="/icons/unshowPass.svg" && e.preventDefault()}
+                        onCopy={(e) => type === 'password' && inputType === 'password' && e.preventDefault()}
+                        onPaste={(e) => type === 'password' && inputType === 'password' && e.preventDefault()}
+                        onContextMenu={(e) => type === 'password' && inputType === 'password' && e.preventDefault()}
                         onCut={undefined}
-                        // onDrop={(e) => type === 'password' && passSrc=="/icons/unshowPass.svg" && e.preventDefault()}
                         disabled={!editable}
                         className={`border rounded-inpt p-2 w-full text-right focus:outline-none text-inpt h-[52px] md:h-[45px]
                             ${
@@ -109,8 +108,8 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
                     />
                 )}
                 {type === 'password' && 
-                    <img 
-                        src={passSrc} 
+                    <Image
+                        src={inputType === 'password' ? unshowPass : showPass}
                         alt="show-hide"
                         className="absolute left-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
                         onClick={togglePasswordVisibility} />

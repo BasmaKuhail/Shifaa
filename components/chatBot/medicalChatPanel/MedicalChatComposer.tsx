@@ -1,5 +1,6 @@
 import { FormEvent } from "react";
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
+import sendIcon from "@/public/icons/send";
 
 type Props = {
   input: string;
@@ -32,7 +33,7 @@ export default function MedicalChatComposer({
         >
           <Image
             className="pointer-events-none"
-            src="/icons/send.svg"
+            src={sendIcon}
             alt=""
             width={24}
             height={24}

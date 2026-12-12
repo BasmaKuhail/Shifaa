@@ -3,21 +3,48 @@
 
 
 @theme inline {
-  --color-background: var(--lightBlue);
+  --color-background: var(--surface-light-blue);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+@custom-variant dark (&:where(.dark, .dark *));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground: #333333;
-    --toastify-font-family: var(--font-tajawal), sans-serif;
+:root {
+  color-scheme: light;
+  --foreground: #333333;
+  --text-strong: #454545;
+  --text-muted: #727272;
+  --text-blue: #266f8f;
+  --text-blue-deep: #174356;
+  --surface: #ffffff;
+  --surface-subtle: #eff8fc;
+  --surface-blue: #e5f7ff;
+  --surface-light-blue: #bdd6e1;
+  --surface-muted: #f6f6f6;
+  --surface-border: #dfdfdf;
+  --surface-border-strong: #c9c9c9;
+  --toastify-font-family: var(--font-tajawal), sans-serif;
+}
 
-  }
+.dark {
+  color-scheme: dark;
+  --foreground: #e5edf1;
+  --text-strong: #f1f5f7;
+  --text-muted: #b0c0c9;
+  --text-blue: #8bcbe7;
+  --text-blue-deep: #a6d8ed;
+  --surface: #182b35;
+  --surface-subtle: #10222c;
+  --surface-blue: #203b49;
+  --surface-light-blue: #294b5b;
+  --surface-muted: #29424e;
+  --surface-border: #3c5561;
+  --surface-border-strong: #55707d;
 }
 
 body {
+  background-color: var(--surface);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;

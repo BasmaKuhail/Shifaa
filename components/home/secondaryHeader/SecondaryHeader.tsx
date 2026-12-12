@@ -1,5 +1,5 @@
-import Image from "next/image";
-import logo from "@/public/icons/logo.svg";
+import { IconImage as Image } from "@/components/home/Icon";
+import logo from "@/public/icons/logo";
 import BtnEmpty from "./BtnEmpty"
 import Link from "next/link";
 import { useContext, useState } from "react";

@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from "react";
 import DropDownMenu from "./DropDownMenu";
-import Image from "next/image";
-import filterArrowDown from "@/public/icons/filterArrowDown.svg"
+import { IconImage as Image } from "@/components/home/Icon";
+import filterArrowDown from "@/public/icons/filterArrowDown"
 
 
 const elements= [
@@ -51,10 +51,7 @@ export default function Dosage({dosage, title,dropDownOpened, setDropDownOpened,
                     src={filterArrowDown} 
                     width={9} 
                     alt={""} 
-                    className= {`transition duration-200
-                        ${(dropDownOpened === title) ? "brightness-0 invert": ""}
-                        group-hover:brightness-0
-                        group-hover:invert`}
+                    className="transition duration-200"
                 />
                     <p className="text-inpt">{title}</p>
                       

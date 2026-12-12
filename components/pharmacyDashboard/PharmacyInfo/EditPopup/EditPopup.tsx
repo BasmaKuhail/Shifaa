@@ -1,10 +1,10 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import PopupContainer from "../PopUpContainer";
-import edit from "@/public/icons/phcyInfo/edit.svg";
+import edit from "@/public/icons/phcyInfo/edit";
 import Btn from "../Btn";
 
-import deleteIcon from "@/public/icons/editProfile/delete.svg"
-import editUsers from "@/public/icons/editProfile/editUsers.svg"
+import deleteIcon from "@/public/icons/editProfile/delete"
+import editUsers from "@/public/icons/editProfile/editUsers"
 import Table from "../pharmacistsTable/Table";
 
 

@@ -3,9 +3,9 @@ import { useContext } from "react";
 import Card from "../pharmacyDashboard/PharmacyInfo/CardContainer";
 import { number } from "react-i18next/icu.macro";
 
-import comment from "@/public/icons/adminDashboard/comment.svg"
-import medcin from "@/public/icons/adminDashboard/medicen.svg"
-import updates from "@/public/icons/adminDashboard/updates.svg"
+import comment from "@/public/icons/adminDashboard/comment"
+import medcin from "@/public/icons/adminDashboard/medicen"
+import updates from "@/public/icons/adminDashboard/updates"
 import Item from "./Item";
 export default function AdminDashboard() {
     const {user, loading} = useContext(UserContext);

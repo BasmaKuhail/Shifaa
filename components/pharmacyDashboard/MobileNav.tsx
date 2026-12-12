@@ -1,8 +1,8 @@
-import Image from "next/image";
+import { IconImage as Image } from "@/components/home/Icon";
 import { useState } from "react";
-import logo from "@/public/icons/logo.svg";
-import menu from "@/public/icons/header/burgerMenu.svg";
-import notification from "@/public/icons/notifications.svg"
+import logo from "@/public/icons/logo";
+import menu from "@/public/icons/header/burgerMenu";
+import notification from "@/public/icons/notifications"
 import IconHolder from "../header/IconHolder";
 import DashNav from "./DashNav";
 import NavItem from "./NavItem";
