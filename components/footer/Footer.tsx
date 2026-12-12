@@ -93,7 +93,7 @@ export default function Footer(){
                         </button>
                     </div>
                 </div>
-                <nav className="col-start-2 row-start-2 w-full gap-5 justify-center lg:hidden md:hidden">
+                <nav className="col-start-2 row-start-2 w-full gap-5 justify-center text-blue-1100 lg:hidden md:hidden">
                     <div className="flex flex-row gap-4 justify-center items-center">
                         <div className="flex border border-black-50 rounded-full p-3 aspect-square justify-center items-center hover:bg-black-50">
                             <Image 
@@ -121,7 +121,7 @@ export default function Footer(){
                 </nav>
             </div>
             <div className="flex flex-row justify-between border-t border-t-black-50 pt-2 text-inpt items-center">
-                <nav className="hidden lg:flex md:flex flex-row gap-5 justify-center">
+                <nav className="hidden lg:flex md:flex flex-row gap-5 justify-center text-blue-1100">
                     <div className="flex border border-black-50 rounded-full p-3 aspect-square justify-center items-center hover:bg-black-50">
                         <Image src={facebook} alt="facebook" className="w-4 h-4 object-contain"/>
                     </div>

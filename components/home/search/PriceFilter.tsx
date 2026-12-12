@@ -72,10 +72,7 @@ const handleReset = () => {
                     src={filterArrowDown} 
                     width={9} 
                     alt={""} 
-                    className= {`transition duration-200
-                        ${(dropDownOpened === title) ? "brightness-0 invert": ""}
-                        group-hover:brightness-0
-                        group-hover:invert`}
+                    className="transition duration-200"
                 />
                     <p className="text-inpt">{title}</p>
                       

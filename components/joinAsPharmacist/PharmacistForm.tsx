@@ -130,6 +130,19 @@ export default function PharmacistForm(){
     if(user?.has_pharmacist_application || isSubmited){
         return <HasPharmacistApplication/>
     }
+    if (user?.has_pharmacist_application) {
+        console.log(user.pharmacy_id)
+        return (
+            <div className="flex flex-col gap-10">
+                <nav className="flex items-center gap-4">
+                    <Image src={arrowL} alt="arrow left" className="transform rotate-180 cursor-pointer hidden md:block" onClick={handlePreviousPage}/>
+                    <p className="font-semibold text-27px">انضم كصيدلي</p>
+                </nav>
+                <p className="text-sm">لا يمكنك الانضمام كصيدلي لأن لديك صيدلية بالفعل</p>
+                <Link href={"/"} className="underline text-sm text-gray-600"> العودة للصفحة الرئيسية </Link>
+            </div>
+        )
+    }
     return(
         <div className="flex flex-col gap-10">
                     <nav className="flex items-center gap-4">
