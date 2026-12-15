@@ -20,6 +20,7 @@ import AuthGuard from "@/components/auth/AuthGuard";
 import { AppToastContainer } from "@/components/alerts/AlertContainer";
 import { MedicinesProvider } from "@/contexts/MedicinesContext";
 import PwaRegistration from "@/components/PwaRegistration";
+import { MedicineRequestProvider } from "@/contexts/MedREquests";
 
 const tajawal = Tajawal({
   subsets: ["arabic"],
@@ -60,7 +61,10 @@ function MyApp({
     </AdminRequestProvider>
   ) : isPharmacyRoute ? (
     <PharmacyProvider>
-      {page}
+      <MedicineRequestProvider>
+        {page}
+      </MedicineRequestProvider>
+      
     </PharmacyProvider>
   ) : (
     page

@@ -69,6 +69,13 @@ export type MedicineRequest = {
         email: string;
     };
 };
+export type medicineRequestStatus =
+  | "pending"
+  | "available"
+  | "unavailable"
+  | "canProvideAlternative"
+  | "Ignore"
+  | undefined;
 
 type ApiErrorResponse = {
     message?: string;

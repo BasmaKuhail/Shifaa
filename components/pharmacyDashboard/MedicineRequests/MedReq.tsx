@@ -3,6 +3,8 @@ import Card from "../PharmacyInfo/CardContainer";
 import Row from "../PharmacyInfo/pharmacistsTable/Row";
 import StatusHolder from "./StatusHolder";
 import { getRequests, MedicineRequest } from "@/services/requestMed";
+import ReqDetails from "./ReqDetails";
+import { useRouter } from "next/router";
 
 const requestsCategory =[
     {text:"كل الطلبات", value:"all"}, 
@@ -16,13 +18,7 @@ const requestsCategory =[
 export default function MedicineReq(){
     const [selectedCategory, setSelectedCategory] = useState(requestsCategory[0]);
     const [medicineReqData, setMedicineReqData] = useState<MedicineRequest[]>([])
-    // const filterResults = medicineReqData.filter(req => {
-    //     if(selectedCategory.value === "all") return true;
-    //     if(selectedCategory.value === "accepted") return req.status === "accepted";
-    //     if(selectedCategory.value === "ignored") return req.status === "rejected";
-    //     if(selectedCategory.value === "unread") return req.status === "unread";
-    //     if(selectedCategory.value === "pending") return req.status === "pending";
-    // }) 
+
 
 useEffect(() => {
     let cancelled = false;
@@ -57,8 +53,10 @@ useEffect(() => {
 useEffect(() => {
     console.log("Updated state:", medicineReqData);
 }, [medicineReqData]);
+    const router = useRouter();
     return(
         <div className="flex flex-col gap-10 mt-13 mb-40">
+            
             <p className="font-semibold text-27px">طلبات الدواء</p>
             <Card title="طلبات الأدوية" scrollable>
                 <div className="w-full flex flex-col gap-5">
@@ -73,7 +71,10 @@ useEffect(() => {
 
                         </div>
                         {medicineReqData && medicineReqData.map((req) => (
-                            <div className="flex border-t border-gray-200 w-full items-center text-inpt">
+                            <div
+                                className="flex border-t border-gray-200 w-full items-center text-inpt"
+                                onClick={() => router.push(`/pharmacy-dashboard/medicine-requests/request-details/${req.id}`)}
+                            >
                             <Row 
                                 key={req.id} 
                                 data={
