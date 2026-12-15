@@ -25,6 +25,7 @@ module.exports = {
             300: '#70A6BD', 
             200: '#99D4EE',
             100: '#E5F7FF', 
+            80: "#BFE9FF",
             70: '#EFF8FC' ,
             50: '#FFFFFF',
           },

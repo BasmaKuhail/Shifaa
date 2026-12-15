@@ -11,6 +11,7 @@ import Input from "@/components/register/input";
 import { showAlert } from "@/components/alerts/AlertContainer";
 import { AdminRequestContext } from "@/contexts/AdminPharmacistsRequestsContext";
 import { AdminPharmacyRequestContext } from "@/contexts/AdminPharmcyRequestsContext";
+import Columen from "./columen";
 type requestDetailsProps = {
     request?: PharmacistApplication | PharmacyApplication,
     type: "pharmacist" | "pharmacy"
@@ -21,21 +22,6 @@ type ColumnProps = {
     c2: ApplicationFile | string | undefined | null;
 };
 
-    const Columen = ({c1,c2}:{c1:string, c2:ApplicationFile | string | undefined | null}) => {
-        return(
-            <div className="flex flex-row gap-2 border-t border-black-200">
-                <div className="p-2 px-3 border-l border-black-200 w-[20%]">
-                    <p className="text-btn font-[500]">{c1}</p>
-                </div>
-                <div className="p-2">
-                    {!c2 && <p className="text-btn">لا يوجد مرفق</p>}
-                    {typeof c2 === "string" && <p className="text-btn">{c2}</p>}
-                    {typeof c2 === "object" && <FileViewer file={c2} label={c1} id={c2? c2.id : 0} />}
-                </div>
-
-            </div>
-        )
-    }
 
 export default function RequestDetails({request : initialRequest, type }: requestDetailsProps) {
     const { crumbs, setCrumbs } = useBreadcrumb();
