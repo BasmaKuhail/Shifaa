@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { use, useContext, useEffect, useState } from "react";
 import Input from "../register/input";
 import { UserContext } from "@/contexts/UserContext";
 import { Request, requestMed } from "@/services/requestMed";
@@ -7,6 +7,8 @@ import Regions from "./RegionSelector";
 import PetrolBtn from "../pharmacyDashboard/PharmacyInfo/invitePopup/PetrolBtn";
 import { showAlert } from "../alerts/AlertContainer";
 import AddImage from "../pharmacyDashboard/addMedicine/AddImage";
+import { getAllPharmacies, PharmaciesApiResponse } from "@/services/pharmacies";
+import { PharmacyApiResponse } from "@/services/pharmacy";
 
 export default function RequestMedication(){
     const {user, setUser, loading} = useContext(UserContext);
@@ -20,6 +22,62 @@ export default function RequestMedication(){
     const [regionId, setRegionId] = useState<string | undefined>(undefined);
     const [subRegionId, setSubRegionId] = useState<string | undefined>(undefined);
 
+    const [pharmacies, setPharmacies] = useState<PharmacyApiResponse[]>();
+    const [pharmaciesLoading, setPharmaciesLoading] = useState(false);
+    const [pharmaciesError, setPharmaciesError] = useState<string>();
+    const [selectedPharmId, setSelectedPharmId] = useState<number>();
+
+    useEffect(() => {
+        let cancelled = false;
+
+        setSelectedPharmId(undefined);
+        setPharmacies(undefined);
+        setPharmaciesError(undefined);
+
+        if (!regionId && !subRegionId) {
+            setPharmaciesLoading(false);
+            return;
+        }
+        console.log("Location filters:", {
+            regionId,
+            subRegionId,
+        });
+        
+        const fetchPharmacies = async () => {
+            setPharmaciesLoading(true);
+
+            try {
+                const result = await getAllPharmacies({
+                    regionId: Number(regionId),
+                    subregionId: Number(subRegionId),
+                });
+
+                if (!cancelled) {
+                    setPharmacies(result.pharmacies);
+                }
+            } catch (error: unknown) {
+                if (!cancelled) {
+                    setPharmaciesError(
+                        error instanceof Error
+                            ? error.message
+                            : "حدث خطأ أثناء تحميل الصيدليات"
+                    );
+                }
+            } finally {
+                if (!cancelled) {
+                    setPharmaciesLoading(false);
+                }
+            }
+        };
+
+        void fetchPharmacies();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [regionId, subRegionId]);
+
+
     const [requestInfo, setRequestInfo] = useState<Request>({
         medicine_name: '',
         patient_age: undefined,
@@ -30,7 +88,7 @@ export default function RequestMedication(){
         dosage_form: '',
         strength:'',
         quantity:undefined,
-        notes:''
+        notes:'',
     })
 
 const handleSubmit = async () => {
@@ -44,7 +102,14 @@ const handleSubmit = async () => {
         });
         return;
     }
-
+    if (requestInfo.patient_age && requestInfo.patient_age<0) {
+        showAlert({
+            title: "فشل",
+            type: "Error",
+            message: "يرجى إدخال عمر المريض بشكل صحيح",
+        });
+        return;
+    }
     try {
         await requestMed({
             ...requestInfo,
@@ -88,6 +153,57 @@ const handleSubmit = async () => {
                     isTrue={validateInput(userInfo.mobileNum, 'mobile').isValid}
                 /> 
                 <Regions isRequired={false} regionId={regionId} setRegionId={setRegionId} subRegionId={subRegionId} setSubRegionId={setSubRegionId} />
+
+                <div className="flex flex-col gap-2" dir="rtl">
+                    <nav className="flex gap-2 items-center">
+                        <label className="text-sm font-bold">
+                            الصيدلية
+                        </label>
+
+                        <span className="text-gray-400 text-input">
+                            (اختياري)
+                        </span>
+                    </nav>
+
+                    <select
+                        value={selectedPharmId ?? ""}
+                        onChange={(event) =>
+                            setSelectedPharmId(
+                                event.target.value
+                                    ? Number(event.target.value)
+                                    : undefined
+                            )
+                        }
+                        disabled={
+                            pharmaciesLoading ||
+                            (!regionId && !subRegionId)
+                        }
+                        className="border border-[#D1D1D1] rounded-inpt p-2 
+                                w-full text-right h-[52px] md:h-[45px]
+                                focus:outline-none focus:border-[#1A71F6]
+                                disabled:opacity-60"
+                    >
+                        <option value="">
+                            {pharmaciesLoading
+                                ? "جاري التحميل..."
+                                : !regionId && !subRegionId
+                                ? "اختر المنطقة أولاً"
+                                : "اختر الصيدلية"}
+                        </option>
+
+                        {pharmacies?.map((pharmacy) => (
+                            <option key={pharmacy.id} value={pharmacy.id}>
+                                {pharmacy.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    {pharmaciesError && (
+                        <p className="text-sm text-red-500">
+                            {pharmaciesError}
+                        </p>
+                    )}
+                </div>
             </div>
             
             <p className="text-inpt md:text-btn font-[500] ">معلومات الدواء:</p>

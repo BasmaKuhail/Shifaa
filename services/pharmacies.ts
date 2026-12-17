@@ -11,7 +11,7 @@ type PharmacyPaginationMeta = {
   total: number;
 };
 
-type PharmaciesApiResponse = {
+export type PharmaciesApiResponse = {
   data: PharmacyApiResponse[];
   meta?: PharmacyPaginationMeta;
 };
@@ -31,6 +31,9 @@ export type PharmaciesResult = {
 type GetAllPharmaciesParams = {
   page?: number;
   sortDescending?: boolean;
+  subregionId?:number;
+  regionId?:number,
+
 };
 
 type SearchPharmaciesParams = {
@@ -104,6 +107,8 @@ const handlePharmacyError = (
 export const getAllPharmacies = async ({
   page = 1,
   sortDescending = false,
+  subregionId,
+  regionId,
 }: GetAllPharmaciesParams = {}): Promise<PharmaciesResult> => {
   validatePage(page);
 
@@ -113,13 +118,23 @@ export const getAllPharmacies = async ({
       {
         params: {
           include: "pharmacists,attachments",
-          status:"approved",
+          status: "approved",
+          region_id: regionId,
+          sub_region_id: subregionId,
           page,
           sort: sortDescending ? "-name" : "name",
-        },
+      },
+    
       },
     );
-
+console.table(
+    response.data.data.map((pharmacy) => ({
+        id: pharmacy.id,
+        name: pharmacy.name,
+        region_id: pharmacy.region_id,
+        sub_region_id: pharmacy.sub_region_id,
+    }))
+);
     return mapPharmaciesResponse(response.data);
   } catch (error: unknown) {
     return handlePharmacyError(

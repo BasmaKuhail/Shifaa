@@ -3,7 +3,7 @@ import axios from "axios";
 
 export type Request = {
     medicine_name: string;
-    patient_age?: number;
+    patient_age: number | undefined;
     image?: File | null;
     region_id?: number;
     sub_regions_id?: number;
@@ -11,7 +11,7 @@ export type Request = {
     dosage_form?:string;
     strength?:string;
     quantity?:number;
-    notes?:string
+    notes?:string;
 };
 
 export const requestMed = async (request: Request) => {
