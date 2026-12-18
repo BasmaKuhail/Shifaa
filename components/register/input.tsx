@@ -58,7 +58,7 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
                         {/* Hidden real input */}
                         <input
                             type="file"
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer bg-white"
                             onChange={(e) => {
                                 const file = e.target.files?.[0] || null;
                                 onChange(file);
@@ -94,7 +94,7 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
                         onContextMenu={(e) => type === 'password' && inputType === 'password' && e.preventDefault()}
                         onCut={undefined}
                         disabled={!editable}
-                        className={`border rounded-inpt p-2 w-full text-right focus:outline-none text-inpt h-[52px] md:h-[45px]
+                        className={`border rounded-inpt p-2 w-full text-right focus:outline-none text-inpt h-[52px] md:h-[45px] bg-white
                             ${
                             value
                                 ? isTrue

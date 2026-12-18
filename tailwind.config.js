@@ -47,6 +47,11 @@ module.exports = {
           textInputWrong: '#FF1F1F',
           online: '#23A149', //green
           red: "#EA3030", //red
+          perpol:{
+            100:"#F7F2FF",
+            200:"#934DFC",
+          },
+            
           bg :{
             Success: "#E8F5E9",
             Warning:"#FFF3E0",

@@ -29,7 +29,7 @@ export default function DashboardLayout({ children, sideNavArr }: { children: Re
                     {user && <ProNotCont user={user} bg="blue" /> }
                 </div>
                 {children}
-                <div className="w-full flex flex-col items-center">
+                <div className="w-full flex flex-col items-center mt-10">
                     <p className="text-xs lg:text-inpt md:text-inpt">جميع الحقوق محفوظة لـ شِفاء © 2026.</p>
                 </div>
             </div>                
