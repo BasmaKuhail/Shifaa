@@ -50,7 +50,7 @@ export default function ReqDetails() {
 
     useEffect(() => {
         if (!isAlternative || !pharmacy) return;
-        
+
         let cancelled = false;
 
         setMedicinesLoading(true);
@@ -310,7 +310,7 @@ export default function ReqDetails() {
                             <nav className='flex gap-2 flex-row items-center'><span className="text-red-500 text-btn">*</span></nav>
                         </div>
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 w-full ">
-                            <div className="grid-cols-1 lg:grid-cols-2 w-full ">
+                            <div className="col-span-2 w-full min-w-0">
                                 {/* choose medicne from inventory */}
                                 <label className="flex items-center gap-2 font-bold text-sm mb-2">
                                     الدواء البديل
