@@ -7,7 +7,7 @@ import { getChatStorageKey, loadStoredMessages } from "./medicalChatPanel/chatSt
 import { ChatMessage } from "./medicalChatPanel/types";
 
 type Props = {
-  user: User;
+  user?: User | undefined;
   onClose: () => void;
 };
 
@@ -63,7 +63,7 @@ function getMessagesForRequest(messages: ChatMessage[]) {
 }
 
 export default function MedicalChatPanel({ user, onClose }: Props) {
-  const chatStorageKey = getChatStorageKey(user.id);
+  const chatStorageKey = getChatStorageKey(user?.id || 0);
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     loadStoredMessages(chatStorageKey)
   );

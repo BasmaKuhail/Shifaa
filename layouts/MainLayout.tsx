@@ -1,7 +1,5 @@
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
-import { useEffect, useState } from "react";
-import { useOverlay } from "@/contexts/OverlayContext";
 import ScrollControls from "@/components/ScrollControls";
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {

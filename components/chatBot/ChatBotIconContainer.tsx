@@ -68,43 +68,17 @@ export default function ChatIconContainer({
             : "fixed bottom-6 left-10 z-[600]"
         }
       >
-        {isChatOpen && user && (
+        {isChatOpen  && (
             <motion.div
-                initial={{
-                opacity: 0,
-                x: mobileCompact ? 24 : -24,
-                y: 12,
-                scale: 0.96,
-                }}
-                animate={{
-                opacity: 1,
-                x: 0,
-                y: 0,
-                scale: 1,
-                }}
-                exit={{
-                opacity: 0,
-                x: mobileCompact ? 24 : -24,
-                y: 12,
-                scale: 0.96,
-                }}
-                transition={{
-                duration: 0.3,
-                ease: [0.16, 1, 0.3, 1],
-                }}
-                className={`
-                z-[600] w-[min(calc(100vw-2rem),24rem)]
-
-                ${
-                    mobileCompact
-                    ? "fixed bottom-20 right-4"
-                    : "absolute bottom-full left-0 mb-3"
-                }
-                `}
+                initial={{opacity: 0, x: mobileCompact ? 24 : -24, y: 12, scale: 0.96,}}
+                animate={{opacity: 1, x: 0, y: 0, scale: 1,}}
+                exit={{opacity: 0, x: mobileCompact ? 24 : -24, y: 12, scale: 0.96,}}
+                transition={{duration: 0.3, ease: [0.16, 1, 0.3, 1],}}
+                className={`z-[600] w-[min(calc(100vw-2rem),24rem)] ${mobileCompact ? "fixed bottom-20 right-4" : "absolute bottom-full left-0 mb-3"}`}
             >
                 <MedicalChatPanel
-                user={user}
-                onClose={() => setIsChatOpen(false)}
+                  user={user || undefined}
+                  onClose={() => setIsChatOpen(false)}
                 />
             </motion.div>
             )}
