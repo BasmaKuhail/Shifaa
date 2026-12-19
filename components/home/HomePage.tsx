@@ -76,7 +76,7 @@ export default function Home (){
                 <SubHeader text="متواجدون دائمًا لمساعدتك في العثور على دوائك" color="black"/>
                 <div dir="rtl"  className="flex flex-col md:flex-row lg:flex-row justify-between items-center w-full mt-5 px-4 md:px-8 lg:px-20 xl:px-30 pt-4 gap-5 mb-20">
                     {services.map((srvs, indx) => 
-                        <ServiceCotainer key={indx} icon={srvs.icon} header={srvs.header} text={srvs.text} link={srvs.link}/>
+                        <ServiceCotainer key={indx} icon={srvs.icon} header={srvs.header} text={srvs.text} link={srvs.link} href={srvs.href}/>
                     )}
                 </div>
             </div>

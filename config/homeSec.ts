@@ -1,5 +1,5 @@
 import aidKit from "@/public/icons/aidKit"
-import blog from "@/public/icons/blog"
+import Pharm from "@/public/icons/pharm"
 import contact from "@/public/icons/contact"
 
 import med from "@/public/icons/med"
@@ -10,19 +10,22 @@ import time from "@/public/icons/time"
 export const services =[
     {
         icon: aidKit,
-        header: "طلب توفير الدواء",
+        header: "طلب توفير ",
         text:'وفر وقتك وتجنب المشاوير غير الضرورية. إذا لم يكن دواؤك متاحًا، يمكنك طلبه عبر "شفاء"',
-        link:"اطلب توفير الدواء"
+        link:"اطلب توفير الدواء",
+        href:"/request-medication"
     }, {
-        icon: blog,
-        header: "مدونة التوعية الصحية",
-        text:'استكشف نصائح طبية وخبرات صحية موثقة ومعتمدة من قِبل أطباء متخصصين.',
-        link:"مدونة التوعية الصحية"
+        icon: Pharm,
+        header: "ابجث عن الصيدليات",
+        text:"اعثر على الصيدليات القريبة منك. واحصل بسهولة على معلومات الصيدلية التي تحتاجها",
+        link:"صيدلياتنا",
+        href:"/pharmacies"
     }, {
         icon: contact,
         header: "اتصل بنا",
         text:'هل لديك استفسار أو تحتاج إلى دعم؟ فريقنا متواجد لمساعدتك في أي وقت.',
-        link:"اتصل بنا"
+        link:"اتصل بنا",
+        href:"#contact"
     },
 ]
 
@@ -35,7 +38,7 @@ export const tipsArr =[
 ]
 
 export const featuresArr =[
-    {logo:med, text: " ابحث عن الأدوية في أي صيدلية بقطاع غزة، وقدم طلباً ولو لم يكن الدواء مدرجاً."},
-    {logo:brain, text: " عزز معرفتك الصحية من خلال مدونتنا!"},
+    {logo:med, text: " ابحث عن الأدوية في أي صيدلية بقطاع غزة."},
+    {logo:aidKit, text: "اطلب توفير الدواء من الصيدليات القريبة منك، وسنقوم بإبلاغك فور توفره."},
     {logo:time, text: "اعثر على الأدوية بسرعة، ودعك من عناء التنقل الطويل بين الصيدليات."},
 ]

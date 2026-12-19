@@ -10,9 +10,10 @@ type sectionProps = {
     icon: ImageSource,
     header:string,
     text: string,
-    link: string
+    link: string,
+    href:string
 }
-export default function ServiceCotainer ({icon, header, text, link}:sectionProps){
+export default function ServiceCotainer ({icon, header, text, link, href}:sectionProps){
     const router = useRouter();
     return(
         <div 
@@ -29,7 +30,7 @@ export default function ServiceCotainer ({icon, header, text, link}:sectionProps
                     cursor-pointer
                     group-hover:bg-white
                     "
-                onClick={()=> {router.push("#")}}
+                onClick={()=> {router.push(href)}}
             >
                 <Icon icon={icon} width={46} />
                 <p className="font-bold text-21px lg:text-21px md:text-btn">{header}</p>
@@ -40,7 +41,7 @@ export default function ServiceCotainer ({icon, header, text, link}:sectionProps
                     bg-clip-text
                     group-hover:bg-gradient-to-r from-[#329CCB] to-[#668DCA]
                     group-hover:text-transparent">
-                    <Link href={"#"}>{link}</Link>
+                    <Link href={href}>{link}</Link>
                     <ArrowRight className="rotate-180 text-black-600 group-hover:text-[#3E94B9]" />
                 </p>
             </div>
