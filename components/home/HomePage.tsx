@@ -19,7 +19,39 @@ import whoAreWe from "@/public/images/whoAreWe.jpg"
 import RequestMed from "@/public/images/RequestMed.png"
 import ContatcSec from "./contactForm/ContactFormSec";
 
+import homeHeroImg from "@/public/images/empty.png"
+
+
+import AnimatedCapsule from "./AnimatedCapsule";
+
+import { useRef, type PointerEvent } from "react";
+
 export default function Home (){
+    const heroRef = useRef<HTMLDivElement>(null);
+
+    const [isCapsuleHovered, setIsCapsuleHovered] =
+        useState(false);
+
+    const handleMouseMove = (
+        event: PointerEvent<HTMLDivElement>
+    ) => {
+        if (!heroRef.current || event.pointerType !== "mouse") {
+            return;
+        }
+
+        const rect = heroRef.current.getBoundingClientRect();
+
+        setIsCapsuleHovered(
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom
+        );
+    };
+
+    const resetMouse = () => {
+        setIsCapsuleHovered(false);
+    };
     const textSec =[
         {
             secTitle:"من نحن", 
@@ -43,29 +75,53 @@ export default function Home (){
 
     return(
         <div className='w-full flex flex-col overflow-x-hidden'>
-            <div className="bg-blue-100 relative inline-block ">
-                {/* web view */}
+            <div
+                className="bg-blue-100 relative overflow-hidden"
+                onPointerMove={handleMouseMove}
+                onPointerLeave={resetMouse}
+            >
+                            {/* Hero artwork */}
+                            <div
+                ref={heroRef}
+                className="relative w-fit max-w-full lg:pt-[50px]"
+            >
+                {/* Background Image */}
                 <Image
-                    src={homeBgImg}
-                    alt='home hero image'
-                    width={610.77}
-                    className='block lg:pt-[50px] rotate-180 scale-y-[-1]'
+                    src={homeHeroImg}
+                    alt="Home hero"
+                    width={611}
+                    height={500}
+                    className="block h-auto max-w-full"
                     loading="eager"
                     fetchPriority="high"
                 />
+
+                
+                <AnimatedCapsule
+                    isHovered={isCapsuleHovered}
+                    className="absolute inset-0 z-[1] h-full w-full pointer-events-none -scale-y-100"
+                />
+
+            </div>
+
+                {/* Desktop view */}
                 <div className="absolute inset-0 z-10 pt-[75px] hidden lg:block">
-                    <div className="px-4 md:px-8 lg:px-20 xl:px-30 pt-4"><SecondaryHeader/></div>
-                    
-                    <div id="search" className='mt-20'>
-                        <SearchHome/>
+                    <div className="px-4 md:px-8 lg:px-20 xl:px-30 pt-4">
+                        <SecondaryHeader />
+                    </div>
+
+                    <div id="search" className="mt-20">
+                        <SearchHome />
                     </div>
                 </div>
-                {/* mobile view */}
-                <div className="absolute inset-0 -top-full block lg:hidden w-full flex items-center justify-center">
-                    <MobileHeader/>
+
+                {/* Mobile view */}
+                <div className="absolute inset-0 -top-full lg:hidden w-full flex items-center justify-center">
+                    <MobileHeader />
                 </div>
-                <div id="search" className='-mt-10 block lg:hidden mb-40'>
-                    <SearchHome/>
+
+                <div id="search-mobile" className="-mt-10 lg:hidden mb-40">
+                    <SearchHome />
                 </div>
             </div>
             
