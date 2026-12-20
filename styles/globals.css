@@ -25,6 +25,15 @@
   --surface-border: #dfdfdf;
   --surface-border-strong: #c9c9c9;
   --toastify-font-family: var(--font-tajawal), sans-serif;
+  --alert-success-bg: #E8F5E9;
+  --alert-warning-bg: #FFF3E0;
+  --alert-error-bg: #FFEBEE;
+  --alert-hint-bg: #E3F2FD;
+
+  --alert-success-border: #43A047;
+  --alert-warning-border: #FF9800;
+  --alert-error-border: #F44336;
+  --alert-hint-border: #2196F3;
 }
 
 .dark {
@@ -41,6 +50,14 @@
   --surface-muted: #29424e;
   --surface-border: #3c5561;
   --surface-border-strong: #55707d;
+  --alert-success-bg: #1C3932;
+  --alert-warning-bg: #3D3523;
+  --alert-error-bg: #402B32;
+  --alert-hint-bg: #203B4D;
+  --alert-success-border: #59B77B;
+  --alert-warning-border: #D9AE50;
+  --alert-error-border: #E77D86;
+  --alert-hint-border: #58A8DF;
 }
 
 body {

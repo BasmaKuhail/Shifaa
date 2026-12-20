@@ -53,16 +53,16 @@ module.exports = {
           },
             
           bg :{
-            Success: "#E8F5E9",
-            Warning:"#FFF3E0",
-            Error:"#FFEBEE",
-            Hint:"#E3F2FD",
+            Success: "var(--alert-success-bg)",
+            Warning: "var(--alert-warning-bg)",
+            Error: "var(--alert-error-bg)",
+            Hint: "var(--alert-hint-bg)",
           },
           border : {
-            Success: "#43A047",
-            Warning:"#FF9800",
-            Error:"#F44336",
-            Hint:"#2196F3",
+            Success: "var(--alert-success-border)",
+            Warning: "var(--alert-warning-border)",
+            Error: "var(--alert-error-border)",
+            Hint: "var(--alert-hint-border)",
           }
         },
         fontSize: {
