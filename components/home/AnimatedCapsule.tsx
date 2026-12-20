@@ -118,12 +118,13 @@ export default function AnimatedCapsule({
             data-hovered={isHovered}
         >
             <defs>
-                <radialGradient id={`${prefix}-blue`} cx="29%" cy="15%" r="88%">
-                    <stop offset="0%" stopColor="#e5faff" />
-                    <stop offset="27%" stopColor="#b7e3ee" />
-                    <stop offset="60%" stopColor="#87c6e2" />
-                    <stop offset="86%" stopColor="#619ccf" />
-                    <stop offset="100%" stopColor="#b4dcf3" />
+                <radialGradient id={`${prefix}-blue`} cx="29%" cy="20%" r="88%">
+                    <stop offset="0%" stopColor="#CAE5F0" />
+                    <stop offset="30%" stopColor="#C4E1ED" />
+                    <stop offset="55%" stopColor="#B2D6EA" />
+                    <stop offset="78%" stopColor="#7CCBEF" />
+                    <stop offset="92%" stopColor="#6ABBE6" />
+                    <stop offset="100%" stopColor="#2688E5" />
                 </radialGradient>
 
                 <radialGradient id={`${prefix}-pearl`} cx="29%" cy="16%" r="89%">
@@ -157,18 +158,18 @@ export default function AnimatedCapsule({
                 </linearGradient>
 
                 <linearGradient id={`${prefix}-cap`} x1="0.16" x2="0.72" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#f2fbff" />
-                    <stop offset="13%" stopColor="#cceaf7" />
-                    <stop offset="33%" stopColor="#a5d4e9" />
-                    <stop offset="66%" stopColor="#82bedf" />
-                    <stop offset="87%" stopColor="#9fcee7" />
-                    <stop offset="100%" stopColor="#d4ecf7" />
+                    <stop offset="0%" stopColor="#BADCF1" />
+                    <stop offset="13%" stopColor="#B4D8ED" />
+                    <stop offset="33%" stopColor="#ABD4ED" />
+                    <stop offset="66%" stopColor="#A0CEE9" />
+                    <stop offset="87%" stopColor="#7EBBE2" />
+                    <stop offset="100%" stopColor="#BDD8EB" />
                 </linearGradient>
 
                 <radialGradient id={`${prefix}-cap-light`} cx="68%" cy="3%" r="83%">
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.68" />
-                    <stop offset="45%" stopColor="#ffffff" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.4} />
+                    <stop offset="45%" stopColor="#FFFFFF" stopOpacity={0.08} />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity={0} />
                 </radialGradient>
 
                 <linearGradient id={`${prefix}-cavity`} x1="0" x2="1" y1="0" y2="1">
