@@ -12,6 +12,7 @@ import { PharmacyApiResponse } from "@/services/pharmacy";
 import PharmCardSkeleton from "./CardSkelleton";
 import Arrow from "@/public/icons/pharmacies/arrowHeadR"
 
+import pharmaciesBgDark from "@/public/images/pharmaciesbg-dark.svg"
 import pharmaciesBg from "@/public/images/pharmaciesbg.svg"
 import verifyIcon from "@/public/icons/pharmacies/verify";
 import locationIcon from "@/public/icons/pharmacies/location2";
@@ -168,11 +169,22 @@ const handleLoadMore = async () => {
        <div dir="rtl" className='w-full flex flex-col overflow-x-hidden'>
             <div className="bg-blue-100 relative inline-block ">
                 <div className="relative overflow-hidden w-full flex flex-col gap-20 pb-30 ">
+                    {/* Light mode background */}
                     <div
                         aria-hidden="true"
-                        className="absolute inset-0 mt-0 hidden bg-cover bg-center bg-no-repeat md:block"
+                        className="absolute inset-0 hidden bg-cover bg-center bg-no-repeat md:block dark:!hidden"
                         style={{
                             backgroundImage: `url(${pharmaciesBg.src})`,
+                            transform: "scale(-1, 1)",
+                        }}
+                    />
+
+                    {/* Dark mode background */}
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-0 hidden bg-cover bg-center bg-no-repeat md:dark:block"
+                        style={{
+                            backgroundImage: `url(${pharmaciesBgDark.src})`,
                             transform: "scale(-1, 1)",
                         }}
                     />

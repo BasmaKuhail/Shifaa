@@ -19,7 +19,7 @@ import whoAreWe from "@/public/images/whoAreWe.jpg"
 import RequestMed from "@/public/images/RequestMed.png"
 import ContatcSec from "./contactForm/ContactFormSec";
 
-import homeHeroImg from "@/public/images/empty.png"
+import homeHeroImg from "@/public/images/bubblesOnly.png"
 
 
 import AnimatedCapsule from "./AnimatedCapsule";

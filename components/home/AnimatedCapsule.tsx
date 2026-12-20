@@ -111,7 +111,7 @@ export default function AnimatedCapsule({
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 768 480"
+            viewBox="0 0 700 480"
             preserveAspectRatio="xMidYMid meet"
             className={className}
             aria-hidden="true"
