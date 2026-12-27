@@ -1,6 +1,8 @@
+import type { ElementType } from "react";
+
 export type NavItem = {
     id: number, 
-    icon: any, 
+    icon: ElementType,
     label: 
     string, 
     link: string

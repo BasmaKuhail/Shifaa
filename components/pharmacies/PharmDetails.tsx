@@ -22,6 +22,7 @@ import { useRouter } from "next/router";
 import { IconImage as Image } from "@/components/home/Icon";
 import MedNotFoundC2A from "../searchMed.tsx/MedNotFound";
 import MedCard from "../medicen/MedCard";
+import { useTranslation } from "next-i18next";
 
 import {
     getPharmacyMedicines,
@@ -34,6 +35,8 @@ export default function PharmacyDetails() {
     const SEARCH_DEBOUNCE_MS = 500;
 
     const router = useRouter();
+    const { t } = useTranslation("common");
+    const pharmacyIdParam = router.query.id;
 
     const [pharmacy, setPharmacy] = useState<Pharmacy | null>(null);
     const [loadingPharmacy, setLoadingPharmacy] = useState(false);
@@ -70,7 +73,7 @@ export default function PharmacyDetails() {
             return;
         }
 
-        const { id } = router.query;
+        const id = pharmacyIdParam;
 
         if (typeof id !== "string") {
             console.error("Invalid pharmacy ID:", id);
@@ -103,8 +106,8 @@ export default function PharmacyDetails() {
 
                     showAlert({
                         type: "Error",
-                        title: "خطأ",
-                        message: "خطأ في إيجاد الصيدلية",
+                        title: t("common.error"),
+                        message: t("pharmacyDetails.notFound"),
                     });
                 }
             } finally {
@@ -119,7 +122,7 @@ export default function PharmacyDetails() {
         return () => {
             isCancelled = true;
         };
-    }, [router.isReady, router.query.id]);
+    }, [router.isReady, pharmacyIdParam, t]);
 
     useEffect(() => {
         if (loadingPharmacy || !pharmacy) {
@@ -184,7 +187,7 @@ export default function PharmacyDetails() {
                     setPagination(null);
                 }
 
-                setErrorMed("تعذر تحميل الأدوية");
+                setErrorMed("pharmacyDetails.loadError");
             } finally {
                 if (requestId === latestRequestIdRef.current) {
                     setLoadingMed(false);
@@ -220,7 +223,7 @@ export default function PharmacyDetails() {
 
     const ownerName = useMemo(() => {
         if (!pharmacy?.owner) {
-            return "غير متوفر";
+            return "";
         }
 
         return [
@@ -234,21 +237,21 @@ export default function PharmacyDetails() {
     const contact: ContactCardItem[] = [
         {
             id: 1,
-            title: "رقم الهاتف",
+            title: t("common.phone"),
             text: pharmacy?.phone,
             icon: call,
         },
         {
             id: 2,
-            title: "المالك",
+            title: t("pharmacyDetails.owner"),
             text:
                 pharmacy?.owner_name ||
-                ownerName,
+                ownerName || t("pharmacyDetails.unavailable"),
             icon: profile,
         },
         {
             id: 3,
-            title: "العنوان",
+            title: t("pharmacyDetails.address"),
             text: pharmacy?.full_address || pharmacy?.address,
             icon: location,
         },
@@ -256,7 +259,7 @@ export default function PharmacyDetails() {
 
     return (
         <div
-            dir="rtl"
+            dir={router.locale === "en" ? "ltr" : "rtl"}
             className="flex w-full flex-col overflow-x-hidden"
         >
             <div className="relative inline-block bg-blue-100 pb-20">
@@ -273,7 +276,6 @@ export default function PharmacyDetails() {
 
                 <div className="mt-20 flex w-full px-4 md:px-8 lg:px-20 xl:px-30">
                     <div
-                        dir="rtl"
                         className="flex w-full flex-col justify-start rounded-[14px] bg-white p-15 shadow-sm"
                     >
                         {/* Pharmacy header */}
@@ -294,12 +296,12 @@ export default function PharmacyDetails() {
                                 <div className="flex flex-row items-center gap-3">
                                     <p className="text-center text-27px font-bold md:text-[30px]">
                                         {pharmacy?.name ||
-                                            "اسم الصيدلية"}
+                                            t("pharmacyDetails.name")}
                                     </p>
 
                                     <Image
                                         src={verified}
-                                        alt="Verified pharmacy"
+                                        alt={t("pharmacyDetails.verified")}
                                         width={20}
                                         height={20}
                                         className="mt-1 shrink-0"
@@ -307,15 +309,7 @@ export default function PharmacyDetails() {
                                 </div>
 
                                 <p className="hidden md:block md:w-[90%] lg:w-[60%]">
-                                    {pharmacy?.name
-                                        ? `${pharmacy.name} `
-                                        : "اسم الصيدلية "}
-
-                                    أحد صيدليات شفاء المعتمدة،
-                                    تصفح أدوية الصيدلية بالأسفل
-                                    ولا تتردد في تقديم طلب دواء
-                                    في حال لم تجد الدواء الذي
-                                    تبحث عنه.
+                                    {t("pharmacyDetails.description", { name: pharmacy?.name || t("pharmacyDetails.name") })}
                                 </p>
                             </div>
                         </div>
@@ -354,13 +348,12 @@ export default function PharmacyDetails() {
                         {/* Medicine search */}
                         <div className="mt-10 mb-10 flex w-full flex-col items-start justify-center gap-5">
                             <p className="text-btn font-[500]">
-                                ابحث عن الأدوية الموجودة في
-                                هذه الصيدلية
+                                {t("pharmacyDetails.searchHeading")}
                             </p>
 
                             <SearchInput
                                 isHome={false}
-                                label="ابحث عن دواء..."
+                                label={t("pharmacyDetails.search")}
                                 value={searchInput}
                                 onChange={
                                     setSearchInput
@@ -373,7 +366,7 @@ export default function PharmacyDetails() {
                             currentPage === 1 && (
                                 <div className="flex min-h-[200px] w-full items-center justify-center">
                                     <p className="text-black-300">
-                                        جاري تحميل الأدوية...
+                                        {t("pharmacyDetails.loading")}
                                     </p>
                                 </div>
                             )}
@@ -383,7 +376,7 @@ export default function PharmacyDetails() {
                             medicines.length === 0 && (
                                 <div className="flex min-h-[200px] w-full items-center justify-center">
                                     <p className="text-black-300">
-                                        لا توجد أدوية
+                                        {t("pharmacyDetails.empty")}
                                     </p>
                                 </div>
                         )}
@@ -394,7 +387,7 @@ export default function PharmacyDetails() {
                             medicines.length === 0 && (
                                 <div className="flex min-h-[200px] w-full items-center justify-center">
                                     <p className="text-red-500">
-                                        {errorMed}
+                                        {t(errorMed)}
                                     </p>
                                 </div>
                             )}
@@ -459,9 +452,7 @@ export default function PharmacyDetails() {
                                         md:px-6
                                     "
                                 >
-                                    {loadingMed
-                                        ? "جاري التحميل..."
-                                        : "عرض المزيد"}
+                                    {t(loadingMed ? "pharmacies.loading" : "pharmacies.loadMore")}
                                 </button>
                             </div>
                         )}

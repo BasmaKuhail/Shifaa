@@ -4,7 +4,6 @@ import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 import { Contrast } from "lucide-react";
 
-import AttachmentProfileIcon from "@/components/AttachmentProfileIcon";
 import profile from "@/public/icons/profile/profile";
 import logout from "@/public/icons/profile/logout";
 import medication from "@/public/icons/profile/medication";
@@ -19,6 +18,7 @@ import { logout as logoutService } from "@/services/auth";
 import { User } from "@/types/UserType";
 import { clearUserNotifications } from "@/lib/notifications";
 import ProfileIconContainer from "../ProfileIconContainer";
+import { useTranslation } from "next-i18next";
 
 type Props = {
   user: User;
@@ -27,7 +27,18 @@ type Props = {
 
 export default function MainMenu({ user, setIsSettingsOpen }: Props) {
   const router = useRouter();
+  const { t } = useTranslation("common");
   const { theme, setTheme } = useTheme();
+  const menuLabels: Record<string, string> = {
+    "حسابي": "profileMenu.account",
+    "تغيير كلمة المرور": "profileMenu.password",
+    "انضمام كصيدلي": "profileMenu.pharmacist",
+    "إنشاء صيدلية": "profileMenu.createPharmacy",
+    "الطلبات والدعوات": "profileMenu.invitations",
+    "طلب دواء": "profileMenu.requestMedicine",
+    "طلب انضمام لصيدلية": "profileMenu.joinPharmacy",
+    "تسجيل خروج": "profileMenu.logout",
+  };
 
   const dropDownItems = [
     {
@@ -143,7 +154,7 @@ export default function MainMenu({ user, setIsSettingsOpen }: Props) {
         <div className="flex flex-row items-center gap-4">
           <ProfileIconContainer width={40} isCircle={false} />
 
-          <div dir="rtl" className="flex flex-col">
+          <div className="flex flex-col">
             <p className="text-sm font-semibold">{user.firstName}</p>
             <p className="text-sm text-black-500">{user.email}</p>
           </div>
@@ -152,19 +163,19 @@ export default function MainMenu({ user, setIsSettingsOpen }: Props) {
       <div className="flex items-center justify-between gap-4 px-6 pt-5">
         <label htmlFor="profile-theme" className="flex items-center gap-4 text-sm font-[500]">
           <Contrast size={24} aria-hidden="true" />
-          المظهر
+          {t("profileMenu.appearance")}
         </label>
         <select
           id="profile-theme"
-          aria-label="المظهر"
+          aria-label={t("profileMenu.appearance")}
           className="rounded-sm border border-black-200 bg-white p-2 text-sm text-black-600"
           value={theme ?? "system"}
           disabled={!theme}
           onChange={(event) => setTheme(event.target.value)}
         >
-          <option value="system">تلقائي (حسب الجهاز)</option>
-          <option value="light">فاتح</option>
-          <option value="dark">داكن</option>
+          <option value="system">{t("profileMenu.system")}</option>
+          <option value="light">{t("profileMenu.light")}</option>
+          <option value="dark">{t("profileMenu.dark")}</option>
         </select>
       </div>
       <div className="flex flex-col gap-2 pt-5">
@@ -176,9 +187,9 @@ export default function MainMenu({ user, setIsSettingsOpen }: Props) {
           >
             <div className="flex flex-row gap-4">
               <Image src={item.icon} alt="icon" width={24} />
-              <p className="text-sm font-[500]">{item.title}</p>
+              <p className="text-sm font-[500]">{t(menuLabels[item.title])}</p>
             </div>
-            {item.arrow && <Image className="scale-x-[-1]" src={item.arrow} alt="arrow" />}
+            {item.arrow && <Image className={router.locale === "en" ? "" : "scale-x-[-1]"} src={item.arrow} alt="" />}
           </div>
         ))}
       </div>

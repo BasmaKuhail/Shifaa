@@ -20,9 +20,9 @@ export default function HomeNav({isMenuOpened, setIsMenuOpened}:mobileNavProps){
     const router = useRouter();
     const dashboardBtn = () => {
             if (user && user?.role === "pharmacist" && user?.pharmacy_id){
-                return <BtnEmpty onClick={() => {router.push("/pharmacy-dashboard/pharmInfo")}}>لوحة التحكم</BtnEmpty>
+                return <BtnEmpty onClick={() => {router.push("/pharmacy-dashboard/pharmInfo")}}>{router.locale === "en" ? "Dashboard" : "لوحة التحكم"}</BtnEmpty>
             } else if (user && user?.role === "admin"){
-                return <BtnEmpty onClick={() => {router.push("/admin-dashboard/pharmacist-requests")}}>لوحة التحكم</BtnEmpty>
+                return <BtnEmpty onClick={() => {router.push("/admin-dashboard/pharmacist-requests")}}>{router.locale === "en" ? "Dashboard" : "لوحة التحكم"}</BtnEmpty>
             }else{
                 return <div className="px-20"></div>
             }
@@ -40,9 +40,9 @@ export default function HomeNav({isMenuOpened, setIsMenuOpened}:mobileNavProps){
             {user && <ProNotCont user={user}/>}
             <div className="flex flex-col gap-2">
                 {headerItems.map((item) => (
-                    <p key={item.id} className={`text-btn cursor-pointer hover:underline ${router.pathname === item.link ? "font-bold" : ""} border-b border-b-black-200 pb-3`}><Link href={item.link}>{item.title}</Link></p>
+                    <p key={item.id} className={`text-btn cursor-pointer hover:underline ${router.pathname === item.link ? "font-bold" : ""} border-b border-b-black-200 pb-3`}><Link href={item.link}>{router.locale === "en" ? item.titleEn : item.title}</Link></p>
                 ))}
-                {!user && <p className={`text-btn cursor-pointer hover:underline ${router.pathname === "/auth/login" ? "font-bold" : ""} border-b border-b-black-200 pb-3`}><Link href={"/auth/login"}>تسجيل الدخول</Link></p>}
+                {!user && <p className={`text-btn cursor-pointer hover:underline ${router.pathname === "/auth/login" ? "font-bold" : ""} border-b border-b-black-200 pb-3`}><Link href={"/auth/login"}>{router.locale === "en" ? "Log in" : "تسجيل الدخول"}</Link></p>}
 
                 <div 
                     className={`w-full mt-10 flex items-center justify-center `}

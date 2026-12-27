@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { ApplicationFile } from "@/types/PharmacistApplication";
 import { getAttachment } from "@/services/admin";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ type FileViewerProps = {
 };
 
 export default function FileViewer({ file, label, id }: FileViewerProps) {
+  const { t } = useTranslation("common");
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +28,7 @@ export default function FileViewer({ file, label, id }: FileViewerProps) {
     if (!attachmentUrl) {
       setObjectUrl(null);
       setIsLoading(false);
-      setError("رابط الملف غير متوفر");
+      setError("dashboard.fileLinkIsUnavailable");
       return;
     }
 
@@ -50,7 +52,7 @@ export default function FileViewer({ file, label, id }: FileViewerProps) {
         setObjectUrl(generatedObjectUrl);
       } catch (error) {
         if (!isCancelled) {
-          setError("فشل تحميل الملف");
+          setError("dashboard.couldNotLoadTheFile");
           console.error("Failed to load attachment:", {
             attachmentUrl,
             error,
@@ -78,7 +80,7 @@ export default function FileViewer({ file, label, id }: FileViewerProps) {
     return (
       <div className="flex flex-col gap-2">
         <p className="font-semibold">{label}</p>
-        <p className="text-center text-black-300">لا يوجد ملف</p>
+        <p className="text-center text-black-300">{t("dashboard.noFile")}</p>
       </div>
     );
   }
@@ -86,7 +88,7 @@ export default function FileViewer({ file, label, id }: FileViewerProps) {
   if (isLoading) {
     return (
       <p className="text-center text-black-500">
-        جاري تحميل الملف...
+        {t("dashboard.loadingFile")}
       </p>
     );
   }
@@ -94,7 +96,7 @@ export default function FileViewer({ file, label, id }: FileViewerProps) {
   if (error) {
     return (
       <div className="flex flex-col gap-2">
-        <p className="text-btn text-center text-red-500">{error}</p>
+        <p className="text-btn text-center text-red-500">{t(error)}</p>
       </div>
     );
   }
@@ -128,7 +130,7 @@ export default function FileViewer({ file, label, id }: FileViewerProps) {
           rel="noopener noreferrer"
           className="w-fit text-blue-600 underline"
         >
-          فتح الملف
+          {t("dashboard.openFile")}
         </a>
       )}
     </div>

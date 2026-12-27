@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { useContext, useMemo, useState } from "react"; 
 import Row from "./Row"; 
 import { PharmacyTeamMember } from "@/types/PharmacyType";
@@ -7,7 +8,8 @@ type TableProps = {
     pharmacistsArr?: PharmacyTeamMember[]; 
     onEdit:boolean 
 } 
-export default function Table({pharmacistsArr, onEdit=false}: TableProps){ 
+export default function Table({pharmacistsArr, onEdit=false}: TableProps){
+  const { t } = useTranslation("common"); 
     const [checkBoxChecked, setCheckBoxChecked] = useState(false);
     const [checkedItems, setCheckedItems] = useState<number[]>([]); 
 
@@ -38,11 +40,11 @@ export default function Table({pharmacistsArr, onEdit=false}: TableProps){
                 {onEdit && <div className="w-6" />} 
                     <Row 
                         data={{
-                            firstName: "الاسم الأول", 
-                            lastName: "الاسم الثاني", 
-                            phone: "رقم التواصل", 
-                            email: "البريد الالكتروني", 
-                            role: "الدور"
+                            firstName: t("dashboard.firstName"), 
+                            lastName: t("dashboard.lastName"), 
+                            phone: t("dashboard.contactNumber"), 
+                            email: t("dashboard.email2"), 
+                            role: t("dashboard.role")
                         }} 
                         columnClassNames={{
                             firstName: "flex-1",
@@ -54,10 +56,10 @@ export default function Table({pharmacistsArr, onEdit=false}: TableProps){
                         
                     /> 
             </div>
-            {loading && <p>جاري تحميل البيانات...</p>} 
+            {loading && <p>{t("dashboard.loadingInformation")}</p>} 
         
             {!loading && team.length === 0 &&
-                <p>لا يوجد صيادلة عاملون في هذه الصيدلية</p>
+                <p>{t("dashboard.noPharmacistsWorkAtThisPharmacy")}</p>
             }
             {!loading && 
                 team.map((pharmacist) => ( 
@@ -79,7 +81,7 @@ export default function Table({pharmacistsArr, onEdit=false}: TableProps){
                                 last_name: pharmacist.last_name, 
                                 phone_number: pharmacist.phone_number, 
                                 email: pharmacist.email, 
-                                role: pharmacist.role
+                                role: pharmacist.role ? t(`dashboard.roles.${pharmacist.role}`, { defaultValue: pharmacist.role }) : "—"
                             }}
                             columnClassNames={{
                                 first_name: "flex-1",

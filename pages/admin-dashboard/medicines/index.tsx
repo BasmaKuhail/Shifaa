@@ -1,16 +1,18 @@
+import { useTranslation } from "next-i18next";
 import ImportMedicines from "@/components/adminDashboard/medicines/ImportMedicines";
 import { adminNav } from "@/config/navigations";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import Head from "next/head";
 
-export default function medicinesExcel(){
+export default function MedicinesExcel(){
+  const { t } = useTranslation("common");
     return(
         <>
             <Head>
-                <title>اضافة أدوية | شفاء</title>
+                <title>{t("dashboard.importMedicinesShifaa")}</title>
                 <meta
                     name="description"
-                    content="تستطيع اضافة الأدوية كملف اكسل."
+                    content={t("dashboard.importMedicinesFromAnExcelFile")}
                 />
                 <meta name="robots" content="index, nofollow" />
             </Head>

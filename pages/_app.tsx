@@ -2,7 +2,7 @@ import "../styles/globals.css";
 import "react-toastify/dist/ReactToastify.css";
 
 import type { AppProps } from "next/app";
-import type { ReactElement, ReactNode } from "react";
+import { useEffect, type ReactElement, type ReactNode } from "react";
 import Head from "next/head";
 import { Tajawal } from "next/font/google";
 import { appWithTranslation } from "next-i18next";
@@ -21,6 +21,8 @@ import { AppToastContainer } from "@/components/alerts/AlertContainer";
 import { MedicinesProvider } from "@/contexts/MedicinesContext";
 import PwaRegistration from "@/components/PwaRegistration";
 import { MedicineRequestProvider } from "@/contexts/MedREquests";
+import ar from "@/public/locales/ar/common.json";
+import en from "@/public/locales/en/common.json";
 
 const tajawal = Tajawal({
   subsets: ["arabic"],
@@ -41,6 +43,11 @@ function MyApp({
   pageProps,
 }: AppPropsWithLayout) {
   const router = useRouter();
+
+  useEffect(() => {
+    document.documentElement.lang = router.locale === "en" ? "en" : "ar";
+    document.documentElement.dir = router.locale === "en" ? "ltr" : "rtl";
+  }, [router.locale]);
 
   const getLayout =
     Component.getLayout ?? ((page: ReactElement) => page);
@@ -75,10 +82,10 @@ function MyApp({
       className={`${tajawal.className} ${tajawal.variable}`}
     >
       <Head>
-          <title>شفاء</title>
+          <title>{router.locale === "en" ? "Shifaa" : "شفاء"}</title>
           <meta
             name="description"
-            content=".تصفح منصة شفاء"
+            content={router.locale === "en" ? "Find medicines and pharmacies with Shifaa." : "تصفح منصة شفاء للبحث عن الأدوية والصيدليات."}
           />
           <meta name="robots" content="index, nofollow" />
           <meta name="mobile-web-app-capable" content="yes" />
@@ -111,4 +118,9 @@ function MyApp({
   );
 }
 
-export default appWithTranslation(MyApp);
+export default appWithTranslation(MyApp, {
+  i18n: { defaultLocale: "ar", locales: ["ar", "en"] },
+  defaultNS: "common",
+  ns: ["common"],
+  resources: { ar: { common: ar }, en: { common: en } },
+});

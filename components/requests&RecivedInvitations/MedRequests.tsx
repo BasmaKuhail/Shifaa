@@ -1,7 +1,11 @@
+import { useTranslation } from "next-i18next";
+import Link from "next/link";
+
 export default function MedRequests(){
+    const { t } = useTranslation("common");
     return(
         <div className="flex flex-row gap-2 justify-center items-center pb-5">
-            لم تقدم اي طلبات ادوية <a href="/request-medication" className="text-blue-1000 font-semibold underline">اضغط هنا لتقديم طلب</a>
+            {t("invitations.noMedicineRequests")} <Link href="/request-medication" className="text-blue-1000 font-semibold underline">{t("invitations.requestMedicine")}</Link>
         </div>
     )
 }

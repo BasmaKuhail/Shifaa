@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { UserContext } from "@/contexts/UserContext";
 import { useContext } from "react";
 import Card from "../pharmacyDashboard/PharmacyInfo/CardContainer";
@@ -8,26 +9,27 @@ import medcin from "@/public/icons/adminDashboard/medicen"
 import updates from "@/public/icons/adminDashboard/updates"
 import Item from "./Item";
 export default function AdminDashboard() {
+  const { t } = useTranslation("common");
     const {user, loading} = useContext(UserContext);
     
     const headItems = [
         {
             id:1,
-            title: "كل الأدوية",
+            title: t("dashboard.allMedicines"),
             icon: medcin,
             iconWidth:50,
             number:265
         },
         {
             id:2,
-            title: "كل الطلبات",
+            title: t("dashboard.allRequests"),
             icon: comment,
             iconWidth:50,
             number:265
         },
         {
             id:3,
-            title: "أخر تحديث",
+            title: t("dashboard.lastUpdated"),
             icon: updates,
             iconWidth:50,
             date:"19-11-2026"
@@ -36,7 +38,7 @@ export default function AdminDashboard() {
     ]
     return(
         <div className="flex flex-col gap-10 mt-13 mb-40 w-full">
-            <p className="font-semibold text-27px">مرحباً {user?.firstName} 👋🏼</p>
+            <p className="font-semibold text-27px">{t("dashboard.hello")} {user?.firstName} 👋🏼</p>
             <Card>
                 <div className="flex flex-col xl:flex-row w-full gap-4 items-center justify-between">
                     {headItems.map((item, index)=> (

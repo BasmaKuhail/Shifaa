@@ -3,6 +3,7 @@ import DropDownMenu from "./DropDownMenu";
 import { IconImage as Image } from "@/components/home/Icon";
 import filterArrowDown from "@/public/icons/filterArrowDown"
 import MinimumDistanceSlider from "./PriceSlider";
+import { useTranslation } from "next-i18next";
 
 
 type filterProps ={
@@ -19,6 +20,7 @@ const MAX_PRICE = 200;
 
 
 export default function Price({min, max, setMin, setMax, title,dropDownOpened, setDropDownOpened}:filterProps){
+    const { t } = useTranslation("common");
     const handleClick = () =>{
         setDropDownOpened((prev) => (prev === title ? null : title));
         console.log("title" , dropDownOpened)
@@ -55,7 +57,7 @@ const handleReset = () => {
   setMax(MAX_PRICE);
 };
     return(
-        <div dir="ltr" className="relative flex flex-col">
+        <div className="relative flex flex-col">
             <div 
                 className= {`group  
                     p-2 px-4 rounded-[30px] flex flex-row-reverse gap-3 cursor-pointer w-fit
@@ -77,9 +79,9 @@ const handleReset = () => {
                     <p className="text-inpt">{title}</p>
                       
             </div>
-            <div className="absolute top-full right-0">
+            <div className="absolute top-full start-0 z-10">
                 {(dropDownOpened === title) && 
-                    <DropDownMenu title="السعر" action={<button onClick={()=> handleReset()} className="hover:underline text-xs">اعادة الضبط</button>}>
+                    <DropDownMenu title={t("search.price")} action={<button onClick={()=> handleReset()} className="hover:underline text-xs">{t("search.reset")}</button>}>
                         <div className="flex flex-row w-full items-center justify-between gap-5">
                             <div className="flex flex-row gap-1 items-center text-black-500">
                                 <input 

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "next-i18next";
+
 import Input from "@/components/register/input";
 import EmptyPetrolBtn from "@/components/adminDashboard/requests/EpmtyPetrolBtn";
 import Card from "../PharmacyInfo/CardContainer";
@@ -57,6 +59,7 @@ const initialMedicineData: MedicineFormData = {
 const SEARCH_DEBOUNCE_MS = 500;
 
 export default function AddMed() {
+  const { t } = useTranslation("common");
   const { pharmacy, loading } = useContext(PharmacyContext);
 
   const [medicines, setMedicines] = useState<Medicine[]>([]);
@@ -114,14 +117,12 @@ export default function AddMed() {
         );
 
         setMedicines([]);
-        setMedicinesError(
-          "تعذر تحميل قائمة الأدوية",
-        );
+        setMedicinesError("dashboard.couldNotLoadMedicines");
 
         showAlert({
           type: "Error",
-          title: "خطأ",
-          message: "تعذر تحميل قائمة الأدوية",
+          title: t("dashboard.error"),
+          message: t("dashboard.couldNotLoadMedicines"),
         });
       } finally {
         if (
@@ -131,7 +132,7 @@ export default function AddMed() {
         }
       }
     },
-    [],
+    [t],
   );
 
   useEffect(() => {
@@ -253,9 +254,9 @@ export default function AddMed() {
     ) {
       showAlert({
         type: "Hint",
-        title: "تلميح",
+        title: t("dashboard.notice2"),
         message:
-          "الرجاء تعبئة جميع الحقول المطلوبة",
+          t("dashboard.pleaseCompleteAllRequiredFields"),
       });
 
       return;
@@ -271,15 +272,15 @@ export default function AddMed() {
       !Number.isInteger(globalMedicineId) ||
       globalMedicineId <= 0
     ) {
-      setMedicinesError("يرجى اختيار الدواء");
+      setMedicinesError("dashboard.pleaseSelectAMedicine");
       return;
     }
 
     if (!Number.isFinite(price) || price <= 0) {
       showAlert({
         type: "Hint",
-        title: "تلميح",
-        message: "السعر يجب ان يكون عدد موجب",
+        title: t("dashboard.notice2"),
+        message: t("dashboard.thePriceMustBePositive"),
       });
 
       return;
@@ -288,8 +289,8 @@ export default function AddMed() {
     if (loading || !pharmacy) {
       showAlert({
         type: "Error",
-        title: "خطأ",
-        message: "تعذر ايجاد الصيدلية!",
+        title: t("dashboard.error"),
+        message: t("dashboard.couldNotFindThePharmacy"),
       });
 
       return;
@@ -331,8 +332,8 @@ export default function AddMed() {
 
       showAlert({
         type: "Success",
-        title: "نجاح!",
-        message: "تم اضافة الدواء بنجاح!",
+        title: t("dashboard.success2"),
+        message: t("dashboard.medicineAddedSuccessfully"),
       });
     } catch (error) {
       console.error(
@@ -341,7 +342,7 @@ export default function AddMed() {
       );
 
       let errorMessage =
-        "تعذر إضافة الدواء";
+        t("dashboard.couldNotAddTheMedicine");
 
       if (axios.isAxiosError(error)) {
         console.error(
@@ -375,7 +376,7 @@ export default function AddMed() {
 
       showAlert({
         type: "Error",
-        title: "خطأ!",
+        title: t("dashboard.error2"),
         message: errorMessage,
       });
     }
@@ -383,19 +384,19 @@ export default function AddMed() {
 
   return (
     <div
-      dir="rtl"
+      
       className="mt-13 mb-40 flex w-full flex-col gap-10"
     >
       <p className="text-27px font-semibold">
-        إضافة دواء
+        {t("dashboard.addMedicine")}
       </p>
 
-      <Card title="معلومات الدواء">
+      <Card title={t("dashboard.medicineInformation")}>
         <div className="flex w-full flex-col px-10">
           <div className="text-inpt text-black-500">
             <Dropdown
-              label="الاسم العلمي"
-              placeholder="ابحث عن الاسم العلمي"
+              label={t("dashboard.scientificName")}
+              placeholder={t("dashboard.searchByScientificName")}
               value={selectedMedicineId}
               options={scientificNameOptions}
               onChange={handleMedicineChange}
@@ -405,15 +406,15 @@ export default function AddMed() {
               )}
               editable
               loading={isLoadingMedicines}
-              errorMsg={medicinesError}
-              noResultsText="لا توجد أدوية مطابقة"
+              errorMsg={medicinesError ? t(medicinesError) : ""}
+              noResultsText={t("dashboard.noMatchingMedicines")}
             />
 
             <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
               <Input
-                label="الاسم التجاري"
+                label={t("dashboard.brandName")}
                 type="text"
-                inputText="الاسم التجاري"
+                inputText={t("dashboard.brandName")}
                 value={medicineData.trade_name}
                 onChange={createStringChangeHandler(
                   "trade_name",
@@ -428,9 +429,9 @@ export default function AddMed() {
               />
 
               <Input
-                label="الشكل"
+                label={t("dashboard.form")}
                 type="text"
-                inputText="الشكل الدوائي"
+                inputText={t("dashboard.dosageForm")}
                 value={
                   medicineData.dosage_form
                 }
@@ -447,9 +448,9 @@ export default function AddMed() {
               />
 
               <Input
-                label="التركيز"
+                label={t("dashboard.strength")}
                 type="text"
-                inputText="التركيز"
+                inputText={t("dashboard.strength")}
                 value={medicineData.strength}
                 onChange={createStringChangeHandler(
                   "strength",
@@ -464,9 +465,9 @@ export default function AddMed() {
               />
 
               <Input
-                label="السعر"
+                label={t("dashboard.price")}
                 type="number"
-                inputText="أدخل السعر"
+                inputText={t("dashboard.enterThePrice")}
                 value={
                   medicineData.price !== null
                     ? String(
@@ -518,17 +519,16 @@ export default function AddMed() {
             </div>
 
             <div className="mt-3 flex flex-col gap-2">
-              <label className="text-right text-sm font-bold">
-                صورة الدواء (اختياري)
+              <label className="text-start text-sm font-bold">
+                {t("dashboard.medicineImageOptional")}
               </label>
 
               <p className="text-inpt text-black-500">
-                ملاحظة: تقبل أنواع الصور
-                التالية: png, jpeg, jpg
+                {t("dashboard.supportedImageFormatsPngJpegAndJpg")}
               </p>
 
               <AddImage
-                label="صورة 1"
+                label={t("dashboard.image1")}
                 onImageChange={(
                   file: File | null,
                 ) => {
@@ -547,12 +547,12 @@ export default function AddMed() {
 
       <div className="flex flex-row gap-5">
         <PetrolBtn
-          text="إضافة"
+          text={t("dashboard.add")}
           onClick={handleSubmit}
         />
 
         <EmptyPetrolBtn
-          text="إلغاء"
+          text={t("dashboard.cancel")}
           onClick={handleReset}
         />
       </div>

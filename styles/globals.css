@@ -67,6 +67,18 @@ body {
   overflow-x: hidden;
 }
 
+/* Native region selects and their options need explicit theme colors. */
+.region-select,
+.region-select option {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+.region-select:disabled {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 6px;

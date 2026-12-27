@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { showAlert } from "@/components/alerts/AlertContainer";
 import PetrolBtn from "@/components/pharmacyDashboard/PharmacyInfo/invitePopup/PetrolBtn";
 import PopupContainer from "@/components/pharmacyDashboard/PharmacyInfo/PopUpContainer";
@@ -14,6 +15,7 @@ type popUpProps = {
     rejectMsg:string
 }
 export default function PopUpPharmacyRequests ({id, popupType, setShowPopup, name, rejectMsg}:popUpProps){
+  const { t } = useTranslation("common");
     const [ isSubmitting, setIsSubmited] = useState(false);
 
     const onClose = () => {
@@ -26,7 +28,7 @@ export default function PopUpPharmacyRequests ({id, popupType, setShowPopup, nam
                 showAlert({
                     type:"Success",
                     title:"Success",
-                    message:"تم قبول الطلب بنجاح"
+                    message:t("dashboard.requestAcceptedSuccessfully")
                 });
                 
                 setShowPopup(false);
@@ -34,8 +36,8 @@ export default function PopUpPharmacyRequests ({id, popupType, setShowPopup, nam
                 console.error(error);
                 showAlert({
                     type:"Error",
-                    title:"خطأ",
-                    message:"حدث خطأ!"
+                    title:t("dashboard.error"),
+                    message:t("dashboard.somethingWentWrong")
                 });
                 setIsSubmited(false);
             }
@@ -50,15 +52,15 @@ export default function PopUpPharmacyRequests ({id, popupType, setShowPopup, nam
             showAlert({
                     type:"Success",
                     title:"Success",
-                    message:"تم رفض الطلب بنجاح"
+                    message:t("dashboard.requestRejectedSuccessfully")
                 });
             setShowPopup(false);
         } catch (error) {
             console.error(error);
                 showAlert({
                     type:"Error",
-                    title:"خطأ",
-                    message:"حدث خطأ!"
+                    title:t("dashboard.error"),
+                    message:t("dashboard.somethingWentWrong")
                 });
                 setIsSubmited(false);
         }
@@ -66,9 +68,9 @@ export default function PopUpPharmacyRequests ({id, popupType, setShowPopup, nam
 
     const text = () => {
         if(popupType === "accept")
-            return "هل تريد قبول طلب:" 
+            return t("dashboard.acceptRequest") 
         else if (popupType === "reject")
-            return " هل تريد رفض طلب:"
+            return t("dashboard.rejectRequest")
     }
     const functionToCall = () => {
         if(popupType === "accept"){
@@ -83,10 +85,10 @@ export default function PopUpPharmacyRequests ({id, popupType, setShowPopup, nam
         return(
             <PopupContainer onClose={onClose}>
                 <div className="flex flex-col items-center justify-center mt-5">
-                    <p className="text-btn font-semibold">{text()}{name}</p>
+                    <p className="text-btn font-semibold">{text()} {name}</p>
                     <div className="flex flex-row items-center gap-5 mt-5">
-                        <PetrolBtn text={isSubmitting? "...جاري التسليم" : "نعم"} onClick={() => functionToCall()}/>
-                        <PetrolBtn text="لا" onClick={onClose}/>
+                        <PetrolBtn text={isSubmitting? t("dashboard.submitting2") : t("dashboard.yes")} onClick={() => functionToCall()}/>
+                        <PetrolBtn text={t("dashboard.no")} onClick={onClose}/>
                     </div>
                 </div>
             </PopupContainer>

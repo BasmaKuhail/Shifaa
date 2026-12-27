@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { IconImage as Image } from "@/components/home/Icon";
 import Card from "../PharmacyInfo/CardContainer";
 import search from "@/public/icons/search"
@@ -14,6 +15,7 @@ import { useRouter } from "next/router";
 import Rquests from "./Requests";
 
 export default function Invitations() {
+  const { t, i18n } = useTranslation("common");
     const { pharmacy, loading: isPharmacyLoading } =
     useContext(PharmacyContext);
 
@@ -47,7 +49,7 @@ export default function Invitations() {
 
                 if (!isCancelled) {
                     setInvitations([]);
-                    setErrorMessage("تعذر تحميل الدعوات المرسلة");
+                    setErrorMessage("dashboard.couldNotLoadSentInvitations");
                 }
             } finally {
                 if (!isCancelled) {
@@ -68,12 +70,12 @@ export default function Invitations() {
     }
     return(
         <div className="flex flex-col mt-13 mb-40 w-full">
-            <p className="font-semibold text-27px mb-10">إدارة الدعوات وطلبات الانضمام</p>
-            <Card title="الدعوات المرسلة والحالات" scrollable >
+            <p className="font-semibold text-27px mb-10">{t("dashboard.manageInvitationsAndJoinRequests")}</p>
+            <Card title={t("dashboard.sentInvitationsAndStatuses")} scrollable >
                 <div className="flex w-full flex-col px-10">
                     <div className="text-black-500 text-inpt">
                         <Row 
-                            data={{pharmacistName: "اسم الصيدلي", phone: "رقم التواصل", email: "البريد الإلكتروني", date:"وقت الارسال", status: "حالة الدعوة"}} 
+                            data={{pharmacistName: t("dashboard.pharmacistName"), phone: t("dashboard.contactNumber"), email: t("dashboard.email"), date:t("dashboard.sentAt"), status: t("dashboard.invitationStatus")}} 
                             isFirst
                             columnClassNames={{
                                 pharmacistName: "flex-1",
@@ -86,11 +88,11 @@ export default function Invitations() {
                             }}
                         />
                     </div>
-                    {(isPharmacyLoading || isLoadingInvitations) && <p className="py-6 text-center text-black-500">جاري تحميل الدعوات المرسلة...</p>}
+                    {(isPharmacyLoading || isLoadingInvitations) && <p className="py-6 text-center text-black-500">{t("dashboard.loadingSentInvitations")}</p>}
 
-                    {errorMessage &&  <p className="py-6 text-center text-red-500">{errorMessage}</p>}
+                    {errorMessage &&  <p className="py-6 text-center text-red-500">{t(errorMessage)}</p>}
 
-                    {!(isPharmacyLoading || isLoadingInvitations) && invitations.length === 0 && <p className="py-6 text-center text-black-500">لا توجد دعوات مرسلة</p>}
+                    {!(isPharmacyLoading || isLoadingInvitations) && invitations.length === 0 && <p className="py-6 text-center text-black-500">{t("dashboard.noSentInvitations")}</p>}
                     
                     {invitations.map((invitation) => (
                         <div key={invitation.id}  className="flex border-t border-gray-200 w-full items-center text-inpt">
@@ -103,7 +105,7 @@ export default function Invitations() {
                                     email:
                                     invitation.pharmacist.user.email,
                                     date: formatInvitationDate(
-                                        invitation.created_at,
+                                        invitation.created_at, i18n.language,
                                         ),
                                     status: (
                                     <StatusHolder status={invitation.status} />

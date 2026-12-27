@@ -28,7 +28,6 @@ export default function Tip({tip, width}:tipProps){
     return(
         <motion.div
             variants={item}
-            dir="rtl"
             style={{ ["--tip-width" as any]: `${width}%` }}
             className="flex flex-col gap-6 items-center text-center w-full lg:w-[var(--tip-width)]"
         >

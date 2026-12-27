@@ -23,7 +23,6 @@ export default function Item ({logo, text}:itemProps){
     return(
         <motion.div
             variants={item}
-            dir="rtl"
             className="bg-white rounded-[32px] flex flex-row items-center gap-3 p-3 w-full h-full"
         >
             <Icon icon={logo} width={30}/>

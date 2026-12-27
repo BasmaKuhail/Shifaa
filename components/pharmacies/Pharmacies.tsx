@@ -22,6 +22,8 @@ import PharmacyNetworkFeature, {
 } from "./PharmacyNetworkFeature";
 import GridIcon from "@/public/icons/pharmacies/grid";
 import ListIcon from "@/public/icons/pharmacies/list";
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 
 const pharmacyNetworkFeatures: PharmacyNetworkFeatureItem[] = [
   {
@@ -42,6 +44,9 @@ const pharmacyNetworkFeatures: PharmacyNetworkFeatureItem[] = [
 ];
 
 export default function Pharmacies() {
+    const { t } = useTranslation("common");
+    const isEnglish = useRouter().locale === "en";
+    const translatedFeatures = t("pharmacies.features", { returnObjects: true });
     const [userInput, setUserInput] = useState("");
     const [pharmacies, setPharmacies] = useState<PharmacyApiResponse[]>([]);
     const [loading, setLoading] = useState(true);
@@ -162,11 +167,11 @@ const handleLoadMore = async () => {
 
     const skeletonCount = Math.max(pharmacies.length, 8);
     const visiblePharmacies = [...pharmacies].sort((firstPharmacy, secondPharmacy) =>
-        firstPharmacy.name.localeCompare(secondPharmacy.name, "ar"),
+        firstPharmacy.name.localeCompare(secondPharmacy.name, isEnglish ? "en" : "ar") * (isSortedDescending ? -1 : 1),
     );
 
     return (
-       <div dir="rtl" className='w-full flex flex-col overflow-x-hidden'>
+       <div dir={isEnglish ? "ltr" : "rtl"} className='w-full flex flex-col overflow-x-hidden'>
             <div className="bg-blue-100 relative inline-block ">
                 <div className="relative overflow-hidden w-full flex flex-col gap-20 pb-30 ">
                     {/* Light mode background */}
@@ -175,7 +180,7 @@ const handleLoadMore = async () => {
                         className="absolute inset-0 hidden bg-cover bg-center bg-no-repeat md:block dark:!hidden"
                         style={{
                             backgroundImage: `url(${pharmaciesBg.src})`,
-                            transform: "scale(-1, 1)",
+                            transform: isEnglish ? "none" : "scaleX(-1)",
                         }}
                     />
 
@@ -185,7 +190,7 @@ const handleLoadMore = async () => {
                         className="absolute inset-0 hidden bg-cover bg-center bg-no-repeat md:dark:block"
                         style={{
                             backgroundImage: `url(${pharmaciesBgDark.src})`,
-                            transform: "scale(-1, 1)",
+                            transform: isEnglish ? "none" : "scaleX(-1)",
                         }}
                     />
                     <div className="absolute inset-0 z-10 pt-[75px] hidden lg:block">
@@ -196,40 +201,37 @@ const handleLoadMore = async () => {
                     <div className="absolute inset-0 -top-full block lg:hidden w-full flex items-center justify-center">
                         <MobileHeader/>
                     </div>
-                    <div className="mt-30 lg:mt-50 xl:mt-50 flex flex-col items-start justify-start gap-10 px-4 md:px-8 lg:pl-100 xl:pl-180 lg:px-20 xl:px-30">     
-                        <div className="relative z-10 flex w-full flex-col items-start justify-start gap-0">
+                    <div className="mt-30 lg:mt-50 xl:mt-50 flex flex-col items-start justify-start gap-10 px-4 md:px-8 lg:px-20 xl:px-30">     
+                        <div dir={isEnglish ? "ltr" : "rtl"} className="relative z-10 flex w-full flex-col items-start justify-start gap-0 lg:w-1/2">
                             <div className="flex flex-col items-start gap-4 mb-10">
-                                <HeaderText text="شبكة صيدليات شفاء" color="black"/>
+                                <HeaderText text={t("pharmacies.title")} color="black"/>
                                 <div className="flex items-start">
-                                   <SubHeader text="تصفح شبكة صيدليات شفاء الموثقة." color="black"/>
+                                   <SubHeader text={t("pharmacies.subtitle")} color="black"/>
                                 </div>
                             </div>
                             <div className="flex w-full items-center justify-center pb-10">
-                                <div dir="rtl" className="relative w-full">
+                                <div dir={isEnglish ? "ltr" : "rtl"} className="relative w-full">
                                     <Image 
                                         alt=""
                                         width={15}
                                         src={search} 
-                                        className="hidden lg:block md:block absolute right-5 top-1/2 -translate-y-1/2 cursor-pointer z-10"
-                                        onClick={() => searchPharmacies} 
+                                        className={`hidden lg:block md:block absolute ${isEnglish ? "left-5" : "right-5"} top-1/2 -translate-y-1/2 cursor-pointer z-10`}
                                     />                 
                                     <input 
                                         onChange={(e) => setUserInput(e.target.value)}
                                         type="text" 
                                         value={userInput}
-                                        placeholder="ابحث باسم الصيدلية"
-                                        className='w-full
+                                        placeholder={t("pharmacies.search")}
+                                        className={`w-full
                                             h-[52px] md:h-[65px]
                                             bg-white
                                             border border-black-200
                                             rounded-[30px]
-                                            text-right
-                                            pr-12 
-                                            pl-32
+                                            text-start ps-12 pe-4
                                             focus:outline-none
                                             text-sm
                                             text-black-500
-                                        '
+                                        `}
                                     />
                                 </div>
                             </div>
@@ -238,22 +240,23 @@ const handleLoadMore = async () => {
                 </div>
                 <div className="w-full relative z-20 -mt-17 flex w-full justify-center px-4 md:px-8 lg:px-20 xl:px-30">
                     <div
-                      dir="rtl"
+                      dir={isEnglish ? "ltr" : "rtl"}
                       className="flex w-full flex-col divide-y divide-black-200 rounded-[10px] bg-white px-2 py-5 shadow-sm md:flex-row md:divide-x md:divide-y-0 md:px-4"
                     >
-                      {pharmacyNetworkFeatures.map((feature) => (
+                      {pharmacyNetworkFeatures.map((feature, index) => (
                         <PharmacyNetworkFeature
                           key={feature.title}
                           {...feature}
+                          {...(Array.isArray(translatedFeatures) ? translatedFeatures[index] as { title: string; description: string } : {})}
                         />
                       ))}
                     </div>
                 </div>
-                <div className="mt-8 flex w-full items-center justify-start gap-5 px-4 md:px-8 xl:pl-180 lg:px-20 xl:px-30">
+                <div className="mt-8 flex w-full items-center justify-start gap-5 px-4 md:px-8 lg:px-20 xl:px-30">
                     <div className="flex items-center rounded-[10px] border border-black-200 bg-white">
                         <button
                             type="button"
-                            aria-label="Grid view"
+                            aria-label={t("pharmacies.grid")}
                             aria-pressed={viewMode === "grid"}
                             onClick={() => setViewMode("grid")}
                             className={`flex h-10 w-10 items-center justify-center rounded-[8px] ${viewMode === "grid" ? "bg-blue-100" : "bg-white"}`}
@@ -262,7 +265,7 @@ const handleLoadMore = async () => {
                         </button>
                         <button
                             type="button"
-                            aria-label="List view"
+                            aria-label={t("pharmacies.list")}
                             aria-pressed={viewMode === "list"}
                             onClick={() => setViewMode("list")}
                             className={`flex h-10 w-10 items-center justify-center rounded-[8px] ${viewMode === "list" ? "bg-blue-100" : "bg-white"}`}
@@ -271,19 +274,19 @@ const handleLoadMore = async () => {
                         </button>
                     </div>
                     <label className="relative flex h-10 shrink-0 items-center rounded-[10px] border border-black-200 bg-white px-4 text-inpt text-black-500">
-                        <span className="pointer-events-none whitespace-nowrap ml-5">ترتيب حسب:</span>
+                        <span className="pointer-events-none whitespace-nowrap me-5">{t("pharmacies.sort")}</span>
                         <select
                         value={sortOrder}
                         onChange={(event) =>
                           setSortOrder(event.target.value as "asc" | "desc")
                         }
-                        aria-label="ترتيب الصيدليات حسب"
-                        className="w-full cursor-pointer appearance-none bg-transparent pl-5 text-inpt font-medium text-black-600 outline-none"
+                        aria-label={t("pharmacies.sortLabel")}
+                        className="w-full cursor-pointer appearance-none bg-transparent pe-5 text-inpt font-medium text-black-600 outline-none"
                       >
-                        <option value="asc">أبجدي: أ - ي</option>
-                        <option value="desc">أبجدي: ي - أ</option>
+                        <option value="asc">{t("pharmacies.ascending")}</option>
+                        <option value="desc">{t("pharmacies.descending")}</option>
                       </select>
-                        <span className="pointer-events-none absolute left-4 top-1/2 h-2 w-2 -translate-y-3/4 rotate-45 border-b-2 border-r-2 border-black-600" />
+                        <span className="pointer-events-none absolute end-4 top-1/2 h-2 w-2 -translate-y-3/4 rotate-45 border-b-2 border-r-2 border-black-600" />
                     </label>
                 </div>
                 <div aria-busy={loading} className={`my-10 ${viewMode === "grid" ? "grid grid-cols-1 items-stretch gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "flex flex-col gap-4"} px-4 md:px-8 lg:px-20 xl:px-30 min-h-[360px] w-full content-start`}>
@@ -297,7 +300,7 @@ const handleLoadMore = async () => {
                     )}
                     {!loading && !errorMessage && pharmacies.length === 0 && (
                         <p role="status" className="col-span-full flex min-h-[260px] w-full items-center justify-center px-6 text-center text-base font-semibold text-blue-800">
-                            لم يتم ايجاد صيدليات
+                            {t("pharmacies.none")}
                         </p>
                     )}
 
@@ -322,7 +325,7 @@ const handleLoadMore = async () => {
                     "
                   >
                     <span>
-                      {loadingMore ? "جاري التحميل..." : "عرض المزيد"}
+                      {t(loadingMore ? "pharmacies.loading" : "pharmacies.loadMore")}
                     </span>
 
                     {!loadingMore && (

@@ -3,6 +3,7 @@ import Title from "../SectionTitle"
 import GradientBrn from "../GradiantBtn"
 import Image, { StaticImageData } from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/router";
 
 type textSecProps ={
     secTitle: string,
@@ -13,12 +14,13 @@ type textSecProps ={
     dir:string
 }
 export default function TextSec({secTitle, header, paragraphText, button, image,dir}:textSecProps){
+    const isEnglish = useRouter().locale === "en";
     const desktopLayoutDirection =
         dir === "rtl" ? "lg:flex-row-reverse" : "lg:flex-row";
 
     return(
         <motion.div
-            dir="rtl"
+            dir={isEnglish ? "ltr" : "rtl"}
             className={`
                 flex flex-col
                 ${desktopLayoutDirection}
@@ -44,7 +46,7 @@ export default function TextSec({secTitle, header, paragraphText, button, image,
                 <Image  className="w-full h-full object-cover rounded-[10px]" src={image} alt="image" />
             </div>
             
-            <div dir="rtl" className="flex flex-col gap-4 lg:gap-7 lg:w-[50%] xl:w-[45%]  w-full">
+            <div dir={isEnglish ? "ltr" : "rtl"} className="flex flex-col gap-4 lg:gap-7 lg:w-[50%] xl:w-[45%]  w-full">
                 <Title title={secTitle} bgColor="blue"/>
                 <nav className="flex lg:flex-col xl:flex-row gap-1">
                     {header?.map((item, index) => <HeaderText key={index} text={item.text} color={item.color}/>)}

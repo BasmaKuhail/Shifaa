@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useContext, useEffect, useRef, useState } from "react";
 import MedicalChatPanel from "./MedicalChatPanel";
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 
 const introMessageStorageKey = "shifaa-chatbot-icon-intro-shown";
 
@@ -16,6 +18,8 @@ type ChatIconContainerProps = {
 export default function ChatIconContainer({
   mobileCompact = false,
 }: ChatIconContainerProps) {
+  const { t } = useTranslation("common");
+  const isEnglish = useRouter().locale === "en";
   const [showMessage, setShowMessage] = useState(false);
   const [shouldShowIntroMessage, setShouldShowIntroMessage] = useState(
     () =>
@@ -54,7 +58,7 @@ export default function ChatIconContainer({
       {isChatOpen && (
         <button
           type="button"
-          aria-label="إغلاق المحادثة"
+          aria-label={t("chat.close")}
           className="fixed inset-0 z-[500] cursor-default bg-black/45"
           onClick={() => setIsChatOpen(false)}
         />
@@ -84,7 +88,7 @@ export default function ChatIconContainer({
             )}
 
         <motion.button
-          aria-label="فتح المساعد الطبي"
+          aria-label={t("chat.open")}
           initial={{
             opacity: 0,
             x: -90,
@@ -168,14 +172,14 @@ export default function ChatIconContainer({
               absolute bottom-full left-0 mb-3
               w-[260px] max-w-[calc(100vw-5rem)]
               rounded-normal bg-white px-4 py-3
-              text-right text-inpt leading-6 text-blue-900
+              text-start text-inpt leading-6 text-blue-900
               shadow-[0_12px_30px_rgba(18,51,66,0.16)]
               before:absolute before:bottom-[-7px] before:left-6
               before:h-4 before:w-4 before:rotate-45 before:bg-white
             "
-            dir="rtl"
+            dir={isEnglish ? "ltr" : "rtl"}
           >
-            مرحباً أنا مساعدك الذكي، لا تتردد بطرح أي سؤال طبي
+            {t("chat.greeting")}
           </motion.span>
         </motion.button>
       </div>

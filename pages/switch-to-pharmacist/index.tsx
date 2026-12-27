@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Breadcrumb from "@/components/Breadcrumb";
 import PharmacistForm from "@/components/joinAsPharmacist/PharmacistForm";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
@@ -7,20 +8,21 @@ import Head from "next/head";
 import { useEffect } from "react";
 
 export default function JoinAsPharmacist() {
+  const { t } = useTranslation("common");
     const { crumbs, setCrumbs } = useBreadcrumb()
       useEffect(() => {
         setCrumbs([
-          { title: "الصفحة الرئيسية", link: "/" },
-          { title: "انضمام كصيدلي", link: "/switch-to-pharmacist" }
+          { title: t("accountFlows.home"), link: "/" },
+          { title: t("accountFlows.joinPharmacist"), link: "/switch-to-pharmacist" }
           ])
-      }, [])
+      }, [t, setCrumbs])
     return (
         <>
         <Head>
-          <title>انضم كصيدلي | شفاء</title>
+          <title>{t("accountFlows.pharmacistTitle")}</title>
           <meta
             name="description"
-            content="قدم طلب انضمام كصيدلي على منصة شفاء."
+            content={t("accountFlows.pharmacistDescription")}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

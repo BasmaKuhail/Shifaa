@@ -6,6 +6,7 @@ import { showAlert } from "@/components/alerts/AlertContainer";
 import { getRegions, getSubRegions } from "@/services/regions";
 import { Region } from "@/types/RegionType";
 import DropDownMenu from "./DropDownMenu";
+import { useTranslation } from "next-i18next";
 
 type FilterProps = {
   title: string;
@@ -26,6 +27,7 @@ export default function Location({
   subregionId,
   setSubregionId,
 }: FilterProps) {
+  const { t } = useTranslation("common");
   const [regions, setRegions] = useState<Region[]>([]);
   const [subRegions, setSubRegions] = useState<Region[]>([]);
   const [regionsLoading, setRegionsLoading] = useState(true);
@@ -44,8 +46,8 @@ export default function Location({
         if (active) {
           showAlert({
             type: "Error",
-            title: "خطأ",
-            message: "تعذر تحميل المناطق",
+            title: t("search.error"),
+            message: t("search.locationError"),
           });
         }
       } finally {
@@ -57,7 +59,7 @@ export default function Location({
     return () => {
       active = false;
     };
-  }, []);
+  }, [t]);
   useEffect(() => {
   if (regionId === undefined) {
     setSubRegions([]);
@@ -109,7 +111,7 @@ const handleRegionChange = (
   };
 
   return (
-    <div dir="ltr" className="relative flex flex-col">
+    <div className="relative flex flex-col">
       <button
         type="button"
         aria-expanded={dropDownOpened === title}
@@ -132,23 +134,23 @@ const handleRegionChange = (
       </button>
 
       {dropDownOpened === title && (
-        <div className="absolute right-0 top-full z-10">
+        <div className="absolute start-0 top-full z-10">
           <DropDownMenu
-            title="الموقع الجغرافي"
+            title={t("search.location")}
             action={
               <button
                 type="button"
                 onClick={handleReset}
                 className="text-xs hover:underline"
               >
-                إعادة الضبط
+                {t("search.reset")}
               </button>
             }
           >
             {regionsLoading ? (
-              <p className="px-3 text-inpt">جاري التحميل...</p>
+              <p className="px-3 text-inpt">{t("search.loading")}</p>
             ) : regions.length === 0 ? (
-              <p className="px-3 text-inpt">لا توجد مناطق</p>
+              <p className="px-3 text-inpt">{t("search.noRegions")}</p>
             ) : (
               regions.map((region) => (
                 <div key={region.id} className="flex flex-col gap-2 px-3">
@@ -172,11 +174,11 @@ const handleRegionChange = (
                     <div className="flex flex-col gap-2 pb-1 ps-5">
                       {subRegionsLoading ? (
                         <span className="text-xs text-gray-500">
-                          جاري تحميل المناطق الفرعية...
+                          {t("search.loadingSubregions")}
                         </span>
                       ) : subRegions.length === 0 ? (
                         <span className="text-xs text-gray-500">
-                          لا توجد مناطق فرعية
+                          {t("search.noSubregions")}
                         </span>
                       ) : (
                         subRegions.map((subRegion) => (

@@ -9,8 +9,10 @@ import { showAlert } from "../alerts/AlertContainer";
 import AddImage from "../pharmacyDashboard/addMedicine/AddImage";
 import { getAllPharmacies, PharmaciesApiResponse } from "@/services/pharmacies";
 import { PharmacyApiResponse } from "@/services/pharmacy";
+import { useTranslation } from "next-i18next";
 
 export default function RequestMedication(){
+    const { t } = useTranslation("common");
     const {user, setUser, loading} = useContext(UserContext);
     const getInitialUserInfo = () => ({
         firstName:  user?.firstName || '',
@@ -60,7 +62,7 @@ export default function RequestMedication(){
                     setPharmaciesError(
                         error instanceof Error
                             ? error.message
-                            : "حدث خطأ أثناء تحميل الصيدليات"
+                            : t("request.loadPharmaciesError")
                     );
                 }
             } finally {
@@ -75,7 +77,7 @@ export default function RequestMedication(){
         return () => {
             cancelled = true;
         };
-    }, [regionId, subRegionId]);
+    }, [regionId, subRegionId, t]);
 
 
     const [requestInfo, setRequestInfo] = useState<Request>({
@@ -96,17 +98,17 @@ const handleSubmit = async () => {
 
     if (!validateInput(medicineName, "text").isValid) {
         showAlert({
-            title: "فشل",
+            title: t("common.error"),
             type: "Error",
-            message: "يرجى إدخال اسم الدواء",
+            message: t("request.nameRequired"),
         });
         return;
     }
     if (requestInfo.patient_age && requestInfo.patient_age<0) {
         showAlert({
-            title: "فشل",
+            title: t("common.error"),
             type: "Error",
-            message: "يرجى إدخال عمر المريض بشكل صحيح",
+            message: t("request.ageInvalid"),
         });
         return;
     }
@@ -118,50 +120,50 @@ const handleSubmit = async () => {
             sub_regions_id: subRegionId ? Number(subRegionId) : undefined,
         });
         showAlert({
-            title: "نجح",
+            title: t("common.success"),
             type: "Success",
-            message: "تم ارسال طلبك بنجاح",
+            message: t("request.sent"),
         });
     } catch (error: unknown) {
         showAlert({
-            title: "فشل",
+            title: t("common.error"),
             type: "Error",
-            message: error instanceof Error ? error.message : "حدث خطأ",
+            message: error instanceof Error ? error.message : t("request.failed"),
         });
     }
 };
 
     return(
-        <div dir="rtl" className="flex flex-col gap-5 md:gap-10 md:mt-0">
-            <p className="font-semibold text-27px">طلب دواء</p>
+        <div className="flex flex-col gap-5 md:gap-10 md:mt-0">
+            <p className="font-semibold text-27px">{t("request.title")}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 w-full">
                 <Input 
-                    label="الاسم" 
+                    label={t("common.name")}
                     type="text" 
-                    inputText={user? user.firstName + " " + user.lastName : "جاري التحميل"} 
+                    inputText={user? user.firstName + " " + user.lastName : t("common.loading")}
                     value={userInfo.firstName} 
                     onChange={() =>{}} 
                     editable={false}
                     isTrue={true} 
                 />
                 <Input 
-                    label="رقم الهاتف" 
+                    label={t("common.phone")}
                     type="text" 
-                    inputText="ادخل رقم هاتف للتواصل معك" 
+                    inputText={t("request.phonePlaceholder")}
                     value={userInfo.mobileNum} 
                     onChange={(value) => setUserInfo({ ...userInfo, mobileNum: typeof value === 'string' ? value : ''})}
                     isTrue={validateInput(userInfo.mobileNum, 'mobile').isValid}
                 /> 
                 <Regions isRequired={false} regionId={regionId} setRegionId={setRegionId} subRegionId={subRegionId} setSubRegionId={setSubRegionId} />
 
-                <div className="flex flex-col gap-2" dir="rtl">
+                <div className="flex flex-col gap-2">
                     <nav className="flex gap-2 items-center">
                         <label className="text-sm font-bold">
-                            الصيدلية
+                            {t("request.pharmacy")}
                         </label>
 
                         <span className="text-gray-400 text-input">
-                            (اختياري)
+                            {t("common.optional")}
                         </span>
                     </nav>
 
@@ -179,16 +181,16 @@ const handleSubmit = async () => {
                             (!regionId && !subRegionId)
                         }
                         className="border border-[#D1D1D1] rounded-inpt p-2 
-                                w-full text-right h-[52px] md:h-[45px]
+                                w-full text-start h-[52px] md:h-[45px]
                                 focus:outline-none focus:border-[#1A71F6]
                                 disabled:opacity-60"
                     >
                         <option value="">
                             {pharmaciesLoading
-                                ? "جاري التحميل..."
+                                ? t("common.loading")
                                 : !regionId && !subRegionId
-                                ? "اختر المنطقة أولاً"
-                                : "اختر الصيدلية"}
+                                ? t("request.selectRegionFirst")
+                                : t("request.selectPharmacy")}
                         </option>
 
                         {pharmacies?.map((pharmacy) => (
@@ -206,11 +208,11 @@ const handleSubmit = async () => {
                 </div>
             </div>
             
-            <p className="text-inpt md:text-btn font-[500] ">معلومات الدواء:</p>
+            <p className="text-inpt md:text-btn font-[500] ">{t("request.medicineInfo")}</p>
             <div className="flex flex-col gap-4">
                 <Input
-                    label="اسم الدواء"
-                    inputText="ادخل اسم الدواء" 
+                    label={t("request.medicineName")}
+                    inputText={t("request.medicinePlaceholder")}
                     type="text"
                     value={requestInfo.medicine_name} 
                     onChange={
@@ -236,8 +238,8 @@ const handleSubmit = async () => {
                             (Number.isInteger(requestInfo.patient_age) &&
                                 requestInfo.patient_age > 0)
                         }
-                        label="عمر المريض"
-                        inputText="ادخل عمر المريض" 
+                        label={t("request.patientAge")}
+                        inputText={t("request.patientAgePlaceholder")}
                         type="number"
                     />
                     <Input
@@ -246,8 +248,8 @@ const handleSubmit = async () => {
                                 ...requestInfo, dosage_form: typeof value === 'string' ? value : ''
                         })}
                         isTrue={requestInfo.dosage_form ? validateInput(requestInfo.dosage_form, 'text').isValid : true}
-                        label="شكل الجرعة"
-                        inputText="ادخل شكل الجرعة " 
+                        label={t("request.dosageForm")}
+                        inputText={t("request.dosagePlaceholder")}
                         type="text"
                         isRequired={false}
                     />
@@ -257,8 +259,8 @@ const handleSubmit = async () => {
                                 ...requestInfo, strength: typeof value === 'string' ? value : ''
                         })}
                         isTrue={requestInfo.strength ? validateInput(requestInfo.strength, 'text').isValid || (Number(requestInfo.strength) > 0) : true}
-                        label="التركيز"
-                        inputText="مثال: 400 غم" 
+                        label={t("request.strength")}
+                        inputText={t("request.strengthPlaceholder")}
                         type="text"
                         isRequired={false}
                     />
@@ -278,8 +280,8 @@ const handleSubmit = async () => {
                             (Number.isInteger(requestInfo.quantity) &&
                                 requestInfo.quantity > 0)
                         }
-                        label="الكمية"
-                        inputText="ادخل الكمية المطلوبة " 
+                        label={t("request.quantity")}
+                        inputText={t("request.quantityPlaceholder")}
                         type="number"
                         isRequired={false}
                     />
@@ -290,17 +292,17 @@ const handleSubmit = async () => {
                                 ...requestInfo, notes: typeof value === 'string' ? value : ''
                         })}
                         isTrue={true}
-                        label="ملاحظات"
-                        inputText="اترك ملاحظة للصيدلي"
+                        label={t("request.notes")}
+                        inputText={t("request.notesPlaceholder")}
                         type="textarea"
                         isRequired={false}
                     />
                 <nav className="flex flex-row gap-2 ">
-                    <label className="text-sm font-bold text-right">صورة للوصفة الطبية </label>
-                    <label className="text-sm text-gray-400"> (اختياري)</label>
+                    <label className="text-sm font-bold text-start">{t("request.prescription")}</label>
+                    <label className="text-sm text-gray-400">{t("common.optional")}</label>
                 </nav>
                 <AddImage
-                    label="صورة للوصفة الطبية"
+                    label={t("request.prescription")}
                     onImageChange={(
                         file: File | null,
                     ) => {
@@ -313,7 +315,7 @@ const handleSubmit = async () => {
                 }}
                 />
             </div>
-            <PetrolBtn text="إرسال الطلب" onClick={handleSubmit} /> 
+            <PetrolBtn text={t("request.send")} onClick={handleSubmit} />
         </div>
     )
 }

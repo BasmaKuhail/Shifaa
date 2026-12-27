@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { useContext, useEffect, useState } from "react";
 import { UserContext } from "@/contexts/UserContext";
 import Input from "../register/input";
@@ -13,11 +14,14 @@ import { getApiErrorMessage } from "@/utils/getApiErrorMessage";
 import { addUserNotification } from "@/lib/notifications";
 
 export default function EditProfile() {
-    const {user, setUser, loading} = useContext(UserContext);
+    const { loading } = useContext(UserContext);
+    return loading ? <EditProfileSkeleton /> : <EditProfileForm />;
+}
 
-    if(loading){
-        return <EditProfileSkeleton/>
-    }
+function EditProfileForm() {
+  const { t } = useTranslation("common");
+    const {user, setUser} = useContext(UserContext);
+
 
     const getInitialUserInfo = () => ({
         avatar : user?.avatar || null,
@@ -33,20 +37,14 @@ export default function EditProfile() {
         password:'',
         password_confirmation:''
     })
-    useEffect(() => {
-        if (user) {
-            setUserInfo(getInitialUserInfo())
-        }
-    }, [user]);
-
     const [userInfo, setUserInfo] = useState(getInitialUserInfo());
     const { setCrumbs } = useBreadcrumb()
     useEffect(() => {
         setCrumbs([
-            { title: "الصفحة الرئيسية", link: "/" },
-            { title: "تعديل الحساب", link: "/editProfile" }
+            { title: t("accountFlows.home"), link: "/" },
+            { title: t("accountFlows.account"), link: "/editProfile" }
         ])
-    }, [])
+    }, [t, setCrumbs])
     
     const [changePass, setChangePass] = useState(false);
 
@@ -58,8 +56,8 @@ export default function EditProfile() {
         ){
             showAlert({
                 type:"Warning",
-                title:"تحذير",
-                message: "يرجى ملأ جميع الحقول المتعلقة بتغير كلمة المرور"
+                title:t("accountFlows.warning"),
+                message: t("accountFlows.passwordRequired")
             })
             return
         }
@@ -69,20 +67,20 @@ export default function EditProfile() {
             if (user) {
                 addUserNotification(user.id, {
                     type: "success",
-                    title: "تم تغيير كلمة المرور",
-                    message: "تم تغيير كلمة المرور بنجاح.",
+                    title: t("accountFlows.passwordChanged"),
+                    message: t("accountFlows.passwordChangedMessage"),
                     href: "/editProfile",
                 });
             }
             showAlert({
                 type:"Success",
                 title:"Success",
-                message: "تم تغير كلمة المرور بنجاح!"
+                message: t("accountFlows.passwordChangedAlert")
             })
         }catch (error: unknown) {
             showAlert({
             type: "Error",
-            title: "خطأ",
+            title: t("accountFlows.error"),
             message: getApiErrorMessage(error),
             });
         }
@@ -95,27 +93,27 @@ export default function EditProfile() {
                 setUser({ ...user, firstName: userInfo.firstName, lastName: userInfo.lastName, email: userInfo.email });
                 addUserNotification(user.id, {
                     type: "success",
-                    title: "تم تحديث الملف الشخصي",
-                    message: "تم تحديث معلومات الملف الشخصي بنجاح.",
+                    title: t("accountFlows.profileUpdated"),
+                    message: t("accountFlows.profileUpdatedMessage"),
                     href: "/editProfile",
                 });
             }
             showAlert({
                 type:"Success",
                 title:"Success",
-                message: "تم تحديث المعلومات بنجاح!"
+                message: t("accountFlows.profileUpdatedAlert")
             })
         }catch (error: unknown) {
             showAlert({
             type: "Error",
-            title: "خطأ",
+            title: t("accountFlows.error"),
             message: getApiErrorMessage(error),
             });
         }
     }
     return (
-        <div dir="rtl" className="flex flex-col gap-5 md:gap-10 md:mt-0">
-            <p className="font-semibold text-27px">إعدادات الحساب</p>
+        <div  className="flex flex-col gap-5 md:gap-10 md:mt-0">
+            <p className="font-semibold text-27px">{t("accountFlows.accountSettings")}</p>
             <div className="flex flex-col w-full justify-center items-center gap-10">
                 {/* <div className="flex flex-col gap-3">
                     <ImageProfile avatar={user?.avatar ? user.avatar : null}/>
@@ -123,7 +121,7 @@ export default function EditProfile() {
                         
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 w-full">
                     <Input 
-                        label="الاسم الأول" 
+                        label={t("accountFlows.firstName")} 
                         type="text" 
                         inputText={user? user.firstName : ""} 
                         value={userInfo.firstName} 
@@ -131,23 +129,23 @@ export default function EditProfile() {
                         isTrue={validateInput(userInfo.firstName, 'text').isValid} 
                     />
                     <Input 
-                        label="الاسم الأخير" 
+                        label={t("accountFlows.lastName")} 
                         type="text" 
-                        inputText="ادخل الاسم الأخير"
+                        inputText={t("accountFlows.enterLastName")}
                         value={userInfo.lastName} 
                         onChange={(value) => setUserInfo({ ...userInfo, lastName: typeof value === 'string' ? value : ''})} 
                         isTrue={validateInput(userInfo.lastName, 'text').isValid} 
                     />
                     <Input 
-                        label="البريد الالكتروني" 
+                        label={t("accountFlows.email")} 
                         type="text" inputText={user? user.email : ""} 
                         value={userInfo.email} onChange={(value) => setUserInfo({ ...userInfo, email: typeof value === 'string' ? value : '' })} 
                         isTrue={validateInput(userInfo.email, 'email').isValid} 
                     />   
                             {/* <Input 
-                                label="رقم الهاتف" 
+                                label={t("accountFlows.phone")} 
                                 type="text" 
-                                inputText="ادخل رقم هاتفك" 
+                                inputText={t("accountFlows.enterPhone")} 
                                 value={userInfo.mobileNum} 
                                 onChange={(value) => setUserInfo({ ...userInfo, mobileNum: typeof value === 'string' ? value : ''})}
                                 isTrue={validateInput(userInfo.mobileNum, 'mobile').isValid}
@@ -162,8 +160,8 @@ export default function EditProfile() {
                             /> */}
                 </div>
                 <div className="flex flex-row items-center gap-5 w-full justify-start">
-                    <PetrolBtn text="حفظ التغيرات" onClick={updateProfileOnClick}/>
-                    <Link href={"/"} className="underline text-sm text-gray-600"> إلغاء </Link>
+                    <PetrolBtn text={t("accountFlows.save")} onClick={updateProfileOnClick}/>
+                    <Link href={"/"} className="underline text-sm text-gray-600"> {t("accountFlows.cancel")} </Link>
                 </div>
 
                 <div className="flex flex-col w-full items-start justify-start gap-4">
@@ -171,15 +169,16 @@ export default function EditProfile() {
                         onClick={() => setChangePass(true)} 
                         className="text-start w-fit text-black-500 underline cursor-pointer text-inpt"
                     >
-                        تغير كلمة المرور؟
+                        {t("accountFlows.changePasswordQuestion")}
                     </button>
                     {changePass && 
                         <div className="flex flex-col justify-start items-center w-full gap-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 w-full">
                                 <Input 
-                                    label="كلمة المرور الحالية" 
+                                    label={t("accountFlows.currentPassword")}
                                     type="password" 
-                                    inputText={updatePasswordData.current_password || "ادخل كلمة المرور الحالية"} 
+                                    passwordHint={false}
+                                    inputText={updatePasswordData.current_password || t("accountFlows.enterCurrentPassword")} 
                                     value={updatePasswordData.current_password} 
                                     onChange={(value) =>
                                                 setUpdatePasswordData((prev) => ({
@@ -192,9 +191,9 @@ export default function EditProfile() {
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 w-full">
                                         <Input 
-                                            label="كلمة المرور الجديدة" 
+                                            label={t("accountFlows.newPassword")} 
                                             type="password" 
-                                            inputText={updatePasswordData.password || "ادخل كلمة المرور الجديدة"} 
+                                            inputText={updatePasswordData.password || t("accountFlows.enterNewPassword")} 
                                             value={updatePasswordData.password} 
                                             onChange={(value) =>
                                                 setUpdatePasswordData((prev) => ({
@@ -205,9 +204,10 @@ export default function EditProfile() {
                                             isTrue={validateInput(updatePasswordData.password, 'password').isValid} 
                                         />
                                         <Input 
-                                            label="تأكيد كلمة المرور الجديدة" 
+                                            label={t("accountFlows.confirmNewPassword")}
                                             type="password" 
-                                            inputText={updatePasswordData.password_confirmation || "تأكيد كلمة المرور الجديدة"} 
+                                            passwordHint={false}
+                                            inputText={updatePasswordData.password_confirmation || t("accountFlows.confirmNewPassword")} 
                                             value={updatePasswordData.password_confirmation} 
                                             onChange={(value) =>
                                                 setUpdatePasswordData((prev) => ({
@@ -219,7 +219,7 @@ export default function EditProfile() {
                                         />
                             </div>
                             <div className="flex flex-row items-center gap-5 w-full justify-start">
-                                <PetrolBtn text="تغير كلمة المرور" onClick={() => changePasswordOnClick()}/>
+                                <PetrolBtn text={t("accountFlows.changePassword")} onClick={() => changePasswordOnClick()}/>
                             </div>
                         </div>
                     }

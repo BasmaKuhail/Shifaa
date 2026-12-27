@@ -1,4 +1,5 @@
 import { IconImage as Image } from "@/components/home/Icon";
+import { useTranslation } from "next-i18next";
 import { StaticImageData } from "next/image";
 import pharm from "@/public/icons/pharmacies/pharm"
 import loc from "@/public/icons/pharmacies/loc"
@@ -18,6 +19,7 @@ type medCardProps ={
 }
 
 export default function MedCard({pharmacyName,pharmacyId, dosageFprm, scintifcName, availablity, price, image, medName, isList, location}:medCardProps){
+    const { t } = useTranslation("common");
     const imageToDisplay = image ?? getDosageFormImage(dosageFprm);
     console.log(image)
     const router = useRouter();
@@ -42,7 +44,7 @@ export default function MedCard({pharmacyName,pharmacyId, dosageFprm, scintifcNa
                     <p className="text-inpt md:text-btn text-black-500">{price}₪</p>
                     <div className="flex flex-row gap-1 items-center justify-center">
                         <div className={`${availablity? "bg-online" : "bg-red"} rounded-full p-1.5`}/>
-                        <p className="text-12px md:text-inpt text-black-500">{availablity? "متوفر" : "غير متوفر"}</p>
+                        <p className="text-12px md:text-inpt text-black-500">{t(availablity ? "search.available" : "search.unavailable")}</p>
                     </div>
                     
                 </div>

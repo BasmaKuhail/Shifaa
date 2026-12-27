@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { IconImage as Image } from "@/components/home/Icon";
 
 import profileIcon from "@/public/icons/phcyInfo/profile";
@@ -12,19 +13,20 @@ type ResultProps = {
 };
 
 export default function Result({name, contactNumber, email, isInviting = false, onInvite,}: ResultProps) {
+  const { t } = useTranslation("common");
 
-  const contactInformation = contactNumber || email || "لا توجد معلومات اتصال";
+  const contactInformation = contactNumber || email || t("dashboard.noContactInformation");
   return (
     <article
-      dir="rtl"
+      
       className="flex w-full items-center justify-between gap-3 rounded-[14px] bg-black-10 px-4 py-3 sm:px-6"
     >
       <div className="flex min-w-0 items-center gap-3">
 
-        <div className="min-w-0 text-right">
-          <p className="truncate text-base font-medium text-black-500">{name || "صيدلي"}</p>
+        <div className="min-w-0 text-start">
+          <p className="truncate text-base font-medium text-black-500">{name || t("dashboard.pharmacist")}</p>
 
-          <p dir="ltr" className="truncate text-right text-sm text-black-500/70">
+          <p dir="ltr" className="truncate text-start text-sm text-black-500/70">
             {contactInformation}
           </p>
         </div>
@@ -52,7 +54,7 @@ export default function Result({name, contactNumber, email, isInviting = false, 
         />
 
         <span className="hidden sm:inline">
-          {isInviting ? "جاري الإرسال..." : "إرسال دعوة"}
+          {isInviting ? t("dashboard.sending") : t("dashboard.sendInvitation")}
         </span>
       </button>
     </article>

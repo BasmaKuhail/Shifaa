@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "next-i18next";
+
 import { useState } from "react";
 import Card from "@/components/pharmacyDashboard/PharmacyInfo/CardContainer";
 import Image from "next/image";
@@ -9,14 +11,16 @@ import Excel2 from "@/public/icons/admin/excel"
 import PetrolBtn from "@/components/pharmacyDashboard/PharmacyInfo/invitePopup/PetrolBtn";
 import { importMed } from "@/services/admin";
 import { showAlert } from "@/components/alerts/AlertContainer";
+import axios from "axios";
 
 export default function ImportMedicines(){
+  const { t } = useTranslation("common");
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
     const [loading, setLoading] = useState(false);
 
-    const getErrorMessage = (error: any): string => {
-        const responseMessage = error.response?.data?.message;
+    const getErrorMessage = (error: unknown): string => {
+        const responseMessage = axios.isAxiosError(error) ? error.response?.data?.message : undefined;
 
         if (typeof responseMessage === "string") {
             return responseMessage;
@@ -29,43 +33,44 @@ export default function ImportMedicines(){
             .join("\n");
         }
 
-        return error.message || "حدث خطأ يرجى المحاولة لاحقاً";
+        return error instanceof Error && error.message ? error.message : t("dashboard.somethingWentWrongPleaseTryAgainLater");
     };
     const handleSubmit = async() => {
         setLoading(true);
         if(!selectedFile){
             showAlert({
                 type:"Hint",
-                title:"تنبيه",
-                message:"يجب أن تختار ملف!"
+                title:t("dashboard.notice"),
+                message:t("dashboard.pleaseSelectAFile")
 
             })
             setLoading(false);
             return;
         }
-        const allowedExtensions = [".xlsx", ".CSV"];
+        const allowedExtensions = [".xlsx", ".csv"];
         const fileName = selectedFile.name.toLowerCase();
 
         if (!allowedExtensions.some((extension) => fileName.endsWith(extension))) {
             showAlert({
                 type: "Error",
-                title: "ملف غير صالح",
-                message: "يرجى اختيار ملف Excel بصيغة XLSX أو CSV.",
+                title: t("dashboard.invalidFile"),
+                message: t("dashboard.pleaseSelectAnXlsxOrCsvFile"),
             });
+            setLoading(false);
             return;
         }
         try{
             await importMed(selectedFile);
             showAlert({
                 type:"Success",
-                title:"نجح",
-                message: "تم رفع الملف بنجاح!"
+                title:t("dashboard.success"),
+                message: t("dashboard.fileUploadedSuccessfully")
             })
             setSelectedFile(null);
-        }catch (error: any) {
+        }catch (error: unknown) {
             showAlert({
                 type: "Error",
-                title: "خطأ",
+                title: t("dashboard.error"),
                 message: getErrorMessage(error),
             });
         }finally{
@@ -76,17 +81,17 @@ export default function ImportMedicines(){
     return(
         <div className="mt-13 mb-40 flex w-full flex-col gap-10">
             <p className="text-27px font-semibold">
-                اضافة ملف أدوية
+                {t("dashboard.importMedicines")}
             </p>
         
-            <Card title="اضافة ملف Excel" scrollable>
+            <Card title={t("dashboard.addAnExcelFile")} scrollable>
                 <div className="flex w-full flex-col gap-5">
-                    <p className="text-input md:text-btn text-black-700">ملاحظة: لإضافة ملف يجب أن يكون الملف منظم بطريقة مشابهة تماماً للصورة التالية 👇</p>
-                    <Image src={Excel} alt="ملف"/>
+                    <p className="text-input md:text-btn text-black-700">{t("dashboard.theFileMustFollowTheFormatShown")}</p>
+                    <Image src={Excel} alt={t("dashboard.file")}/>
                     <div className="flex flex-row gap-1 items-center text-input md:text-btn">
-                        <p className="text-black-500"> أو بإمكانك تحميل الملف التالي واعادة تعبئته حسب الحاجة:</p>
+                        <p className="text-black-500"> {t("dashboard.youCanAlsoDownloadAndFillIn")}</p>
                         <a href="/shifaaMeds.xlsx" download="shifaaMeds.xlsx" className="hover:underline text-blue-500 flex flexx-row gap-1">
-                            تحميل ملف Excel
+                            {t("dashboard.downloadExcelTemplate")}
                             <ArrowDown/>
                         </a>
                     </div>
@@ -117,17 +122,17 @@ export default function ImportMedicines(){
                         </div>
 
                         <span className="flex items-center gap-2 text-btn font-[500] text-blue-500">
-                            {selectedFile ? selectedFile.name : "اختر ملف Excel أو اسحبه هنا"}
+                            {selectedFile ? selectedFile.name : t("dashboard.chooseAnExcelFileOrDragIt")}
                         </span>
                         <span className="text-inpt text-black-500">
-                            {selectedFile ? "تم اختيار الملف بنجاح" : "الصيغ المدعومة: XLSX و CSV"}
+                            {selectedFile ? t("dashboard.fileSelected") : t("dashboard.supportedFormatsXlsxAndCsv")}
                         </span>
                     </label>
                     
                 </div>
                 
             </Card>
-            <PetrolBtn text={loading?"جاري التسليم" : "حفظ"} onClick={handleSubmit}/>
+            <PetrolBtn text={loading?t("dashboard.submitting") : t("dashboard.save")} onClick={handleSubmit}/>
         </div>
     )
 }

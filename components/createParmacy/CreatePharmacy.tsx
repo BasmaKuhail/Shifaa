@@ -261,7 +261,7 @@ export default function CreatePharmacy(){
                                 value={userInfo.region_id}
                                 onChange={(event) => void handleRegionChange(event.target.value)}
                                 disabled={regionsLoading}
-                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
+                                className="region-select border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                             >
                                 <option value="">{regionsLoading ? "جاري التحميل..." : "اختر المنطقة الرئيسية"}</option>
                                 {regions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
@@ -273,7 +273,7 @@ export default function CreatePharmacy(){
                                 value={userInfo.sub_region_id}
                                 onChange={(event) => setUserInfo({ ...userInfo, sub_region_id: event.target.value })}
                                 disabled={!userInfo.region_id || subRegionsLoading}
-                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
+                                className="region-select border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                             >
                                 <option value="">{subRegionsLoading ? "جاري التحميل..." : "اختر المنطقة الفرعية"}</option>
                                 {subRegions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}

@@ -5,22 +5,24 @@ import FormLayout from "@/layouts/FormsLayout";
 import LandingLayout from "@/layouts/LandingLayout";
 import Head from "next/head";
 import { useEffect } from "react";
+import { useTranslation } from "next-i18next";
 
 export default function RequestMed(){
+    const { t } = useTranslation("common");
     const { crumbs, setCrumbs } = useBreadcrumb()
       useEffect(() => {
         setCrumbs([
-          { title: "الصفحة الرئيسية", link: "/" },
-          { title: "طلب دواء", link: "/request-medication" }
+          { title: t("common.home"), link: "/" },
+          { title: t("request.title"), link: "/request-medication" }
           ])
-      }, [])
+      }, [t, setCrumbs])
     return(
         <>
         <Head>
-          <title> طلب دواء | شفاء</title>
+          <title>{t("request.title")} | Shifaa</title>
           <meta
             name="description"
-            content="اطلب دواءك الذي تجد صعوبة في ايجاده."
+            content={t("request.description")}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

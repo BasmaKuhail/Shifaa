@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import Title from "../SectionTitle"
 import featuresImg from "@/public/images/featuresImg.svg"
 import Image from "next/image";
@@ -18,9 +19,10 @@ const container = {
 };
 
 export default function Features ({featuresArr}:featuresProp){
-    return(<div dir="rtl" className="flex flex-col gap-2 items-center text-center h-full">
+    const { locale } = useRouter();
+    return(<div dir={locale === "en" ? "ltr" : "rtl"} className="flex flex-col gap-2 items-center text-center h-full">
         <div className="flex justify-between items-center justify-center border border-blue-900 rounded-full w-[13rem]">
-            <Title title="مميزات المنصة" bgColor="blue"/>
+            <Title title={locale === "en" ? "Why Shifaa" : "مميزات المنصة"} bgColor="blue"/>
         </div>
         <Image src={featuresImg} alt="med"/>
         <motion.div

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "next-i18next";
+
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -14,6 +16,7 @@ export default function MedAvailability({
   onChange,
   disabled = false,
 }: MedAvailabilityProps) {
+  const { t } = useTranslation("common");
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelect = (value: boolean) => {
@@ -22,7 +25,7 @@ export default function MedAvailability({
   };
 
   return (
-    <div className="relative w-fit" dir="rtl">
+    <div className="relative w-fit" >
       <button
         type="button"
         disabled={disabled}
@@ -37,7 +40,7 @@ export default function MedAvailability({
               : "text-red-500"}`
           }
         >
-          {isAvailable ? "متوفر" : "غير متوفر"}
+          {isAvailable ? t("dashboard.available2") : t("dashboard.unavailable2")}
         </span>
 
         <ChevronDown
@@ -52,17 +55,17 @@ export default function MedAvailability({
           <button
             type="button"
             onClick={() => handleSelect(true)}
-            className="w-full px-3 py-2 text-right hover:bg-gray-50 text-12px"
+            className="w-full px-3 py-2 text-start hover:bg-gray-50 text-12px"
           >
-            متوفر
+            {t("dashboard.available2")}
           </button>
 
           <button
             type="button"
             onClick={() => handleSelect(false)}
-            className="w-full px-3 py-2 text-right  hover:bg-gray-50 text-12px"
+            className="w-full px-3 py-2 text-start  hover:bg-gray-50 text-12px"
           >
-            غير متوفر
+            {t("dashboard.unavailable2")}
           </button>
         </div>
       )}

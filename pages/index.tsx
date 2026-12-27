@@ -1,7 +1,5 @@
 import Home from '@/components/home/HomePage';
-import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
-import { useRouter } from 'next/router';
 import MainLayout from "@/layouts/MainLayout"
 
 
@@ -14,12 +12,6 @@ export async function getStaticProps({ locale }: { locale: string }) {
 }
 
 export default function Index() {
-  const { t } = useTranslation('common');
-  const router = useRouter();
-  const { locale, pathname, asPath, query } = router;
-
-  const nextLocale = locale === 'en' ? 'ar' : 'en';
-
   return (
     <MainLayout>
       <Home/>

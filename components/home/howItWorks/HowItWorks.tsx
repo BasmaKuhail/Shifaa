@@ -4,6 +4,7 @@ import Title from "../SectionTitle";
 import SubHeader from "../SubHeader";
 import Tip from "./Tip";
 import { motion } from "framer-motion";
+import { useRouter } from "next/router";
 
 type workProp ={
     title: string,
@@ -22,9 +23,10 @@ const container = {
 };
 
 export default function Work({title , header, subHeader, tips}:workProp){
+    const isEnglish = useRouter().locale === "en";
     const width = (100 / tips.length) - 6;
     return(
-    <div dir="rtl" className="flex flex-col gap-11 bg-gradient-to-r from-[#329CCB] to-[#668DCA] w-full items-center py-[3.336rem] px-4 md:px-8 lg:px-20 xl:px-30">
+    <div dir={isEnglish ? "ltr" : "rtl"} className="flex flex-col gap-11 bg-gradient-to-r from-[#329CCB] to-[#668DCA] w-full items-center py-[3.336rem] px-4 md:px-8 lg:px-20 xl:px-30">
         
         <div className="flex flex-col items-center text-center gap-2">
             <Title title={title} bgColor="blue"/>

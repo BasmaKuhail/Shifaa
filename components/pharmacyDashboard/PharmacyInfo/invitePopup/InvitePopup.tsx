@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { IconImage as Image } from "@/components/home/Icon";
 import { FormEvent, useContext, useRef, useState } from "react";
 import axios from "axios";
@@ -12,6 +13,7 @@ import { PharmacyContext } from "@/contexts/PharmacyDataContext";
 import { showAlert } from "@/components/alerts/AlertContainer";
 
 export default function InvitePopup({onClose}: {onClose: () => void}) {
+  const { t } = useTranslation("common");
   const {pharmacy, loading} = useContext(PharmacyContext)
   const [searchInput, setSearchInput] = useState("");
   const [results, setResults] = useState<Pharmacist[]>([]);
@@ -68,10 +70,10 @@ const handleSearch = async (event: FormEvent<HTMLFormElement>) => {
 
     if (axios.isAxiosError(error)) {
       setErrorMessage(
-        error.response?.data?.message ?? "حدث خطأ أثناء البحث",
+        error.response?.data?.message ?? t("dashboard.anErrorOccurredWhileSearching"),
       );
     } else {
-      setErrorMessage("حدث خطأ غير متوقع");
+      setErrorMessage(t("dashboard.anUnexpectedErrorOccurred"));
     }
   } finally {
     if (requestId === requestIdRef.current) {
@@ -85,7 +87,7 @@ const handleInvite = async (pharmacistId: number) => {
   }
 
   if (!pharmacy) {
-    setErrorMessage("تعذر تحديد الصيدلية");
+    setErrorMessage(t("dashboard.couldNotIdentifyThePharmacy"));
     return;
   }
 
@@ -101,26 +103,22 @@ const handleInvite = async (pharmacistId: number) => {
     console.log("Invitation sent to pharmacist:", pharmacistId);
     showAlert({
       type:"Success",
-      title:"نجحت في ارسال الدعوة!",
-      message:"تم ارسال الدعوة بنجاح"
+      title:t("dashboard.invitationSent"),
+      message:t("dashboard.invitationSentSuccessfully")
     })
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
-      setErrorMessage(
-        error.response?.data?.message ??
-          Object.values(error.response?.data?.errors)
-            .flat()
-            .join(" ") ??
-          "تعذر إرسال الدعوة",
-      );
+      const validationErrors = Object.values(error.response?.data?.errors ?? {}).flat().join(" ");
+      const message = error.response?.data?.message || validationErrors || t("dashboard.couldNotSendInvitation");
+      setErrorMessage(message);
       showAlert({
         type:"Error",
-        title:"خطأ",
-        message:errorMessage
+        title:t("dashboard.error"),
+        message
       })
     } else {
       setErrorMessage(
-        "حدث خطأ غير متوقع أثناء إرسال الدعوة",
+        t("dashboard.anUnexpectedErrorOccurredWhileSendingThe"),
       );
     }
   } finally {
@@ -131,18 +129,18 @@ const handleInvite = async (pharmacistId: number) => {
     <PopupContainer onClose={onClose}>
       <div className="flex w-full items-center justify-start gap-2">
         <Image src={invite} alt="" />
-          <p className="text-lg font-[500]">دعوة صيدلي</p>
+          <p className="text-lg font-[500]">{t("dashboard.inviteAPharmacist")}</p>
       </div>
 
       <form
-        dir="rtl"
+        
         onSubmit={handleSearch}
         className="relative w-full"
       >
         <button
           type="submit"
           disabled={isSearching}
-          aria-label="البحث عن صيدلي"
+          aria-label={t("dashboard.searchForAPharmacist")}
           className="absolute right-5 top-1/2 z-10 -translate-y-1/2 disabled:opacity-50"
         >
           <Image
@@ -155,17 +153,17 @@ const handleInvite = async (pharmacistId: number) => {
         <input
           value={searchInput}
           type="search"
-          placeholder="ابحث بالاسم أو البريد الإلكتروني أو رقم الهاتف"
+          placeholder={t("dashboard.searchByNameEmailOrPhoneNumber")}
           onChange={(event) => {
             setSearchInput(event.target.value);
             setHasSearched(false);
           }}
-          className="h-[40px] w-full rounded-[12px] border border-black-200 bg-white px-12 text-right text-black-500 focus:outline-none"
+          className="h-[40px] w-full rounded-[12px] border border-black-200 bg-white px-12 text-start text-black-500 focus:outline-none"
         />
       </form>
 
       {isSearching && (
-        <p className="text-sm text-gray-500"> جاري البحث...</p>
+        <p className="text-sm text-gray-500"> {t("dashboard.searching")}</p>
       )}
 
       {errorMessage && (
@@ -177,12 +175,12 @@ const handleInvite = async (pharmacistId: number) => {
         results.length === 0 &&
         !errorMessage && (
           <p className="w-full py-4 text-center text-sm text-gray-500">
-            لم يتم العثور على صيادلة
+            {t("dashboard.noPharmacistsFound")}
           </p>
       )}
 
     <div
-      dir="rtl"
+      
       className="
         flex max-h-[420px] w-full flex-col gap-2
         overflow-y-auto pr-1

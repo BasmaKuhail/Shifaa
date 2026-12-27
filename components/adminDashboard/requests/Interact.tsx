@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Delete from "@/public/icons/admin/Delete"
 import Eye from "@/public/icons/admin/Eye"
 import X from "@/public/icons/admin/X"
@@ -7,6 +8,7 @@ import PopUp from "./InteractRequestPopup";
 
 
 export default function Interact({status, id, name, type}: {status: string, id: number, name: string|undefined, type:"pharmacist" | "pharmacy"}) {
+  const { t } = useTranslation("common");
     const [showPopup, setShowPopup] = useState(false);
     const [popupType, setType] = useState<"reject" | "delete" | "accept" | null>(null);
     const router = useRouter();
@@ -22,9 +24,9 @@ export default function Interact({status, id, name, type}: {status: string, id: 
         <div className="w-full flex flex-row gap-3 items-center justify-start">
             <button  
                 type="button" 
-                title="عرض تفاصيل الطلب" 
+                title={t("dashboard.viewRequestDetails")} 
                 onClick={() => {handleSeeDetails(id)}} 
-                aria-label="عرض تفاصيل الطلب"
+                aria-label={t("dashboard.viewRequestDetails")}
             >
                 <Eye className="text-black-400 cursor-pointer"  aria-hidden="true"/>
             </button>
@@ -40,8 +42,8 @@ export default function Interact({status, id, name, type}: {status: string, id: 
             </button> */}
             <button
                 type="button" 
-                title="حذف الطلب" 
-                aria-label="حذف الطلب"
+                title={t("dashboard.deleteRequest")} 
+                aria-label={t("dashboard.deleteRequest")}
                 // disabled={(status === "active")}
                 onClick={(e) => {e.stopPropagation(); setType("delete"); setShowPopup(true); }}
             >

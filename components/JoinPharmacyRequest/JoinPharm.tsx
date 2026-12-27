@@ -1,10 +1,10 @@
+import { useTranslation } from "next-i18next";
 import Input from "@/components/register/input";
 import EmptyPetrolBtn from "@/components/adminDashboard/requests/EpmtyPetrolBtn";
 import { showAlert } from "@/components/alerts/AlertContainer";
 import { UserContext } from "@/contexts/UserContext";
 import { joinPharm } from "@/services/joinPharmcy";
 import { PharmaciesResult, searchPharmacies } from "@/services/pharmacies";
-import { validateInput } from "@/utils/ValidateInput";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 
 import Dropdown from "../pharmacyDashboard/addMedicine/DropDownInput";
@@ -13,6 +13,7 @@ import PetrolBtn from "../pharmacyDashboard/PharmacyInfo/invitePopup/PetrolBtn";
 const SEARCH_DEBOUNCE_MS = 500;
 
 export default function JoinPharmacy() {
+  const { t } = useTranslation("common");
   const { user } = useContext(UserContext);
   const [formData, setFormData] = useState({
     pharmacyId: "",
@@ -24,7 +25,7 @@ export default function JoinPharmacy() {
   const [pharmacies, setPharmacies] = useState<PharmaciesResult>();
   const [searchQuery, setSearchQuery] = useState("");
   const [isLoadingPharmacy, setIsLoadingPharmacy] = useState(false);
-  const [pharmacyError, setPharmacyError] = useState("");
+  const [pharmacyError, setPharmacyError] = useState(false);
   const latestRequestIdRef = useRef(0);
 
   useEffect(() => {
@@ -40,14 +41,14 @@ export default function JoinPharmacy() {
   const fetchPharmacies = useCallback(async (input: string) => {
     const requestId = ++latestRequestIdRef.current;
     setIsLoadingPharmacy(true);
-    setPharmacyError("");
+    setPharmacyError(false);
 
     try {
       setPharmacies(await searchPharmacies({ input, page: 1, sortDescending: false }));
     } catch {
       if (requestId !== latestRequestIdRef.current) return;
       setPharmacies(undefined);
-      setPharmacyError("تعذر تحميل قائمة الصيدليات");
+      setPharmacyError(true);
     } finally {
       if (requestId === latestRequestIdRef.current) setIsLoadingPharmacy(false);
     }
@@ -69,8 +70,8 @@ export default function JoinPharmacy() {
     if (!formData.pharmacyId || !messageIsValid) {
       showAlert({
         type: "Error",
-        title: "خطأ",
-        message: "يرجى اختيار الصيدلية وكتابة الرسالة",
+        title: t("accountFlows.error"),
+        message: t("accountFlows.selectPharmacyMessage"),
       });
       return;
     }
@@ -78,23 +79,23 @@ export default function JoinPharmacy() {
 
     try {
       await joinPharm({ pharmacy_id: Number(formData.pharmacyId), message: formData.message.trim() });
-      showAlert({ type: "Success", title: "تم بنجاح", message: "تم إرسال طلب الانضمام" });
+      showAlert({ type: "Success", title: t("accountFlows.success"), message: t("accountFlows.joinSent") });
       handleReset();
-    } catch (error: any) {
-      let errorMessage = "تعذر إرسال طلب الانضمام";
+    } catch (error: unknown) {
+      const errorMessage = t("accountFlows.joinFailed");
 
-      showAlert({ type: "Error", title: "خطأ", message: error.message || errorMessage });
+      showAlert({ type: "Error", title: t("accountFlows.error"), message: error instanceof Error ? error.message || errorMessage : errorMessage });
     }
   };
 
   return (
-    <div dir="rtl" className="flex w-full flex-col gap-10">
-      <p className="text-27px font-semibold">انضمام لصيدلية</p>
+    <div  className="flex w-full flex-col gap-10">
+      <p className="text-27px font-semibold">{t("accountFlows.joinPharmacy")}</p>
         <div className="flex w-full flex-col px-10">
           <div className="text-inpt text-black-500">
             <Dropdown
-              label="اسم الصيدلية"
-              placeholder="ابحث عن إحدى الصيدليات المسجلة"
+              label={t("accountFlows.pharmacyName")}
+              placeholder={t("accountFlows.findPharmacy")}
               value={formData.pharmacyId}
               options={(pharmacies?.pharmacies ?? []).map((pharmacy) => ({
                 label: pharmacy.name,
@@ -104,28 +105,28 @@ export default function JoinPharmacy() {
               onSearchChange={setSearchQuery}
               isTrue={Boolean(formData.pharmacyId)}
               loading={isLoadingPharmacy}
-              errorMsg={pharmacyError}
-              noResultsText="لا توجد صيدليات بهذا الاسم"
+              errorMsg={pharmacyError ? t("accountFlows.loadPharmacy") : ""}
+              noResultsText={t("accountFlows.noPharmacy")}
             />
-            <p>المعلومات الشخصية</p>
+            <p>{t("accountFlows.personalInfo")}</p>
             <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
-              <Input label="الاسم" type="text" inputText="الاسم" value={formData.userName} onChange={() => {}} isTrue={true} editable={false} />
+              <Input label={t("accountFlows.name")} type="text" inputText={t("accountFlows.name")} value={formData.userName} onChange={() => {}} isTrue={true} editable={false} />
               {/* <Input
-                label="رقم الهاتف"
+                label={t("accountFlows.phone")}
                 type="number"
-                inputText="رقم الهاتف"
+                inputText={t("accountFlows.phone")}
                 value={formData.phoneNum}
                 onChange={(value) => setFormData((current) => ({ ...current, phoneNum: typeof value === "string" ? value : "" }))}
                 isTrue={validateInput(formData.phoneNum, "mobile").isValid}
                 errorMsg={validateInput(formData.phoneNum, "mobile").errorMsg}
               /> */}
-              <Input label="الإيميل" type="email" inputText="الإيميل" value={formData.email} onChange={() => {}} isTrue={true} editable={false} />
+              <Input label={t("accountFlows.emailAlt")} type="email" inputText={t("accountFlows.emailAlt")} value={formData.email} onChange={() => {}} isTrue={true} editable={false} />
               
             </div>
             <Input
-                label="الرسالة"
+                label={t("accountFlows.message")}
                 type="textarea"
-                inputText="اكتب رسالتك هنا"
+                inputText={t("accountFlows.writeMessage")}
                 value={formData.message}
                 onChange={(value) => setFormData((current) => ({ ...current, message: typeof value === "string" ? value : "" }))}
                 isTrue={formData.message.trim() !== ""}
@@ -134,8 +135,8 @@ export default function JoinPharmacy() {
           </div>
         </div>
       <div className="flex flex-row gap-5">
-        <PetrolBtn text="إرسال" onClick={handleSubmit} />
-        <EmptyPetrolBtn text="إلغاء" onClick={handleReset} />
+        <PetrolBtn text={t("accountFlows.send")} onClick={handleSubmit} />
+        <EmptyPetrolBtn text={t("accountFlows.cancel")} onClick={handleReset} />
       </div>
     </div>
   );

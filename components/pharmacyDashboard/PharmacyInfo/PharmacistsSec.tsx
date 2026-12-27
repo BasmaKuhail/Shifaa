@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Btn from "./Btn";
 import invite from "@/public/icons/phcyInfo/invite";
 import edit from "@/public/icons/phcyInfo/edit";
@@ -14,13 +15,14 @@ type PharmacistsSecProps = {
 
 
 export default function PharmacistsSec({pharmacistRole}:{pharmacistRole:"staff" | "owner" | undefined}) {
+  const { t } = useTranslation("common");
         const [showInvitePopup, setShowInvitePopup] = useState(false);
     const [onEdit, setOnEdit] = useState(false);
 
     return (
-        <Card title={"الصيادلة العاملون في الصيدلية " } actions={
+        <Card title={t("dashboard.pharmacyStaff") } actions={
             <div className="flex flex-row items-center gap-5">
-                <Btn isbloacked={pharmacistRole === "staff" || false} text="دعوة صيدلي" icon={invite} onClick={() => {setShowInvitePopup(true)}} />
+                <Btn isbloacked={pharmacistRole === "staff" || false} text={t("dashboard.inviteAPharmacist")} icon={invite} onClick={() => {setShowInvitePopup(true)}} />
                 {/* <Btn text="تعديل" icon={edit} onClick={() => {setOnEdit(Prev => !Prev)}} /> */}
             </div>
             }
