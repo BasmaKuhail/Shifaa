@@ -53,7 +53,7 @@ export default function Regions({isRequired=true, regionId, setRegionId, subRegi
                 <select
                     value={regionId || ""}
                     onChange={(event) => handleRegionChange(event.target.value)}
-                    className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
+                    className="region-select border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                 >
                     <option value="">{t("regions.selectRegion")}</option>
                     {regions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
@@ -69,7 +69,7 @@ export default function Regions({isRequired=true, regionId, setRegionId, subRegi
                         value={subRegionId || ""}
                         onChange={(event) => handleSubRegionChange(event.target.value)}
                         disabled={!regionId || subRegionsLoading}
-                        className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
+                        className="region-select border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                     >
                         <option value="">{subRegionsLoading ? t("common.loading") : t("regions.selectSubregion")}</option>
                             {subRegions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}

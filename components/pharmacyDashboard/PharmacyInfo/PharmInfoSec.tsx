@@ -227,7 +227,7 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                             <select
                                 value={pharmacyInfo.region_id}
                                 onChange={(event) => void handleRegionChange(event.target.value)}
-                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
+                                className="region-select border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                             >
                                 <option value="">{t("dashboard.selectARegion")}</option>
                                 {regions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
@@ -239,7 +239,7 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                                 value={pharmacyInfo.sub_region_id}
                                 onChange={(event) => setPharmacyInfo({ ...pharmacyInfo, sub_region_id: event.target.value })}
                                 disabled={!pharmacyInfo.region_id || subRegionsLoading}
-                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
+                                className="region-select border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                             >
                                 <option value="">{subRegionsLoading ? t("dashboard.loading") : t("dashboard.selectASubregion")}</option>
                                 {subRegions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
