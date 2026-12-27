@@ -3,9 +3,10 @@ import PetrolBtn from "@/components/pharmacyDashboard/PharmacyInfo/invitePopup/P
 import PopupContainer from "@/components/pharmacyDashboard/PharmacyInfo/PopUpContainer";
 import { interactIvitaion } from "@/services/invitiations";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 
 
-import { Dispatch, SetStateAction, useContext, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 
 type popUpProps = {
     id:number, 
@@ -14,6 +15,7 @@ type popUpProps = {
     name:string | undefined, 
 }
 export default function PopUp ({id, popupType, setShowPopup, name}:popUpProps){
+    const { t } = useTranslation("common");
     const [ isSubmitting, setIsSubmited] = useState(false);
 
     const router = useRouter()
@@ -27,8 +29,8 @@ export default function PopUp ({id, popupType, setShowPopup, name}:popUpProps){
                 await interactIvitaion(id, "accepted")
                 showAlert({
                     type:"Success",
-                    title:"Success",
-                    message:"تم قبول الطلب بنجاح"
+                    title:t("common.success"),
+                    message:t("invitations.accepted")
                 });
         
                 
@@ -37,8 +39,8 @@ export default function PopUp ({id, popupType, setShowPopup, name}:popUpProps){
                 console.error(error);
                 showAlert({
                     type:"Error",
-                    title:"خطأ",
-                    message:"حدث خطأ!"
+                    title:t("common.error"),
+                    message:t("accountFlows.unexpected")
                 });
             }finally{
                 setIsSubmited(false)
@@ -53,16 +55,16 @@ export default function PopUp ({id, popupType, setShowPopup, name}:popUpProps){
             await interactIvitaion(id, "rejected")
             showAlert({
                     type:"Success",
-                    title:"Success",
-                    message:"تم رفض الطلب بنجاح"
+                    title:t("common.success"),
+                    message:t("invitations.rejected")
                 });
             router.reload()
         } catch (error) {
             console.error(error);
                 showAlert({
                     type:"Error",
-                    title:"خطأ",
-                    message:"حدث خطأ!"
+                    title:t("common.error"),
+                    message:t("accountFlows.unexpected")
             });
         } finally{
             setIsSubmited(false)
@@ -72,9 +74,9 @@ export default function PopUp ({id, popupType, setShowPopup, name}:popUpProps){
     
     const text = () => {
         if(popupType === "accept")
-            return "هل تريد قبول طلب "
+            return t("invitations.confirmAccept", { name: name ?? "" })
         else if (popupType === "reject")
-            return " هل تريد رفض طلب "
+            return t("invitations.confirmReject", { name: name ?? "" })
     }
     const functionToCall = () => {
         if(popupType === "accept"){
@@ -89,10 +91,10 @@ export default function PopUp ({id, popupType, setShowPopup, name}:popUpProps){
         return(
             <PopupContainer onClose={onClose}>
                 <div className="flex flex-col items-center justify-center mt-5">
-                    <p className="text-btn font-semibold">{text()}{name}</p>
+                    <p className="text-btn font-semibold">{text()}</p>
                     <div className="flex flex-row items-center gap-5 mt-5">
-                        <PetrolBtn text={isSubmitting? "...جاري التسليم" : "نعم"} onClick={() => functionToCall()}/>
-                        <PetrolBtn text="لا" onClick={onClose}/>
+                        <PetrolBtn text={isSubmitting ? t("accountFlows.submitting") : t("invitations.yes")} onClick={() => functionToCall()}/>
+                        <PetrolBtn text={t("invitations.no")} onClick={onClose}/>
                     </div>
                 </div>
             </PopupContainer>

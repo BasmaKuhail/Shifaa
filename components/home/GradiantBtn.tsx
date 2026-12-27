@@ -3,15 +3,18 @@ import { StaticImageData} from "next/image";
 import arrowRight from "@/public/icons/error/arrowRight"
 type gradProps = {
     text?: string;
+    ariaLabel?: string;
     image?: boolean;
     onClick: () => void;
     px:number;
     rounded?:string;
     w?:string
 }
-export default function GradientBtn({text,image, onClick,px, rounded="30", w="fit"}:gradProps){
+export default function GradientBtn({text,image, ariaLabel, onClick,px, rounded="30", w="fit"}:gradProps){
     return(
-        <div
+        <button
+            type="button"
+            aria-label={ariaLabel}
             style={{ borderRadius: `${rounded}px` }}
             className=
             {`flex items-center text-center justify-center
@@ -42,6 +45,6 @@ export default function GradientBtn({text,image, onClick,px, rounded="30", w="fi
                 ) : (
                     text
                 )}
-        </div>
+        </button>
     )
 }

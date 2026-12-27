@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { useContext } from "react";
 
 import StatusHolder from "@/components/pharmacyDashboard/MedicineRequests/StatusHolder";
@@ -10,24 +11,25 @@ import Interact from "./Interact";
 
 const requestsCategories = [
   {
-    text: "كل الطلبات",
+    text: "dashboard.allRequests",
     value: "all",
   },
   {
-    text: "الطلبات المقبولة",
+    text: "dashboard.acceptedRequests",
     value: "active",
   },
   {
-    text: "الطلبات المرفوضة",
+    text: "dashboard.rejectedRequests",
     value: "rejected",
   },
   {
-    text: "الطلبات قيد الانتظار",
+    text: "dashboard.pendingRequests",
     value: "pending",
   },
 ] as const;
 
 export default function PharmacistsRequests() {
+  const { t } = useTranslation("common");
   const {
     requests,
     loading,
@@ -59,7 +61,7 @@ export default function PharmacistsRequests() {
                 setStatusFilter(category.value)
               }
             >
-              {category.text}
+              {t(category.text)}
             </button>
           );
         })}
@@ -70,12 +72,12 @@ export default function PharmacistsRequests() {
           <Row
             isFirst
             data={{
-              customerName: "اسم العميل",
-              email: "البريد الإلكتروني",
-              date: "تاريخ الطلب",
-              phone_number: "رقم الهاتف",
-              status: "الحالة",
-              interact: "التفاعل",
+              customerName: t("dashboard.customerName"),
+              email: t("dashboard.email"),
+              date: t("dashboard.requestDate"),
+              phone_number: t("dashboard.phoneNumber"),
+              status: t("dashboard.status"),
+              interact: t("dashboard.actions"),
             }}
             columnClassNames={{
               email: "flex-[2]",
@@ -90,19 +92,19 @@ export default function PharmacistsRequests() {
 
         {loading && (
           <p className="py-6 text-center">
-            جاري التحميل...
+            {t("dashboard.loading")}
           </p>
         )}
 
         {!loading && error && (
           <p className="py-6 text-center text-red-500">
-            {error}
+            {error === "حدث خطأ أثناء تحميل الطلبات" ? t("dashboard.couldNotLoadRequests") : error}
           </p>
         )}
 
         {!loading && !error && requests.length === 0 && (
           <p className="py-6 text-center text-gray-500">
-            لا توجد طلبات
+            {t("dashboard.noRequestsFound")}
           </p>
         )}
 

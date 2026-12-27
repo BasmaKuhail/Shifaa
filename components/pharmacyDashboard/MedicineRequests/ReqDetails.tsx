@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { MedicineRequestContext } from "@/contexts/MedREquests";
 import { MedicineRequest } from "@/services/requestMed";
 import { useRouter } from "next/router";
@@ -19,6 +20,7 @@ import { searchMedicines } from "@/services/searchMedicine";
 import { Autocomplete, TextField } from "@mui/material";
 import { PharmacyContext } from "@/contexts/PharmacyDataContext";
 export default function ReqDetails() {
+  const { t, i18n } = useTranslation("common");
     const [request, setRequest] = useState<MedicineRequest | null>(null);
 
     const router = useRouter()
@@ -27,10 +29,10 @@ export default function ReqDetails() {
     const [expectedDate, setExpectedDate] = useState<string>("");
 
     const interact = [
-        {id:0, key:"available", icon:Available, title: "متاح", discription: "لدينا هذا الدواء في المخزن", color: "green"},
-        {id:1, key:"unavailable", icon:Unavailable, title: "غير متاح", discription: "هذا الدواء غير متوفر في المخزن", color: "red"},
-        {id:2, key:"alternative", icon:Alternative, title: "يمكن توفير بديل", discription: "يتوفر لدينا بديل عن الدواء", color: "perpole"},
-        {id:3, key:"request", icon:Inventory, title: "يمكن طلب الدواء", discription: "يمكننا طلب الدواء من المخزن", color: "orange"},
+        {id:0, key:"available", icon:Available, title: t("dashboard.available"), discription: t("dashboard.weHaveThisMedicineInStock"), color: "green"},
+        {id:1, key:"unavailable", icon:Unavailable, title: t("dashboard.unavailable"), discription: t("dashboard.thisMedicineIsOutOfStock"), color: "red"},
+        {id:2, key:"alternative", icon:Alternative, title: t("dashboard.alternativeAvailable"), discription: t("dashboard.weHaveAnAlternativeMedicine"), color: "perpole"},
+        {id:3, key:"request", icon:Inventory, title: t("dashboard.medicineCanBeOrdered"), discription: t("dashboard.weCanOrderThisMedicineFromThe"), color: "orange"},
     ]
 
     const [selectedStatus, setSelectedStatus] = useState<number>(0);
@@ -120,13 +122,13 @@ export default function ReqDetails() {
 
     const DosageIcon = request ? getDosageFormImage(request.dosage_form) : null;
     return (
-        <Card title="تفاصيل الطلب" >
-            <div className="bg-blue-1000 text-white px-3 py-2 font-[500] text-21px rounded-t-[10px] border-b border-black-200">تفاصيل الطلب</div>
+        <Card title={t("dashboard.requestDetails")} >
+            <div className="bg-blue-1000 text-white px-3 py-2 font-[500] text-21px rounded-t-[10px] border-b border-black-200">{t("dashboard.requestDetails")}</div>
 
-                {loading && <p>جاري تحميل التفاصيل...</p>}
+                {loading && <p>{t("dashboard.loadingDetails")}</p>}
                 {error && <p className="text-red-500">{error}</p>}
                 {!loading && !error && request === null && (
-                    <p className="text-red-500">لم يتم العثور على تفاصيل الطلب.</p>
+                    <p className="text-red-500">{t("dashboard.requestDetailsNotFound")}</p>
                 )}
                {request && (
                     <div className="grid grid-cols-1 xl:grid-cols-[3fr_2fr]
@@ -136,29 +138,29 @@ export default function ReqDetails() {
                         <div className="grid grid-rows-6 min-w-0
                             border-b xl:border-b-0 xl:border-l border-black-200">
 
-                            <Columen c1="اسم المريض" c2="" fill />
+                            <Columen c1={t("dashboard.patientName")} c2="" fill />
 
-                            <Columen c1="رقم الهاتف" c2="" fill />
+                            <Columen c1={t("dashboard.phoneNumber")} c2="" fill />
 
                             <Columen
-                                c1="تاريخ الطلب"
-                                c2={new Date(request.created_at).toLocaleDateString("ar-PS")}
+                                c1={t("dashboard.requestDate")}
+                                c2={new Date(request.created_at).toLocaleDateString(i18n.language === "en" ? "en" : "ar-PS")}
                                 fill
                             />
 
                             <Columen
-                                c1="اسم الدواء"
+                                c1={t("dashboard.medicineName")}
                                 c2={request.medicine_name}
                                 fill
                             />
 
                             <Columen
-                                c1="شكل الجرعة"
+                                c1={t("dashboard.dosageForm2")}
                                 c2={request.dosage_form}
                                 fill
                             />
 
-                            <Columen c1="الكمية" c2="" fill last />
+                            <Columen c1={t("dashboard.quantity")} c2="" fill last />
                         </div>
 
                         {/* Medicine information */}
@@ -175,7 +177,7 @@ export default function ReqDetails() {
 
                                 <div className="flex flex-col items-start gap-2 min-w-0">
                                     <p className="font-[500] text-sm">
-                                        معلومات الدواء
+                                        {t("dashboard.medicineInformation")}
                                     </p>
 
                                     <p className="font-[500] text-lg sm:text-21px break-words">
@@ -197,13 +199,13 @@ export default function ReqDetails() {
 
                             <div className="flex flex-col gap-2">
                                 <p className="text-sm font-[500]">
-                                    ملاحظات الزبون
+                                    {t("dashboard.customerNotes")}
                                 </p>
 
                                 <div className="border border-blue-1000
                                     rounded-[10px] p-3 break-words">
                                     <p className="text-sm">
-                                        { "لا توجد ملاحظات"}
+                                        { t("dashboard.noNotes")}
                                     </p>
                                 </div>
                             </div>
@@ -211,11 +213,11 @@ export default function ReqDetails() {
                     </div>
                 )}
             
-            <div className="bg-blue-1000 text-white px-3 py-2 font-[500] text-21px rounded-t-[10px] border-b border-black-200">تفاعل الصيدلية</div>
+            <div className="bg-blue-1000 text-white px-3 py-2 font-[500] text-21px rounded-t-[10px] border-b border-black-200">{t("dashboard.pharmacyResponse")}</div>
             <div className="w-full flex flex-col gap-5 border border-black-200 pl-3 rounded-b-[10px] mb-10 p-3">
                 <div>
                 <nav className='flex gap-2 flex-row items-center'>
-                    <p className="font-bold text-btn">الحالة</p>
+                    <p className="font-bold text-btn">{t("dashboard.status")}</p>
                     <nav className='flex gap-2 flex-row items-center'><span className="text-red-500 text-btn">*</span></nav>
                 </nav>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 xl:gap-5">
@@ -227,7 +229,7 @@ export default function ReqDetails() {
                             onClick={() => {setSelectedStatus(status.id); status.key==="request" ? setIsRequest(true) : setIsRequest(false); "alternative"===status.key ? setIsAlternative(true) : setIsAlternative(false)}}
                             className={`flex flex-row items-start gap-2
                                 cursor-pointer border rounded-[10px]
-                                p-3 text-right min-w-0 transition-colors
+                                p-3 text-start min-w-0 transition-colors
                                 ${
                                     selectedStatus === status.id
                                         ? "border-blue-1000 bg-blue-100"
@@ -271,8 +273,8 @@ export default function ReqDetails() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
                     <Input
                         isRequired={false}
-                        label="ملاحظات"
-                        inputText="أضف ملاحظات اختيارية"
+                        label={t("dashboard.notes")}
+                        inputText={t("dashboard.addOptionalNotes")}
                         type="textarea"
                         onChange={() => {}}
                         isTrue={true}
@@ -284,7 +286,7 @@ export default function ReqDetails() {
                                 htmlFor="expectedDate"
                                 className="flex items-center gap-2 font-[500] text-btn"
                             >
-                                التاريخ المتوقع لتوفير الدواء
+                                {t("dashboard.expectedAvailabilityDate")}
                                 <span className="text-red-500">*</span>
                             </label>
 
@@ -306,14 +308,14 @@ export default function ReqDetails() {
                     <div className="flex-col flex gap-5 w-full border border-gray-300 rounded-[10px] p-2 bg-p bg-perpol-100">
                         <div className="flex flex-row gap-2 items-center">
                            <Arrows className="text-perpol-200 w-6 h-6"/>
-                            <p className="text-perpol-200 font-bold">تفاصيل الدواء البديل</p> 
+                            <p className="text-perpol-200 font-bold">{t("dashboard.alternativeMedicineDetails")}</p> 
                             <nav className='flex gap-2 flex-row items-center'><span className="text-red-500 text-btn">*</span></nav>
                         </div>
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 w-full ">
                             <div className="col-span-2 w-full min-w-0">
                                 {/* choose medicne from inventory */}
                                 <label className="flex items-center gap-2 font-bold text-sm mb-2">
-                                    الدواء البديل
+                                    {t("dashboard.alternativeMedicine")}
                                     <span className="text-red-500">*</span>
                                 </label>
 
@@ -332,16 +334,16 @@ export default function ReqDetails() {
                                             setMedicineSearch(value);
                                         }
                                     }}
-                                    loadingText="جاري البحث..."
+                                    loadingText={t("dashboard.searching")}
                                     noOptionsText={
                                         medicinesError
-                                            ? "تعذر تحميل الأدوية"
-                                            : "لم يتم العثور على أدوية"
+                                            ? t("dashboard.couldNotLoadMedicines2")
+                                            : t("dashboard.noMedicinesFound")
                                     }
                                     renderInput={(params) => (
                                         <TextField
                                             {...params}
-                                            placeholder="ابحث عن دواء"
+                                            placeholder={t("dashboard.searchForAMedicine")}
                                             sx={{
                                                 "& .MuiOutlinedInput-root": {
                                                     borderRadius: "10px",
@@ -358,7 +360,7 @@ export default function ReqDetails() {
                                 />
                             </div>
                             <Input
-                                label="الكمية"
+                                label={t("dashboard.quantity")}
                                 inputText="0"
                                 type="number"
                                 onChange={() => {}}
@@ -366,8 +368,8 @@ export default function ReqDetails() {
                                 value=""
                             />
                             <Input
-                                label="شكل الدواء"
-                                inputText="شكل الدواء"
+                                label={t("dashboard.dosageForm3")}
+                                inputText={t("dashboard.dosageForm3")}
                                 type="text"
                                 onChange={() => {}}
                                 isTrue={true}
@@ -379,8 +381,8 @@ export default function ReqDetails() {
                 }
             </div>
             <div className="flex flex-row items-center gap-5">
-                <PetrolBtn icon={send} text={"إرسال"} onClick={() => {}}/>
-                <EmptyPetrolBtn text="إلغاء" onClick={()=>{}} />
+                <PetrolBtn icon={send} text={t("dashboard.send")} onClick={() => {}}/>
+                <EmptyPetrolBtn text={t("dashboard.cancel")} onClick={()=>{}} />
             </div> 
         </Card>
     );

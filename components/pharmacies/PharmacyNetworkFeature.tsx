@@ -12,7 +12,7 @@ export default function PharmacyNetworkFeature({
   description,
 }: PharmacyNetworkFeatureItem) {
   return (
-    <article className="flex min-w-0 flex-1 items-center gap-4 px-4 py-2 text-right sm:px-6">
+    <article className="flex min-w-0 flex-1 items-center gap-4 px-4 py-2 text-start sm:px-6">
       <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-full bg-blue-100">
         <Image src={icon} alt="" width={30} height={30} className=" w-auto" />
       </div>

@@ -5,8 +5,10 @@ import { useState } from "react";
 import { validateInput } from "@/utils/ValidateInput"
 import GradientBrn from "../GradiantBtn";
 import { showAlert } from "@/components/alerts/AlertContainer";
+import { useRouter } from "next/router";
 
 export default function ContactForm(){
+    const isEnglish = useRouter().locale === "en";
     const [userContactFornInfo, setUserContactFornInfo] = useState({
             firstName: { value: '', isTrueData: false },
             lastName: { value: '', isTrueData: false },
@@ -36,8 +38,8 @@ export default function ContactForm(){
         ){
             showAlert({
                 type:"Warning",
-                title:"تحذير!",
-                message:"يرجلى تعبئة جميع الحقول المطلوبة"
+                title: isEnglish ? "Notice" : "تحذير!",
+                message: isEnglish ? "Please complete all required fields." : "يرجلى تعبئة جميع الحقول المطلوبة"
             })
             return
         }
@@ -47,7 +49,7 @@ export default function ContactForm(){
             validateInput(email.value, 'email').isValid
 
         if (!isValid) {
-            setStatus({ type: 'error', text: 'يرجى تعبئة الحقول المطلوبة بشكل صحيح.' });
+            setStatus({ type: 'error', text: isEnglish ? 'Please complete the required fields correctly.' : 'يرجى تعبئة الحقول المطلوبة بشكل صحيح.' });
             return;
         }
 
@@ -66,9 +68,9 @@ export default function ContactForm(){
             });
             const result = await response.json().catch(() => ({}));
             if (!response.ok) {
-                throw new Error(result.error || `تعذر الإرسال (رمز الخطأ: ${response.status})`);
+                throw new Error(result.error || (isEnglish ? `Could not send message (${response.status})` : `تعذر الإرسال (رمز الخطأ: ${response.status})`));
             }
-            setStatus({ type: 'success', text: 'تم إرسال رسالتك بنجاح.' });
+            setStatus({ type: 'success', text: isEnglish ? 'Your message was sent successfully.' : 'تم إرسال رسالتك بنجاح.' });
             setUserContactFornInfo({
                 firstName: { value: '', isTrueData: false },
                 lastName: { value: '', isTrueData: false },
@@ -77,19 +79,19 @@ export default function ContactForm(){
                 message: { value: '', isTrueData: false },
             });
         } catch (error) {
-            const message = error instanceof Error ? error.message : 'حدث خطأ غير معروف.';
-            setStatus({ type: 'error', text: `خطأ: ${message}` });
+            const message = error instanceof Error ? error.message : (isEnglish ? 'An unknown error occurred.' : 'حدث خطأ غير معروف.');
+            setStatus({ type: 'error', text: `${isEnglish ? 'Error' : 'خطأ'}: ${message}` });
         } finally {
             setIsSending(false);
         }
     };
 
     return(
-        <div dir="rtl" className="bg-white flex flex-col p-10 lg:py-0 md:py-0 lg:mb-20 md:mb-20 rounded-[10px] lg:rounded-l-[0] md:rounded-l-[0] h-full gap-7 justify-center">
+        <div dir={isEnglish ? "ltr" : "rtl"} className="bg-white flex flex-col p-10 lg:py-0 md:py-0 lg:mb-20 md:mb-20 rounded-[10px] md:rounded-e-none h-full gap-7 justify-center">
             <div className="flex flex-col gap-2 lg:items-start lg:text-start md:items-start md:text-start items-center text-center">
-                <Title title="اتصل بنا" />
-                <HeaderText text="تواصل معنا" color="black"/>
-                <p className="font-[500] lg:text-btn text-inpt">نحن هنا من أجلك. إذا كان لديك أي استفسار أو كنت بحاجة إلى مساعدة، فلا تتردد في التواصل معنا.</p>
+                <Title title={isEnglish ? "Contact us" : "اتصل بنا"} />
+                <HeaderText text={isEnglish ? "Get in touch" : "تواصل معنا"} color="black"/>
+                <p className="font-[500] lg:text-btn text-inpt">{isEnglish ? "We are here for you. If you have a question or need help, please get in touch." : "نحن هنا من أجلك. إذا كان لديك أي استفسار أو كنت بحاجة إلى مساعدة، فلا تتردد في التواصل معنا."}</p>
 
             </div>
             
@@ -97,9 +99,9 @@ export default function ContactForm(){
                 <div className="lg:flex-1 w-full">
                     <Input 
                     
-                        label="الاسم الأول*"
+                        label={isEnglish ? "First name" : "الاسم الأول"}
                         type="text" 
-                        inputText="الاسم الأول" 
+                        inputText={isEnglish ? "First name" : "الاسم الأول"}
                         value={userContactFornInfo.firstName.value} 
                         onChange={(value) => 
                             setUserContactFornInfo({ 
@@ -111,9 +113,9 @@ export default function ContactForm(){
                 </div>
                 <div className="lg:flex-1 w-full">
                     <Input 
-                        label="اسم العائلة*" 
+                        label={isEnglish ? "Last name" : "اسم العائلة"}
                         type="text" 
-                        inputText="اسم العائلة" 
+                        inputText={isEnglish ? "Last name" : "اسم العائلة"}
                         value={userContactFornInfo.lastName.value } 
                         onChange={(value) => 
                             setUserContactFornInfo({
@@ -125,7 +127,7 @@ export default function ContactForm(){
                 </div>
             </div>
             <Input 
-                label="البريد الالكتروني" 
+                label={isEnglish ? "Email" : "البريد الالكتروني"}
                 type="email" 
                 inputText="youremail.com" 
                 value={userContactFornInfo.email.value} 
@@ -146,15 +148,15 @@ export default function ContactForm(){
                 countryCode={countryCode}
             /> */}
             <Input 
-                label="الرسالة*" 
+                label={isEnglish ? "Message" : "الرسالة"}
                 type="textarea" 
-                inputText="اترك رسالتك هنا..."  
+                inputText={isEnglish ? "Leave your message here..." : "اترك رسالتك هنا..."}
                 value={userContactFornInfo.message.value} 
                 onChange={(value) => setUserContactFornInfo({ ...userContactFornInfo, message: { value: value as string, isTrueData: true } })} 
                 isTrue={true}/>
 
             <div className="flex w-fit h-[51px] justify-center lg:justify-start md:justify-start w-full">
-                <GradientBrn text={isSending ? "جاري الإرسال..." : "إرسال الرسالة"} onClick={submitForm} px={10}/>
+                <GradientBrn text={isSending ? (isEnglish ? "Sending..." : "جاري الإرسال...") : (isEnglish ? "Send message" : "إرسال الرسالة")} onClick={submitForm} px={10}/>
             </div>
             {status && (
                 <p className={status.type === 'success' ? 'text-green-600' : 'text-red-600'} role="status">

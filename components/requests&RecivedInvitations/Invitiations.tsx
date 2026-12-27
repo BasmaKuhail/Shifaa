@@ -2,15 +2,17 @@ import { ReactNode, useEffect, useState } from "react"
 import Row from "../pharmacyDashboard/PharmacyInfo/pharmacistsTable/Row"
 import { getReceivedInvitations, Invitation } from "@/services/invitiations";
 import StatusHolder from "../pharmacyDashboard/MedicineRequests/StatusHolder";
-import PetrolBtn from "../pharmacyDashboard/PharmacyInfo/invitePopup/PetrolBtn";
 import { formatInvitationDate } from "@/config/date";
 import { useRouter } from "next/router";
 import Interact from "./PharmacistInteract";
+import { useTranslation } from "next-i18next";
+import Link from "next/link";
 
 export default function Invitations(){
+    const { t, i18n } = useTranslation("common");
 
     const [invitaions, setIvitations]= useState<Invitation[]>([])
-    const [errorMsg, setErrorMsg] = useState();
+    const [errorMsg, setErrorMsg] = useState(false);
     const [loading,setLoading] = useState(false);
 
     const [showDetails, setShowDetails] = useState(false);
@@ -22,9 +24,8 @@ export default function Invitations(){
             try{
                 const data = await getReceivedInvitations();
                 setIvitations(data);
-                console.log(invitaions)
-            }catch(error:any){
-                setErrorMsg(error);
+            }catch{
+                setErrorMsg(true);
             }finally{
                 setLoading(false);
 
@@ -41,20 +42,20 @@ export default function Invitations(){
     }
     return(
         <div className="flex flex-col gap-10 items-center pb-5">
-            {loading && <p>جاري تحميل الدعوات</p>}
-            {!loading && errorMsg && <p>{errorMsg}</p>}
-            {!loading && !errorMsg && invitaions.length === 0 && <p>لم يتم دعوتك لأي صيدلية <a href="/join-pharmacy-request" className="text-blue-1000 font-semibold underline">اضغط هنا لتقديم طلب انضمام لصيدلية</a></p>}
+            {loading && <p>{t("invitations.loading")}</p>}
+            {!loading && errorMsg && <p>{t("invitations.loadError")}</p>}
+            {!loading && !errorMsg && invitaions.length === 0 && <p>{t("invitations.empty")} <Link href="/join-pharmacy-request" className="text-blue-1000 font-semibold underline">{t("invitations.joinPharmacy")}</Link></p>}
             {invitaions && invitaions.length !== 0 && 
             invitaions.map((invitation) => 
-            <RowContainer>
-                <p className="font-[500] text-btn">دعوة انضمام لصيدلية</p>
+            <RowContainer key={invitation.id}>
+                <p className="font-[500] text-btn">{t("invitations.pharmacyInvitation")}</p>
                 <div className="flex flex-row gap-5 w-full">
                     <Row 
                         data={{
-                            pharmName: `صيدلية: ${invitation.pharmacy.name}`, 
-                            date: formatInvitationDate(invitation.created_at),  
+                            pharmName: t("invitations.pharmacyName", { name: invitation.pharmacy.name }), 
+                            date: formatInvitationDate(invitation.created_at, i18n.language),  
                             status: <StatusHolder status={invitation.status}/>, 
-                            interact:<div className="flex flex-row w-full gap-5">التفاعل:
+                            interact:<div className="flex flex-row w-full gap-5">{t("invitations.actions")}
                                  <Interact status={invitation.status} id={invitation.id} name={invitation.pharmacy.name} setShowDetails={setShowDetails}/>
                                  </div>
                         }} 
@@ -76,7 +77,7 @@ export default function Invitations(){
                                 hover:bg-blue-1100 transition-colors duration-300 cursor-pointer" 
                             onClick={() => router.push(`pharmacies/pharmacy-details/${invitation.pharmacy_id}`)}
                         >
-                            عرض الصيدلية
+                            {t("invitations.viewPharmacy")}
                         </button>
                     </div>
 
@@ -85,21 +86,20 @@ export default function Invitations(){
                 {showDetails && (
                     <RowContainer>
                         <div
-                            dir="rtl"
                             className="grid w-full gap-4 rounded-lg sm:grid-cols-[140px_1fr] font-sm  text-black-700"
                         >
-                        {invitation.message && <><p className="">رسالة الدعوة</p>
+                        {invitation.message && <><p className="">{t("invitations.message")}</p>
                         <p className="break-words ">
                             {invitation.message?.trim() || "-"}
                         </p></>}
 
-                        <p>موقع الصيدلية</p>
+                        <p>{t("invitations.address")}</p>
                         <p className="break-words">
                             {invitation.pharmacy.address?.trim() || "-"}
                         </p>
 
-                        <p >معلومات التواصل</p>
-                        <p dir="ltr" className="text-right">
+                        <p >{t("invitations.contact")}</p>
+                        <p dir="ltr" className="text-start">
                             {invitation.pharmacy.phone?.trim() || "-"}
                         </p>
                         </div>

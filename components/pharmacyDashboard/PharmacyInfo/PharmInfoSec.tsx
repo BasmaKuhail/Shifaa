@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Card from "./CardContainer";
 import { useContext, useEffect, useRef, useState } from "react";
 import PetrolBtn from "./invitePopup/PetrolBtn";
@@ -13,6 +14,7 @@ import { useRouter } from "next/router";
 import { getRegions, getSubRegions } from "@/services/regions";
 import { Region } from "@/types/RegionType";
 export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" | "owner" | undefined}){
+  const { t } = useTranslation("common");
     type PharmacyInfo = {
         logo: string | File | null;
         name: string;
@@ -32,15 +34,15 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                 await deletePharmacy(pharmacy.id);
                 showAlert({
                     type:"Success",
-                    title:"Success",
-                    message: "تم حذف الصيدلية بنجاح!"
+                    title:t("common.success"),
+                    message: t("dashboard.pharmacyDeletedSuccessfully")
                 })
             route.push("/")
             }catch (error: unknown) {
                 showAlert({
                 type: "Error",
-                title: "خطأ",
-                message: getApiErrorMessage(error),
+                title: t("dashboard.error"),
+                message: getApiErrorMessage(error, t("dashboard.somethingWentWrongPleaseTryAgainLater")),
             });
         }
     }}
@@ -110,8 +112,8 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
             if (!hasChanges) {
                 showAlert({
                 type: "Hint",
-                title: "تنبيه",
-                message: "لم يتم إجراء أي تغييرات.",
+                title: t("dashboard.notice"),
+                message: t("dashboard.noChangesWereMade"),
                 });
 
                 return;
@@ -126,8 +128,8 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
             )){
                 showAlert({
                     type: "Hint",
-                    title: "تنبيه",
-                    message: "أحد/ كل الحقول تحاول تحديثها تحتوي بيانات غير صحيحة.",
+                    title: t("dashboard.notice"),
+                    message: t("dashboard.oneOrMoreFieldsContainInvalidInformation"),
                 });
 
                 return;
@@ -145,44 +147,44 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                     });
                 showAlert({
                     type:"Success",
-                    title:"Success",
-                    message: "تم تحديث المعلومات بنجاح!"
+                    title:t("common.success"),
+                    message: t("dashboard.informationUpdatedSuccessfully")
                 })
             }catch (error: unknown) {
                 showAlert({
                 type: "Error",
-                title: "خطأ",
-                message: getApiErrorMessage(error),
+                title: t("dashboard.error"),
+                message: getApiErrorMessage(error, t("dashboard.somethingWentWrongPleaseTryAgainLater")),
                 });
             }
         } 
     }
     console.log(pharmacy)
     return(
-        <Card title="معلومات حساب الصيدلية">
+        <Card title={t("dashboard.pharmacyAccountInformation")}>
             {showDeleteConfirmation && (
                 <PopupContainer onClose={() => setShowDeleteConfirmation(false)}>
-                        <p className="text-lg font-semibold m-4 mt-6">هل أنت متأكد أنك تريد حذف الصيدلية؟</p>
-                        <p className="text-sm text-gray-600 mb-6">لن تتمكن من التراجع عن هذا الإجراء.</p>
+                        <p className="text-lg font-semibold m-4 mt-6">{t("dashboard.areYouSureYouWantToDelete")}</p>
+                        <p className="text-sm text-gray-600 mb-6">{t("dashboard.thisActionCannotBeUndone")}</p>
                         <div className="flex justify-end gap-4">
                             <button
                                 onClick={handleDeletePharmacy}
                                 className="cursor-pointer px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition-colors duration-300"
                             >
-                                حذف
+                                {t("dashboard.delete")}
                             </button>
                             <button
                                 onClick={() => setShowDeleteConfirmation(false)}
                                 className="cursor-pointer px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition-colors duration-300"
                             >
-                                إلغاء   
+                                {t("dashboard.cancel")}   
                             </button>
                         </div>
                 </PopupContainer>
             )}
             {loading ? (
                 <div className="flex flex-col w-full gap-10 items-center">
-                    جاري تحميل البيانات...
+                    {t("dashboard.loadingInformation")}
                 </div>
             ) : (<>
                 <div className="flex flex-col w-full gap-10 pb-5">
@@ -213,38 +215,38 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                 <div className="flex flex-col gap-3 mt-15">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4 w-full">
                         <Input 
-                            label="اسم الصيدلية" 
+                            label={t("dashboard.pharmacyName")} 
                             inputText={pharmacy ? pharmacy.name : ""}
                             type="text" 
                             value={pharmacyInfo.name} 
                             onChange={(value) => setPharmacyInfo({ ...pharmacyInfo, name: typeof value === 'string' ? value : ''})} 
                             isTrue={validateInput(pharmacyInfo.name, 'text').isValid}
                         />
-                        <div className="flex flex-col gap-2" dir="rtl">
-                            <label className="text-sm font-bold text-right">المنطقة الرئيسية</label>
+                        <div className="flex flex-col gap-2" >
+                            <label className="text-sm font-bold text-start">{t("dashboard.region")}</label>
                             <select
                                 value={pharmacyInfo.region_id}
                                 onChange={(event) => void handleRegionChange(event.target.value)}
-                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
+                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6]"
                             >
-                                <option value="">اختر المنطقة الرئيسية</option>
+                                <option value="">{t("dashboard.selectARegion")}</option>
                                 {regions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
                             </select>
                         </div>
-                        <div className="flex flex-col gap-2" dir="rtl">
-                            <label className="text-sm font-bold text-right">المنطقة الفرعية</label>
+                        <div className="flex flex-col gap-2" >
+                            <label className="text-sm font-bold text-start">{t("dashboard.subregion")}</label>
                             <select
                                 value={pharmacyInfo.sub_region_id}
                                 onChange={(event) => setPharmacyInfo({ ...pharmacyInfo, sub_region_id: event.target.value })}
                                 disabled={!pharmacyInfo.region_id || subRegionsLoading}
-                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-right h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
+                                className="border border-[#D1D1D1] rounded-inpt p-2 w-full text-start h-[52px] md:h-[45px] focus:outline-none focus:border-[#1A71F6] disabled:bg-gray-100"
                             >
-                                <option value="">{subRegionsLoading ? "جاري التحميل..." : "اختر المنطقة الفرعية"}</option>
+                                <option value="">{subRegionsLoading ? t("dashboard.loading") : t("dashboard.selectASubregion")}</option>
                                 {subRegions.map((region) => <option key={region.id} value={region.id}>{region.name}</option>)}
                             </select>
                         </div>
                         <Input 
-                            label="العنوان التفصيلي"
+                            label={t("dashboard.detailedAddress")}
                             type="text" 
                             inputText={pharmacy ? pharmacy.address : ""} 
                             value={pharmacyInfo.address} 
@@ -252,7 +254,7 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                             isTrue={validateInput(pharmacyInfo.address, 'text').isValid}
                         />
                         <Input 
-                            label="رقم الهاتف" 
+                            label={t("dashboard.phoneNumber")} 
                             type="text" 
                             inputText={pharmacy ? pharmacy.phone : ""} 
                             value={pharmacyInfo.phone} 
@@ -260,7 +262,7 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                             isTrue={validateInput(pharmacyInfo.phone, 'mobile').isValid}
                         />
                         <Input 
-                            label="المالك" 
+                            label={t("dashboard.owner")} 
                             type="text" 
                             inputText={ ""} 
                             value={pharmacy ? pharmacy.owner?.first_name + " " + pharmacy.owner?.last_name  : ""} 
@@ -272,16 +274,16 @@ export default function PharmInfoSec ({pharmacistRole}:{pharmacistRole:"staff" |
                 </div>
                 <div className="flex flex-row justify-between items-center mt-5">
                     <div className="flex flex-row items-center gap-5 ">
-                        <PetrolBtn text="تحديث البيانات" onClick={() => updatePharmacyInfo()} />
-                        <p onClick={() => setPharmacyInfo(getInitialPharmacyInfo())} className="underline text-sm text-gray-600 cursor-pointer"> إلغاء </p>
+                        <PetrolBtn text={t("dashboard.updateInformation")} onClick={() => updatePharmacyInfo()} />
+                        <p onClick={() => setPharmacyInfo(getInitialPharmacyInfo())} className="underline text-sm text-gray-600 cursor-pointer"> {t("dashboard.cancel")} </p>
                     </div>
                     {pharmacistRole==="owner" &&
                         <button
                             onClick={() => setShowDeleteConfirmation(true)}
-                            dir="rtl"
+                            
                             className="w-fit px-5 bg-red-500 rounded-[12px] text-white flex flex-row items-center justify-center gap-2 px-4 py-2 hover:bg-red-600 transition-colors duration-300 cursor-pointer" 
                         >
-                            <p className="text-inpt font-[500]">حذف الصيدلية</p>
+                            <p className="text-inpt font-[500]">{t("dashboard.deletePharmacy")}</p>
                         </button>
                     }
                 </div>

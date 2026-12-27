@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "next-i18next";
+
 import Input from "@/components/register/input";
 import EmptyPetrolBtn from "@/components/adminDashboard/requests/EpmtyPetrolBtn";
 import Card from "../PharmacyInfo/CardContainer";
@@ -50,6 +52,7 @@ const initialMedicineData: MedicineFormData = {
 };
 
 export default function EditMed() {
+  const { t, i18n } = useTranslation("common");
   const router = useRouter();
 
   const [medicineData, setMedicineData] =
@@ -95,9 +98,9 @@ export default function EditMed() {
 
       showAlert({
         type: "Error",
-        title: "خطأ",
+        title: i18n.t("dashboard.error"),
         message:
-          "بيانات الدواء أو الصيدلية غير صالحة",
+          i18n.t("dashboard.invalidMedicineOrPharmacyInformation"),
       });
 
       return;
@@ -141,9 +144,9 @@ export default function EditMed() {
 
             showAlert({
               type: "Error",
-              title: "خطأ",
+              title: i18n.t("dashboard.error"),
               message:
-                "لم يتم العثور على الدواء",
+                i18n.t("dashboard.medicineNotFound"),
             });
 
             return;
@@ -170,9 +173,9 @@ export default function EditMed() {
 
           showAlert({
             type: "Error",
-            title: "خطأ",
+            title: i18n.t("dashboard.error"),
             message:
-              "لم نتمكن من تحميل بيانات الدواء",
+              i18n.t("dashboard.couldNotLoadMedicineInformation"),
           });
         } finally {
           setIsLoading(false);
@@ -181,6 +184,7 @@ export default function EditMed() {
 
     void fetchMedicineDetails();
   }, [
+    i18n,
     router.isReady,
     router.query.id,
     router.query.pharmacy_id,
@@ -289,9 +293,9 @@ export default function EditMed() {
       ) {
         showAlert({
           type: "Error",
-          title: "خطأ",
+          title: t("dashboard.error"),
           message:
-            "بيانات الدواء أو الصيدلية غير صالحة",
+            t("dashboard.invalidMedicineOrPharmacyInformation"),
         });
 
         return;
@@ -315,9 +319,9 @@ export default function EditMed() {
       ) {
         showAlert({
           type: "Hint",
-          title: "تلميح",
+          title: t("dashboard.notice2"),
           message:
-            "الرجاء تعبئة جميع الحقول المطلوبة",
+            t("dashboard.pleaseCompleteAllRequiredFields"),
         });
 
         return;
@@ -331,9 +335,9 @@ export default function EditMed() {
       ) {
         showAlert({
           type: "Hint",
-          title: "تلميح",
+          title: t("dashboard.notice2"),
           message:
-            "السعر يجب أن يكون عدداً موجباً",
+            t("dashboard.thePriceMustBePositive2"),
         });
 
         return;
@@ -370,9 +374,9 @@ export default function EditMed() {
 
         showAlert({
           type: "Success",
-          title: "نجاح!",
+          title: t("dashboard.success2"),
           message:
-            "تم تعديل بيانات الدواء بنجاح",
+            t("dashboard.medicineInformationUpdatedSuccessfully"),
         });
 
         void router.push(
@@ -385,7 +389,7 @@ export default function EditMed() {
         );
 
         let errorMessage =
-          "تعذر تعديل بيانات الدواء";
+          t("dashboard.couldNotUpdateMedicineInformation");
 
         if (
           axios.isAxiosError(
@@ -424,7 +428,7 @@ export default function EditMed() {
 
         showAlert({
           type: "Error",
-          title: "خطأ!",
+          title: t("dashboard.error2"),
           message: errorMessage,
         });
       } finally {
@@ -435,11 +439,11 @@ export default function EditMed() {
   if (isLoading) {
     return (
       <div
-        dir="rtl"
+        
         className="mt-13 flex w-full"
       >
         <p>
-          جاري تحميل بيانات الدواء...
+          {t("dashboard.loadingMedicineInformation")}
         </p>
       </div>
     );
@@ -448,11 +452,11 @@ export default function EditMed() {
   if (hasError) {
     return (
       <div
-        dir="rtl"
+        
         className="mt-13 flex w-full"
       >
         <p>
-          تعذر عرض بيانات الدواء
+          {t("dashboard.couldNotDisplayMedicineInformation")}
         </p>
       </div>
     );
@@ -472,18 +476,18 @@ export default function EditMed() {
 
   return (
     <div
-      dir="rtl"
+      
       className="mt-13 mb-40 flex w-full flex-col gap-10"
     >
       <p className="text-27px font-semibold">
-        تعديل الدواء
+        {t("dashboard.editMedicine")}
       </p>
 
-      <Card title="معلومات الدواء">
+      <Card title={t("dashboard.medicineInformation")}>
         <div className="flex w-full flex-col px-10">
           <div className="text-inpt text-black-500">
             <Dropdown
-              label="الاسم العلمي"
+              label={t("dashboard.scientificName")}
               placeholder=""
               value={String(
                 medicineData.id,
@@ -508,9 +512,9 @@ export default function EditMed() {
 
             <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
               <Input
-                label="الاسم التجاري"
+                label={t("dashboard.brandName")}
                 type="text"
-                inputText="الاسم التجاري"
+                inputText={t("dashboard.brandName")}
                 value={
                   medicineData.trade_name
                 }
@@ -525,9 +529,9 @@ export default function EditMed() {
               />
 
               <Input
-                label="الشكل"
+                label={t("dashboard.form")}
                 type="text"
-                inputText="الشكل الدوائي"
+                inputText={t("dashboard.dosageForm")}
                 value={
                   medicineData.dosage_form
                 }
@@ -542,9 +546,9 @@ export default function EditMed() {
               />
 
               <Input
-                label="التركيز"
+                label={t("dashboard.strength")}
                 type="text"
-                inputText="التركيز"
+                inputText={t("dashboard.strength")}
                 value={
                   medicineData.strength ??
                   ""
@@ -560,9 +564,9 @@ export default function EditMed() {
               />
 
               <Input
-                label="السعر"
+                label={t("dashboard.price")}
                 type="number"
-                inputText="السعر"
+                inputText={t("dashboard.price")}
                 value={
                   medicineData.price !==
                   null
@@ -585,8 +589,8 @@ export default function EditMed() {
             </div>
 
             <div className="mt-5 flex flex-col gap-3">
-              <label className="text-right text-sm font-bold">
-                صورة الدواء
+              <label className="text-start text-sm font-bold">
+                {t("dashboard.medicineImage")}
               </label>
 
               {imageToDisplay ? (
@@ -603,30 +607,22 @@ export default function EditMed() {
 
                   {isDefaultImage && (
                     <p className="text-inpt text-black-500">
-                      ملاحظة: هذه
-                      صورة مضافة
-                      تلقائياً من
-                      موقعنا بناء
-                      على نوع
-                      الدواء
+                      {t("dashboard.thisImageWasAutomaticallySelectedBasedOn")}
                     </p>
                   )}
                 </>
               ) : (
                 <p>
-                  لا توجد صورة لهذا
-                  الدواء
+                  {t("dashboard.noImageIsAvailableForThisMedicine")}
                 </p>
               )}
 
               <p className="text-inpt text-black-500">
-                ملاحظة: تقبل أنواع
-                الصور التالية: png,
-                jpeg, jpg
+                {t("dashboard.supportedImageFormatsPngJpegAndJpg")}
               </p>
 
               <AddImage
-                label="تغيير الصورة"
+                label={t("dashboard.changeImage")}
                 onImageChange={
                   handleImageChange
                 }
@@ -640,8 +636,8 @@ export default function EditMed() {
         <PetrolBtn
           text={
             isSubmitting
-              ? "جاري الحفظ..."
-              : "حفظ التغييرات"
+              ? t("dashboard.saving")
+              : t("dashboard.saveChanges")
           }
           onClick={() => {
             if (
@@ -653,7 +649,7 @@ export default function EditMed() {
         />
 
         <EmptyPetrolBtn
-          text="إلغاء"
+          text={t("dashboard.cancel")}
           onClick={handleReset}
         />
       </div>

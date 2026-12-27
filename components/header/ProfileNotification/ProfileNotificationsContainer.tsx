@@ -15,7 +15,7 @@ import {
   UserNotification,
 } from "@/lib/notifications";
 import { useOverlay } from "@/contexts/OverlayContext";
-import ProfileIconContainer from "../ProfileIconContainer";
+import { useTranslation } from "next-i18next";
 
 type ProNotContProps = {
   user: User;
@@ -24,6 +24,7 @@ type ProNotContProps = {
 
 export default function ProNotCont({ user, bg = "white" }: ProNotContProps) {
   const router = useRouter();
+  const { t } = useTranslation("common");
   const [profileOpened, setProfileOpened] = useState(false);
   const [notificationsOpened, setNotificationsOpened] = useState(false);
   const [notifications, setNotifications] = useState<UserNotification[]>([]);
@@ -71,11 +72,11 @@ export default function ProNotCont({ user, bg = "white" }: ProNotContProps) {
   return (
     <>
       {backdrop}
-      <div dir="rtl" className={`flex flex-row gap-3 items-center justify-between ${bg === "white" ? "bg-white" : "bg-blue-70"}`}>
+      <div dir={router.locale === "en" ? "ltr" : "rtl"} className={`flex flex-row gap-3 items-center justify-between ${bg === "white" ? "bg-white" : "bg-blue-70"}`}>
       <div className="relative z-[60]">
         <button
           type="button"
-          aria-label="Open notifications"
+          aria-label={t("profileMenu.openNotifications")}
           onClick={() => {
             setProfileOpened(false);
             setNotificationsOpened((opened) => !opened);
@@ -83,7 +84,7 @@ export default function ProNotCont({ user, bg = "white" }: ProNotContProps) {
         >
           <IconHolder icon={notification} isNotification width={24} height={24} notiCount={unreadCount} />
         </button>
-        <div className="absolute top-full left-0 z-[70]">
+        <div className="absolute top-full end-0 z-[70]">
           {notificationsOpened && (
             <NotificationsDropDown
               notifications={notifications}
@@ -108,7 +109,7 @@ export default function ProNotCont({ user, bg = "white" }: ProNotContProps) {
         }}
       >
         <Profile user={user} />
-        <div className="absolute top-full left-0 z-[70]">
+        <div className="absolute top-full end-0 z-[70]">
           {profileOpened && <HeaderDeopDown user={user} profileOpened={profileOpened} setProfileOpened={setProfileOpened} />}
         </div>
       </div>

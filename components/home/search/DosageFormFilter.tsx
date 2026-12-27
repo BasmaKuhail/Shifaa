@@ -2,24 +2,10 @@ import { Dispatch, SetStateAction } from "react";
 import DropDownMenu from "./DropDownMenu";
 import { IconImage as Image } from "@/components/home/Icon";
 import filterArrowDown from "@/public/icons/filterArrowDown"
+import { useTranslation } from "next-i18next";
+import { dosageForms } from "@/config/dosageForms";
 
 
-const elements= [
-      {filter: "tablet", title: "أقراص"},
-      {filter: "Capsule", title:  "كبسولات"},
-      {filter: "Syrup", title:  "شراب"},
-      {filter: "MOUTH WASH SOLUTION", title: "معلّق فموي"},
-      {filter: "TOPICAL CREAM", title:  "كريم"},
-      {filter: "Ointment", title:  "مرهم"},
-      {filter: "Gel", title:  "جل"},
-      {filter: "Drops", title: " قطرات (عين، أذن، أنف)"},
-      {filter: 'Injection', title: "حقن"},
-      {filter: "SUPPOSITORY", title:  "تحاميل"},
-      {filter: "INHALATION", title: " بخاخ / مستنشق"},
-      {filter: "Spray", title: " رذاذ / بخاخ"},
-      {filter: 'Powder', title:  "مسحوق"},
-      {filter: 'Lotion', title:  "لوشن"},
-    ]
 type filterProps ={
     dosage:string,
     title: string,
@@ -28,13 +14,14 @@ type filterProps ={
     setSelectedDosageForm?:Dispatch<SetStateAction<string>>
 }
 export default function Dosage({dosage, title,dropDownOpened, setDropDownOpened,setSelectedDosageForm}:filterProps){
+    const { t } = useTranslation("common");
     const handleClick = () =>{
         setDropDownOpened((prev) => (prev === title ? null : title));
         console.log("title" , dropDownOpened)
 
     }
     return(
-        <div dir="ltr" className="relative flex flex-col">
+        <div className="relative flex flex-col">
             <div 
                 className= {`group  
                     p-2 px-4 rounded-[30px] flex flex-row-reverse gap-3 cursor-pointer w-fit
@@ -56,22 +43,21 @@ export default function Dosage({dosage, title,dropDownOpened, setDropDownOpened,
                     <p className="text-inpt">{title}</p>
                       
             </div>
-            <div className="absolute top-full right-0">
-                {(dropDownOpened === title) && <DropDownMenu title="تصنيف الشكل الدوائي" action={<button onClick={setSelectedDosageForm? ()=> setSelectedDosageForm("") : ()=> {}} className="hover:underline text-xs">اعادة الضبط</button>}>
-                        {elements.map((element, index) => 
-                            <div className="flex flex-row gap-2 px-3">
+            <div className="absolute top-full start-0 z-10">
+                {(dropDownOpened === title) && <DropDownMenu title={t("search.dosageForm")} action={<button onClick={setSelectedDosageForm? ()=> setSelectedDosageForm("") : ()=> {}} className="hover:underline text-xs">{t("search.reset")}</button>}>
+                        {dosageForms.map((element) =>
+                            <div key={element.value} className="flex flex-row gap-2 px-3">
                                 <input 
                                     className="scale-150 bg-gradient-to-r from-[#329CCB] to-[#668DCA]"
-                                    key={index} 
                                     name="dosage-form"
                                     type="checkbox" 
-                                    value={element.title}
+                                    value={element.value}
                                     onChange={setSelectedDosageForm ? () => 
-                                        setSelectedDosageForm(element.filter) : () => {}
+                                        setSelectedDosageForm(element.value) : () => {}
                                     }
-                                    checked={element.filter == dosage}
+                                    checked={element.value == dosage}
                                 />
-                                    <p className="text-inpt">{element.title}</p>
+                                    <p className="text-inpt">{t(`search.forms.${element.key}`)}</p>
                             </div>
                         )}
                     </DropDownMenu>

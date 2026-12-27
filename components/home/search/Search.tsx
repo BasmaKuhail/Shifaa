@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
 
 import SearchInput from "./SearchInput";
@@ -44,6 +45,7 @@ export default function SearchHome({
   subregionId,
   setSubregionId,
 }: SearchHomeProps) {
+  const isEnglish = useRouter().locale === "en";
   const [userInput, setUserInput] = useState("");
   const [dropDownOpened, setDropDownOpened] = useState<string | null>(null);
 
@@ -137,20 +139,22 @@ export default function SearchHome({
 
   return (
     <div
-      dir="rtl"
+      dir={isEnglish ? "ltr" : "rtl"}
       className="flex w-full flex-col gap-8 px-4 pt-4 md:px-8 lg:px-20 xl:px-30"
     >
-      <Text
-        intro="صحتك أولويتنا"
-        titleBlack="ابحث عن دوائك"
-        titleBlue="في ثوانٍ"
-        sentence="ابحث، صَفِّ النتائج، قارن الأسعار، وتحقق من التوفر بالقرب منك"
-      />
+      <div className={isHome ? "lg:w-[55%]" : undefined}>
+        <Text
+          intro={isEnglish ? "Your health is our priority" : "صحتك أولويتنا"}
+          titleBlack={isEnglish ? "Find your medicine" : "ابحث عن دوائك"}
+          titleBlue={isEnglish ? "in seconds" : "في ثوانٍ"}
+          sentence={isEnglish ? "Search, filter results, compare prices and check availability near you" : "ابحث، صَفِّ النتائج، قارن الأسعار، وتحقق من التوفر بالقرب منك"}
+        />
+      </div>
 
-      <div className="flex w-full flex-col gap-4 lg:w-[90%] xl:w-[70%]">
+      <div className={`flex w-full flex-col gap-4 ${isHome ? "lg:w-[55%]" : "lg:w-[90%] xl:w-[70%]"}`}>
         <SearchInput
           isHome={isHome}
-          label="ابحث عن الأدوية"
+          label={isEnglish ? "Search for medicines" : "ابحث عن الأدوية"}
           value={userInput}
           onChange={handleSearchChange}
           dosageForm={selectedDosageForm}
@@ -167,10 +171,10 @@ export default function SearchHome({
 
         <div
           ref={containerRef}
-          className="hidden flex-row gap-5 md:flex"
+          className="hidden flex-row flex-wrap gap-5 md:flex"
         >
           <Dosage 
-            title="الشكل الدوائي" 
+            title={isEnglish ? "Dosage form" : "الشكل الدوائي"}
             dropDownOpened={dropDownOpened}
             dosage={selectedDosageForm}
             setDropDownOpened={setDropDownOpened}
@@ -178,7 +182,7 @@ export default function SearchHome({
           />
           {setMin && setMax && (
             <Price
-              title="السعر"
+              title={isEnglish ? "Price" : "السعر"}
               dropDownOpened={dropDownOpened}
               min={min}
               setMin={setMin}
@@ -188,7 +192,7 @@ export default function SearchHome({
             />
           )}
           <Location
-            title="الموقع" 
+            title={isEnglish ? "Location" : "الموقع"}
             dropDownOpened={dropDownOpened}
             setDropDownOpened={setDropDownOpened}
             regionId={selectedRegionId}

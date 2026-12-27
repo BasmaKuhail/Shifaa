@@ -1,4 +1,7 @@
+import { useTranslation } from "next-i18next";
+
 const StatusHolder = ({status}:{status:string}) => {
+    const { t } = useTranslation("common");
     const statusStyles: Record<string, string> = {
         active: "bg-accepted",
         approved: "bg-accepted",
@@ -16,7 +19,7 @@ const StatusHolder = ({status}:{status:string}) => {
                 statusStyles[status] || "bg-gray-100"
             }`}
         >
-            <p className="font-[500] text-12px text-black-700">{status}</p>
+            <p className="font-[500] text-12px text-black-700">{t(`statuses.${status}`, { defaultValue: status })}</p>
         </div>
     )
 }

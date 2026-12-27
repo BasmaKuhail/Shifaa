@@ -13,9 +13,9 @@ export default function SecondaryHeader(){
     
     const dashboardBtn = () => {
         if (user && user?.role === "pharmacist" && user?.pharmacy_id){
-            return <BtnEmpty onClick={() => {router.push("/pharmacy-dashboard/pharmInfo")}}>لوحة التحكم</BtnEmpty>
+            return <BtnEmpty onClick={() => {router.push("/pharmacy-dashboard/pharmInfo")}}>{router.locale === "en" ? "Dashboard" : "لوحة التحكم"}</BtnEmpty>
         } else if (user && user?.role === "admin"){
-            return <BtnEmpty onClick={() => {router.push("/admin-dashboard/pharmacist-requests")}}>لوحة التحكم</BtnEmpty>
+            return <BtnEmpty onClick={() => {router.push("/admin-dashboard/pharmacist-requests")}}>{router.locale === "en" ? "Dashboard" : "لوحة التحكم"}</BtnEmpty>
         }else{
             return <div className="px-20"></div>
         }
@@ -26,11 +26,11 @@ export default function SecondaryHeader(){
     } else {
 
     return(
-        <div dir="rtl" className="flex flex-row items-center justify-between w-full gap-8 ">
+        <div dir={router.locale === "en" ? "ltr" : "rtl"} className="flex flex-row items-center justify-between w-full gap-8 ">
             <Image src={logo} alt="Logo"  className=" m-[2px]" />
             <div className="flex flex-row gap-8 items-center">
                 {headerItems.map((item) => (
-                    <p key={item.id} className={`text-btn cursor-pointer hover:underline text-center ${router.pathname === item.link ? "font-bold" : ""}`}><Link href={item.link}>{item.title}</Link></p>
+                    <p key={item.id} className={`text-btn cursor-pointer hover:underline text-center ${router.pathname === item.link ? "font-bold" : ""}`}><Link href={item.link}>{router.locale === "en" ? item.titleEn : item.title}</Link></p>
                 ))}
             </div>
            {dashboardBtn()}

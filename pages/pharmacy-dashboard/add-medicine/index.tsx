@@ -1,18 +1,20 @@
+import { useTranslation } from "next-i18next";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import { pharmacytNav } from "@/config/navigations";
 import AddMed from "@/components/pharmacyDashboard/addMedicine/AddMed";
 import Head from "next/head";
 
 export default function AddMedicineIndex() {
+  const { t } = useTranslation("common");
 
     
     return(
         <>
         <Head>
-          <title>اضافة دواء | شفاء</title>
+          <title>{t("dashboard.addMedicineShifaa")}</title>
           <meta
             name="description"
-            content="قم باضافة دواء الى مخزون صيدليتك."
+            content={t("dashboard.addMedicineToYourPharmacyInventory")}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

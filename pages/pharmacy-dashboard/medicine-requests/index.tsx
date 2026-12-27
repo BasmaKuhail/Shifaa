@@ -1,16 +1,18 @@
+import { useTranslation } from "next-i18next";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import MedicineReq from "@/components/pharmacyDashboard/MedicineRequests/MedReq";
 import { pharmacytNav } from "@/config/navigations";
 import Head from "next/head";
 
 export default function MedicineRequests(){
+  const { t } = useTranslation("common");
     return(
         <>
         <Head>
-          <title> طلبات الأدوية | شفاء</title>
+          <title> {t("dashboard.medicineRequestsShifaa")}</title>
           <meta
             name="description"
-            content="هنا تجد طلبات الادوية."
+            content={t("dashboard.viewMedicineRequests")}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

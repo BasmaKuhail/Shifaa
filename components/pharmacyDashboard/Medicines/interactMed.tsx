@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Delete from "@/public/icons/admin/Delete"
 import Eye from "@/public/icons/admin/Eye"
 import { useState } from "react";
@@ -7,6 +8,7 @@ import DeleteMedPopup from "./DeletePopup";
 
 
 export default function InteractMed({pharmId, id, name}: {pharmId: number | undefined, id: number, name: string|undefined}) {
+  const { t } = useTranslation("common");
     const [showPopup, setShowPopup] = useState(false);
     const router = useRouter();
 
@@ -49,17 +51,17 @@ const handleEditMedicine = async (
         <div className="w-full flex flex-row gap-3 items-center justify-start">
             <button
                 type="button"
-                title="عرض تفاصيل الدواء"
+                title={t("dashboard.viewMedicineDetails")}
                 onClick={handleViewMedicine}
-                aria-label="عرض تفاصيل الدواء"
+                aria-label={t("dashboard.viewMedicineDetails")}
             >
                 <Eye className="text-black-400 cursor-pointer"  aria-hidden="true"/>
             </button>
 
             <button
                 type="button" 
-                title="تعديل الدواء" 
-                aria-label="تعديل الدواء"
+                title={t("dashboard.editMedicine")} 
+                aria-label={t("dashboard.editMedicine")}
                 onClick={handleEditMedicine}
             >
                 <Edit className={`text-black-400 w-5 h-5 cursor-pointer`}/>
@@ -67,8 +69,8 @@ const handleEditMedicine = async (
 
             <button
                 type="button" 
-                title="حذف الدواء" 
-                aria-label="حذف الدواء"
+                title={t("dashboard.deleteMedicine")} 
+                aria-label={t("dashboard.deleteMedicine")}
                 onClick={(e) => {e.stopPropagation(); setShowPopup(true); }}
             >
                 <Delete className={`text-black-400 cursor-pointer`}/>

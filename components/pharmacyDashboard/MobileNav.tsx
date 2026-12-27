@@ -6,13 +6,13 @@ import notification from "@/public/icons/notifications"
 import IconHolder from "../header/IconHolder";
 import DashNav from "./DashNav";
 import NavItem from "./NavItem";
+import type { NavItem as NavItemType } from "@/types/NavItemType";
 
 
-export default function MobileNav({sideNavArr}: {sideNavArr: {id: number, icon: any, label: string, link: string}[]}){
+export default function MobileNav({sideNavArr}: {sideNavArr: NavItemType[]}){
     const [isMenuOpened, setIsMenuOpened] = useState(false);
     return(
         <div 
-            dir="rtl" 
             className="w-full flex flex-row lg:hidden w-full justify-between items-center p-5">
             <Image src={logo} alt="Logo" width={106} />
             <div className="flex flex-row gap-4 items-center">
@@ -28,7 +28,7 @@ export default function MobileNav({sideNavArr}: {sideNavArr: {id: number, icon: 
                         onClick={() => setIsMenuOpened(false)}
                     />
 
-                    <div className="w-[60%] h-full md:w-[40%] fixed top-0 left-0 h-screen bg-white z-50 rounded-r-[14px] landscape:overflow-y-auto custom-y-scrollbar">
+                    <div className="w-[60%] h-full md:w-[40%] fixed top-0 end-0 h-screen bg-white z-50 rounded-s-[14px] landscape:overflow-y-auto custom-y-scrollbar">
                         <DashNav isMenuOpened={isMenuOpened} setIsMenuOpened={setIsMenuOpened}>
                             <div className="flex flex-col gap-3 w-full pb-6">
                                 {sideNavArr.map((item) => (

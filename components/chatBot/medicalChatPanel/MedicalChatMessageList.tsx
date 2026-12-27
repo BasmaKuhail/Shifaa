@@ -1,6 +1,7 @@
 import { RefObject } from "react";
 import MedicalChatMessage from "./MedicalChatMessage";
 import { ChatMessage } from "./types";
+import { useTranslation } from "next-i18next";
 
 type Props = {
   messages: ChatMessage[];
@@ -17,6 +18,7 @@ export default function MedicalChatMessageList({
   scrollRef,
   onCopyMessage,
 }: Props) {
+  const { t } = useTranslation("common");
   return (
     <div className="custom-y-scrollbar flex-1 space-y-4 overflow-y-auto px-5 py-5">
       {messages.map((message, index) => {
@@ -36,7 +38,7 @@ export default function MedicalChatMessageList({
       {isSending && (
         <div className="flex justify-start">
           <div className="rounded-[10px] rounded-br-[2px] bg-[#DDE1E5] px-4 py-3 text-sm text-[#727272] shadow-sm">
-            جاري كتابة الرد...
+            {t("chat.typing")}
           </div>
         </div>
       )}

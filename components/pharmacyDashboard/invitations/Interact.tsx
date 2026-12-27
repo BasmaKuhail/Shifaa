@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import X from "@/public/icons/admin/X"
 import Check from "@/public/icons/admin/Check"
 import { useState } from "react";
@@ -7,6 +8,7 @@ import PopUpPharmacyRequests from "./PopRequests";
 
 
 export default function InteractJoinPharm({status, id, name}: {status: string, id: number, name: string|undefined}) {
+  const { t } = useTranslation("common");
     const [showPopup, setShowPopup] = useState(false);
     const [popupType, setType] = useState<"reject" | "accept" | null>(null);
     const router = useRouter();
@@ -16,8 +18,8 @@ export default function InteractJoinPharm({status, id, name}: {status: string, i
             {showPopup && <PopUpPharmacyRequests id={id} popupType={popupType} setShowPopup={setShowPopup} name={name} rejectMsg=""/>}
             <button
                 type="button" 
-                title="قبول الطلب" 
-                aria-label="قبول الطلب"
+                title={t("dashboard.acceptRequest2")} 
+                aria-label={t("dashboard.acceptRequest2")}
                 disabled={status !== "pending" }
                 onClick={(e) => {e.stopPropagation(); setType("accept"); setShowPopup(true); }}
             >
@@ -25,8 +27,8 @@ export default function InteractJoinPharm({status, id, name}: {status: string, i
             </button>
             <button
                 type="button" 
-                title="رفض الطلب" 
-                aria-label="رفض الطلب"
+                title={t("dashboard.rejectRequest2")} 
+                aria-label={t("dashboard.rejectRequest2")}
                 disabled={status !== "pending" }
                 onClick={(e) => {e.stopPropagation(); setType("reject"); setShowPopup(true); }}
             >

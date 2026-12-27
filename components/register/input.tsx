@@ -4,6 +4,8 @@ import showPass from "@/public/icons/showPass";
 import unshowPass from "@/public/icons/unshowPass";
 import { IconImage as Image } from "@/components/home/Icon";
 import ErrorMsg from './ErrorMsg';
+import { useRouter } from 'next/router';
+import { useTranslation } from 'next-i18next';
 type InputProps = {
     label: string;
     type: 'text' | 'email' | 'password' | 'textarea' | 'file' | 'number';
@@ -14,10 +16,13 @@ type InputProps = {
     editable?:boolean;
     errorMsg?: string;
     isRequired?: boolean;
+    passwordHint?: boolean;
 }
 
 
-const Input = React.memo(({label, type, inputText, value, onChange, isTrue, editable=true, errorMsg, isRequired = true}: InputProps) =>{
+const Input = React.memo(({label, type, inputText, value, onChange, isTrue, editable=true, errorMsg, isRequired = true, passwordHint = true}: InputProps) =>{
+    const isEnglish = useRouter().locale === 'en';
+    const { t } = useTranslation('common');
     const [inputType, setInputType] = useState<'text' | 'email' | 'password' | 'textarea' | 'file' | 'number'>(type);
     const togglePasswordVisibility = () => {
         setInputType((prev) => (prev === 'password' ? 'text' : 'password'));
@@ -26,18 +31,19 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
 
 
     return (
-        <div dir="rtl" className="flex flex-col gap-1">
+        <div dir={isEnglish ? 'ltr' : 'rtl'} className="flex flex-col gap-1">
             <nav className='flex gap-2 flex-row items-center'>
-                <label className="text-sm font-bold text-right">{label}</label>
+                <label className="text-sm font-bold text-start">{label}</label>
                 {isRequired && <span className="text-red-500 text-btn">*</span>}
-                {!isRequired && <span className="text-gray-400 text-sm">(اختياري)</span>}
+                {!isRequired && <span className="text-gray-400 text-sm">{isEnglish ? '(optional)' : '(اختياري)'}</span>}
                 
             </nav>
             <div className="relative mb-5">
                 {(type == 'textarea') ? (
                     <textarea 
                         rows={10}
-                        className={`border rounded-inpt p-2 w-full text-right focus:outline-none text-inpt
+                        dir="auto"
+                        className={`border rounded-inpt p-2 w-full text-start focus:outline-none text-inpt
                             ${
                             value
                                 ? isTrue
@@ -94,7 +100,7 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
                         onContextMenu={(e) => type === 'password' && inputType === 'password' && e.preventDefault()}
                         onCut={undefined}
                         disabled={!editable}
-                        className={`border rounded-inpt p-2 w-full text-right focus:outline-none text-inpt h-[52px] md:h-[45px] bg-white
+                        className={`border rounded-inpt p-2 w-full text-start focus:outline-none text-inpt h-[52px] md:h-[45px] bg-white
                             ${
                             value
                                 ? isTrue
@@ -111,13 +117,13 @@ const Input = React.memo(({label, type, inputText, value, onChange, isTrue, edit
                     <Image
                         src={inputType === 'password' ? unshowPass : showPass}
                         alt="show-hide"
-                        className="absolute left-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
+                        className={`absolute ${isEnglish ? 'right-4' : 'left-4'} top-1/2 transform -translate-y-1/2 cursor-pointer`}
                         onClick={togglePasswordVisibility} />
                 }
       
             </div>
-                { type === 'password' && !errorMsg && !label.includes("تأكيد كلمة المرور") && label !== "كلمة المرور الحالية" ? 
-                    <ErrorMsg text= "استخدم 8 أحرف انجليزية أو أكثر مع مزيج من الأرقام والرموز" isRed={false}/> 
+                { type === 'password' && passwordHint && !errorMsg && !label.includes("تأكيد كلمة المرور") && label !== "كلمة المرور الحالية" ?
+                    <ErrorMsg text={t('auth.passwordHint')} isRed={false}/>
                     : !label.includes("تأكيد كلمة المرور") && <ErrorMsg text= {errorMsg || "\u00A0"} isRed={true}/> 
                 }
 

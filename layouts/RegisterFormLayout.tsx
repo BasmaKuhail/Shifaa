@@ -1,10 +1,11 @@
-import LanguageSelector from "@/components/register/LangugeSelector";
+import LanguageSwitch from "@/components/header/LanguageSwitch";
 
 export default function RegisterFormLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-blue-100">
       {/* <div className="flex flex-col items-start justify-center xlg:w-[50%] lg:w-[70%] md:w-[80%] gap-2"> */}
-        <div className=" w-[90%] max-w-3xl flex flex-col items-start">
+        <div className="w-[90%] max-w-3xl flex flex-col items-start">
+            <div className="self-end mb-4"><LanguageSwitch /></div>
             <div 
                 className="
                     bg-white rounded-normal w-full

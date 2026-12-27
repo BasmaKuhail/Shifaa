@@ -17,7 +17,7 @@ export default function ServiceCotainer ({icon, header, text, link, href}:sectio
     const router = useRouter();
     return(
         <div 
-            dir="rtl" 
+            dir={router.locale === "en" ? "ltr" : "rtl"}
             className="group hover:bg-gradient-to-r from-[#329CCB] to-[#668DCA] inline-block rounded-[5px] p-0.5 w-[97%] md:w-[32%] lg:w-[35%] lg:hover:w-[38%] hover:shadow-lg transition-all duration-500 ease-in-out">
             <div 
                 className="
@@ -42,7 +42,7 @@ export default function ServiceCotainer ({icon, header, text, link, href}:sectio
                     group-hover:bg-gradient-to-r from-[#329CCB] to-[#668DCA]
                     group-hover:text-transparent">
                     <Link href={href}>{link}</Link>
-                    <ArrowRight className="rotate-180 text-black-600 group-hover:text-[#3E94B9]" />
+                    <ArrowRight className={`${router.locale === "en" ? "" : "rotate-180"} text-black-600 group-hover:text-[#3E94B9]`} />
                 </p>
             </div>
         </div>)

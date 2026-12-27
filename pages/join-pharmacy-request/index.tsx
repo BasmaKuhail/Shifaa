@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Breadcrumb from "@/components/Breadcrumb"
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext"
 import FormLayout from "@/layouts/FormsLayout"
@@ -7,20 +8,21 @@ import { useEffect } from "react"
 import JoinPharmacy from "@/components/JoinPharmacyRequest/JoinPharm"
 
 export default function JoinPharmReq(){
+  const { t } = useTranslation("common");
     const { crumbs, setCrumbs } = useBreadcrumb()
         useEffect(() => {
           setCrumbs([
-            { title: "الصفحة الرئيسية", link: "/" },
-            { title: "انضمام لصيدلية", link: "/join-pharmacy-request" }
+            { title: t("accountFlows.home"), link: "/" },
+            { title: t("accountFlows.joinPharmacy"), link: "/join-pharmacy-request" }
             ])
-        }, [])
+        }, [t, setCrumbs])
     return(
         <>
         <Head>
-          <title> انضمام لصيدلية | شفاء</title>
+          <title> {t("accountFlows.joinTitle")}</title>
           <meta
             name="description"
-            content="قدم طلب انضمام لصيدلية من صيدليات."
+            content={t("accountFlows.joinDescription")}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

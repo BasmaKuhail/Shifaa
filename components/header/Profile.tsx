@@ -9,7 +9,7 @@ type ProfileProps = {
 
 export default function Profile({user}:ProfileProps){
     return(
-        <div dir="ltr" className="flex flex-row items-center  gap-5 mr-[12px]">
+        <div className="flex flex-row items-center gap-5 me-[12px]">
             <div className="flex flex-row items-center gap-2">
                 <ProfileIconContainer width={40} isCircle={false}/>
                 <div className="flex flex-col gap-0">

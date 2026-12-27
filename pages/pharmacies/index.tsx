@@ -1,15 +1,17 @@
 import Pharmacies from "@/components/pharmacies/Pharmacies";
 import MainLayout from "@/layouts/MainLayout";
 import Head from "next/head";
+import { useRouter } from "next/router";
 
 export default function PharmaciesIndex() {
+    const isEnglish = useRouter().locale === "en";
     return(
         <>
         <Head>
-          <title> الصيدليات | شفاء</title>
+          <title>{isEnglish ? "Pharmacies | Shifaa" : "الصيدليات | شفاء"}</title>
           <meta
             name="description"
-            content="صيدليات شفاء المعتمدة."
+            content={isEnglish ? "Shifaa's verified pharmacies." : "صيدليات شفاء المعتمدة."}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

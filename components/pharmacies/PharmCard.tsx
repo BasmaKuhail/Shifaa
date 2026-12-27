@@ -8,6 +8,7 @@ import contact from "@/public/icons/pharmacy-card/contact";
 import verified from "@/public/icons/pharmacies/verified";
 
 import { PharmacyApiResponse } from "@/services/pharmacy";
+import { useTranslation } from "next-i18next";
 
 type BtnProps = {
     image?: ImageSource;
@@ -43,6 +44,7 @@ export default function PharmCard({
     isList = false,
 }: PharmCardProps) {
     const router = useRouter();
+    const { t } = useTranslation("common");
 
     const logoSource =
         pharmacy.attachments?.[1]?.url ??
@@ -98,7 +100,7 @@ export default function PharmCard({
 
                         <Image
                             src={verified}
-                            alt="Verified pharmacy"
+                            alt={t("pharmacyDetails.verified")}
                             width={20}
                             height={20}
                             className="mt-1 shrink-0"
@@ -124,8 +126,8 @@ export default function PharmCard({
                             ${isList ? "gap-5" : "justify-between gap-2"}
                         `}
                     >
-                        <Btn text="عرض" />
-                        <Btn image={contact} text="تواصل" />
+                        <Btn text={t("pharmacies.view")} />
+                        <Btn image={contact} text={t("pharmacies.contact")} />
                     </div>
                 </div>
             </div>

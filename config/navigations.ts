@@ -13,18 +13,21 @@ export const headerItems = [
     {
         id: 1,
         title: "الصفحة الرئيسية",
+        titleEn: "Home",
         link: "/",
         bold: true,
     },
     {
         id: 2,
         title: "من نحن",
+        titleEn: "About us",
         link: "/about-us",
         bold: false,
     },
     {
         id: 3,
         title: "الصيدليات",
+        titleEn: "Pharmacies",
         link: "/pharmacies",
         bold: false,
     },
@@ -37,6 +40,7 @@ export const headerItems = [
     {
         id: 5,
         title: "تواصل معنا",
+        titleEn: "Contact us",
         link: "/#contact",
         bold: false,
     },

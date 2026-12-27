@@ -2,6 +2,7 @@ import { IconImage as Image } from "@/components/home/Icon";
 import copyIcon from "@/public/icons/copy";
 import { getMessageDirection, renderMessageContent } from "./messageContent";
 import { ChatMessage } from "./types";
+import { useTranslation } from "next-i18next";
 
 type Props = {
   message: ChatMessage;
@@ -16,6 +17,7 @@ export default function MedicalChatMessage({
   isCopied,
   onCopy,
 }: Props) {
+  const { t } = useTranslation("common");
   const isUser = message.role === "user";
 
   return (
@@ -35,12 +37,12 @@ export default function MedicalChatMessage({
         type="button"
         onClick={() => onCopy(message.content, messageKey)}
         className={`mt-1.5 flex h-7 items-center gap-1 rounded-[8px] bg-[#31A8D9] px-2 text-xs text-white shadow-sm transition hover:bg-[#2A7A9D] ${
-          isUser ? "ml-3" : "mr-3"
+          isUser ? "me-3" : "ms-3"
         }`}
-        aria-label="نسخ الرسالة"
+        aria-label={t("chat.copy")}
       >
         <Image src={copyIcon} alt="" width={14} height={14} />
-        {isCopied && <span>تم النسخ</span>}
+        {isCopied && <span>{t("chat.copied")}</span>}
       </button>
     </div>
   );

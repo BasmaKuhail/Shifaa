@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { useState } from "react";
 import ExportXLS from "@/public/icons/pharmInfo/exportXLS";
 import {
@@ -27,6 +28,7 @@ export default function ExportMedicinesButton({
     search = "",
     isLoading = false,
 }: ExportMedicinesButtonProps) {
+    const { t, i18n } = useTranslation("common");
     const [isExporting, setIsExporting] = useState(false);
 
     const exportMedicines = async () => {
@@ -69,16 +71,16 @@ export default function ExportMedicinesButton({
                 xmlns:x="urn:schemas-microsoft-com:office:excel"
                 xmlns="http://www.w3.org/TR/REC-html40">
                 <head><meta charset="UTF-8" /></head>
-                <body dir="rtl">
+                <body dir="${i18n.language === "en" ? "ltr" : "rtl"}">
                     <table border="1">
                         <thead>
                             <tr>
-                                <th>الاسم العلمي</th>
-                                <th>الاسم التجاري</th>
-                                <th>شكل الجرعة</th>
-                                <th>التركيز</th>
-                                <th>السعر</th>
-                                <th>التوفر</th>
+                                <th>${escapeXlsValue(t("dashboard.scientificName"))}</th>
+                                <th>${escapeXlsValue(t("dashboard.brandName"))}</th>
+                                <th>${escapeXlsValue(t("dashboard.dosageForm"))}</th>
+                                <th>${escapeXlsValue(t("dashboard.strength"))}</th>
+                                <th>${escapeXlsValue(t("dashboard.price"))}</th>
+                                <th>${escapeXlsValue(t("dashboard.availability"))}</th>
                             </tr>
                         </thead>
                         <tbody>${rows}</tbody>
@@ -109,8 +111,8 @@ export default function ExportMedicinesButton({
             type="button"
             onClick={exportMedicines}
             disabled={isLoading || isExporting || !hasMedicines || !pharmacyId}
-            aria-label="تصدير الأدوية إلى ملف Excel"
-            title={!hasMedicines ? "لا توجد أدوية للتصدير" : "تصدير إلى Excel"}
+            aria-label={t("dashboard.exportMedicinesToExcel")}
+            title={!hasMedicines ? t("dashboard.noMedicinesToExport") : t("dashboard.exportToExcel")}
             className="cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
         >
             <ExportXLS className="text-black-500 w-10 hover:text-blue-1000" />

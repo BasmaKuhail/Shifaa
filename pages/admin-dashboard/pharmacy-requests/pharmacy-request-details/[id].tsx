@@ -1,27 +1,23 @@
+import { useTranslation } from "next-i18next";
 import DashboardLayout from "@/layouts/DashboardLayout";
-import Requests from "@/components/adminDashboard/requests/PharmacistRequests";
 import { adminNav } from "@/config/navigations";
 import RequestDetails from "@/components/adminDashboard/requests/RequestDetails";
-import { useContext, useEffect, useState } from "react";
-import { AdminRequestContext } from "@/contexts/AdminPharmacistsRequestsContext";
+import { useContext } from "react";
+import { useRouter } from "next/router";
 import { AdminPharmacyRequestContext } from "@/contexts/AdminPharmcyRequestsContext";
 import Head from "next/head";
 export default function RequestsPage() {
+  const { t } = useTranslation("common");
     const { getPharmRequestById } = useContext(AdminPharmacyRequestContext);
-    const [id, setId] = useState<string>("");
-
-    useEffect(() => {   
-        const urlParts = window.location.pathname.split("/");
-        const requestId = urlParts[urlParts.length - 1];
-        setId(requestId);
-    }, []);
+    const { query } = useRouter();
+    const id = typeof query.id === "string" ? query.id : "";
     return(
         <>
         <Head>
-          <title>تفاصيل الطلب | شفاء</title>
+          <title>{t("dashboard.requestDetailsShifaa")}</title>
           <meta
             name="description"
-            content="تفقد تفاصيل طلب الصيدلية."
+            content={t("dashboard.reviewPharmacyApplicationDetails")}
           />
           <meta name="robots" content="index, nofollow" />
         </Head>

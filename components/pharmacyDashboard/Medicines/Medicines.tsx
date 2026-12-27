@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import Card from "../PharmacyInfo/CardContainer";
 import PetrolBtn from "../PharmacyInfo/invitePopup/PetrolBtn";
@@ -17,6 +18,7 @@ import MedAvailability from "./MedAvailabilityStatus";
 import { showAlert } from "@/components/alerts/AlertContainer";
 
 export default function Medicines() {
+  const { t } = useTranslation("common");
     const MEDICINES_PER_PAGE = 9;
     const SEARCH_DEBOUNCE_MS = 500;
 
@@ -64,13 +66,14 @@ export default function Medicines() {
                     setPagination(response.meta);
                     console.log("Medicines:", response.data);
 
-                } catch (error: any) {
+                } catch (error: unknown) {
                     if (requestId !== latestRequestIdRef.current) {
                         return;
                     }
                     setMedicines([]);
                     setPagination(null);
-                    setErrorMed(error|| "تعذر تحميل الأدوية");
+                    console.error("Failed to load medicines:", error);
+                    setErrorMed("dashboard.couldNotLoadMedicines2");
                 } finally {
                     if (requestId === latestRequestIdRef.current) {
                         setLoadingMed(false);
@@ -114,8 +117,8 @@ export default function Medicines() {
 
     showAlert({
       type: "Success",
-      title: "نجاح",
-      message: "تم تحديث حالة توفر الدواء",
+      title: t("dashboard.success4"),
+      message: t("dashboard.medicineAvailabilityUpdated"),
     });
   } catch (error) {
     console.error(
@@ -125,21 +128,21 @@ export default function Medicines() {
 
     showAlert({
       type: "Error",
-      title: "خطأ",
-      message: "تعذر تحديث حالة توفر الدواء",
+      title: t("dashboard.error"),
+      message: t("dashboard.couldNotUpdateMedicineAvailability"),
     });
   }
 };
     return(
         <div className="flex flex-col gap-10 mt-13 mb-40 w-full">
-            <p className="font-semibold text-27px">إدارة أدوية الصيدلية</p>
+            <p className="font-semibold text-27px">{t("dashboard.managePharmacyMedicines")}</p>
             <Card 
-                title="أدوية الصيدلية"
+                title={t("dashboard.pharmacyMedicines")}
                 scrollable
                 actions={
                     <div className="flex flex-row justify-between items-center gap-5">
                         <PetrolBtn
-                            text="إضافة دواء"
+                            text={t("dashboard.addMedicine")}
                             icon={add}
                             onClick={() => router.push("/pharmacy-dashboard/add-medicine")}
                         />
@@ -155,11 +158,11 @@ export default function Medicines() {
                             <input
                                 value={searchInput}
                                 type="search"
-                                placeholder="ابحث عند دواء"
+                                placeholder={t("dashboard.searchForAMedicine2")}
                                 onChange={(event) => {
                                     setSearchInput(event.target.value);
                                 }}
-                                className="relative h-[40px] text-black-500 rounded-[12px] bg-black-100 px-10 text-sm text-right text-black-500 focus:outline-none"
+                                className="relative h-[40px] text-black-500 rounded-[12px] bg-black-100 px-10 text-sm text-start text-black-500 focus:outline-none"
                             />
                         </div>
                     </div>
@@ -169,13 +172,13 @@ export default function Medicines() {
                         <Row
                             isFirst
                             data={{
-                                medScientificName: "الاسم العلمي",
-                                tradeName: "الاسم التجاري",
-                                dosageForm: "شكل الجرعة",
-                                strength: "التركيز",
-                                price: "السعر",
-                                availability: "توافر",
-                                interact: "التفاعل",
+                                medScientificName: t("dashboard.scientificName"),
+                                tradeName: t("dashboard.brandName"),
+                                dosageForm: t("dashboard.dosageForm2"),
+                                strength: t("dashboard.strength"),
+                                price: t("dashboard.price"),
+                                availability: t("dashboard.availability"),
+                                interact: t("dashboard.actions"),
                             }}
                             columnClassNames={{
                                 medScientificName: "flex-2",
@@ -192,12 +195,12 @@ export default function Medicines() {
                             className="flex flex-col text-inpt flex w-full items-center border-t border-gray-200"
                         >
                             {loadingMed ? (
-                                <p className="text-black-500 text-sm py-2">جاري تحميل الأدوية...</p>
+                                <p className="text-black-500 text-sm py-2">{t("dashboard.loadingMedicines")}</p>
                             ) : errorMed ? (
-                                <p className="text-red-500 text-sm py-2">{errorMed}</p>
+                                <p className="text-red-500 text-sm py-2">{t(errorMed)}</p>
                             ) : (
                                 medicines.length === 0 ? (
-                                    <p className="text-black-500 text-sm py-2">لا توجد أدوية في صيدليتك</p>
+                                    <p className="text-black-500 text-sm py-2">{t("dashboard.thereAreNoMedicinesInYourPharmacy")}</p>
                                 ) : (
                                     medicines.map((medicine) => (
                                         <Row

@@ -9,12 +9,10 @@ type breadcrumbProps = {
 
 export default function Breadcrumb({breadcrumbArr}:breadcrumbProps){
     const router = useRouter()
-    {console.log(breadcrumbArr)}
     return(
         
         <nav
-            dir="rtl"
-            aria-label="Breadcrumb"
+            aria-label={router.locale === "en" ? "Breadcrumb" : "مسار التنقل"}
             className="flex text-sm  w-full "
         >
             
@@ -43,8 +41,8 @@ export default function Breadcrumb({breadcrumbArr}:breadcrumbProps){
                             {index !== breadcrumbArr.length - 1 && (
                                 <Image
                                     src={arrowHeadR}
-                                    alt="separator"
-                                    className="rotate-180"
+                                    alt=""
+                                    className={router.locale === "en" ? "" : "rotate-180"}
                                 />
                             )}
                         </li>

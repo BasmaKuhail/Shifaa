@@ -16,8 +16,10 @@ import GradientBtn from "../home/GradiantBtn";
 import FAQ from "./FAQs/FAQ";
 import Request from "./Request";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 export default function WhoAreWe(){
     const router = useRouter()
+    const { t } = useTranslation("common");
     return(
         <div className='w-full flex flex-col overflow-x-hidden '>
             <div className="bg-blue-100 relative inline-block ">
@@ -31,11 +33,11 @@ export default function WhoAreWe(){
                 <div className="flex flex-col items-center justify-center px-5 md:px-10 lg:px-30 xl:px-50">
                     <div className="flex flex-col items-center justify-center mt-40 gap-10 ">
                         <div className="flex flex-col items-center justify-center">
-                            <Title  title="من نحن؟" bgColor="white"/>
+                            <Title title={t("about.title")} bgColor="white"/>
                             <AboutText 
-                                titleBlack="رعايتكم الصحية في غزة.." 
-                                titleBlue="أولويتنا" 
-                                sentence="رعايتكم الصحية في غزة.. أولويتن ارعايتكم الصحية في غزة.. أولويتنا"
+                                titleBlack={t("about.hero")}
+                                titleBlue={t("about.priority")}
+                                sentence={t("about.intro")}
                             />
                         </div>
                         <motion.div
@@ -60,20 +62,20 @@ export default function WhoAreWe(){
                     </div>
                     <div className="flex flex-col items-center justify-center mt-20 lg:mt-30 gap-7 w-full ">
                         <div className="flex flex-col gap-1 w-full items-center">
-                            <Title  title="البحث عن الدواء" bgColor="white"/>
+                            <Title title={t("about.findMedicine")} bgColor="white"/>
                             <div className="flex flex-row gap-3 items-center justify-between w-full lg:w-[80%] xl:w-[50%] md:w-[80%]">
                                 <Image src={leftBubble} alt=""/>
-                                <HeaderText text="هل أنت مستعد للبحث؟" color="black"/>
+                                <HeaderText text={t("about.ready")} color="black"/>
                                 <Image src={rightBubble} alt=""/>
                             </div>
                         </div>
-                        <p className="text-center text-btn font-[500] w-full lg:w-[50%]">لا تدع البحث عن الدواء يستنزف وقتك وطاقتك. ابدأ بحثك الآن لتجد أقرب صيدلية توفر الدواء الذي تحتاجه بضغطة زر واحدة.</p>
-                        <div className="h-[45px] w-full flex flex-row items-center justify-center"><GradientBtn text="ابحث الان" onClick={() => {router.push("/#search"); console.log("clicked")}} px={10} rounded="30"/></div>
+                        <p className="text-center text-btn font-[500] w-full lg:w-[50%]">{t("about.searchText")}</p>
+                        <div className="h-[45px] w-full flex flex-row items-center justify-center"><GradientBtn text={t("about.searchNow")} onClick={() => {router.push("/#search"); console.log("clicked")}} px={10} rounded="30"/></div>
                     </div>
                     <div className="flex flex-col items-center justify-center mt-20 lg:mt-30 gap-7 w-full">
                         <div className="flex flex-col gap-1 w-full items-center">
                             <Title  title="FAQs" bgColor="white"/>
-                            <HeaderText text="الأسئلة الشائعة" color="black"/>
+                            <HeaderText text={t("about.faq")} color="black"/>
                         </div>
                         <div className="w-full">
                             <FAQ/>

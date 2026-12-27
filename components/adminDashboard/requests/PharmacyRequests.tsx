@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import StatusHolder from "@/components/pharmacyDashboard/MedicineRequests/StatusHolder";
 import Row from "@/components/pharmacyDashboard/PharmacyInfo/pharmacistsTable/Row";
 import PaginationRounded from "@/components/Paginantion";
@@ -9,24 +10,25 @@ import Card from "@/components/pharmacyDashboard/PharmacyInfo/CardContainer";
 
 const requestsCategories = [
   {
-    text: "كل الطلبات",
+    text: "dashboard.allRequests",
     value: "all",
   },
   {
-    text: "الطلبات المقبولة",
+    text: "dashboard.acceptedRequests",
     value: "approved",
   },
   {
-    text: "الطلبات المرفوضة",
+    text: "dashboard.rejectedRequests",
     value: "rejected",
   },
   {
-    text: "الطلبات قيد الانتظار",
+    text: "dashboard.pendingRequests",
     value: "pending",
   },
 ] as const;
 
 export default function CreatePharmReq() {
+  const { t } = useTranslation("common");
   const {
     pharmacyRequests,
     loadingPharm,
@@ -41,10 +43,10 @@ export default function CreatePharmReq() {
   return (
     <div className="mt-13 mb-40 flex w-full flex-col gap-10">
       <p className="text-27px font-semibold">
-        إدارة طلبات الصيدلية
+        {t("dashboard.managePharmacyApplications")}
       </p>
 
-      <Card title="طلبات انشاء صيدلية" scrollable>
+      <Card title={t("dashboard.pharmacyApplications")} scrollable>
         <div className="flex w-full flex-col gap-5">
           <div className="flex w-full flex-row items-center justify-between rounded-[14px] border border-gray-200 p-2">
             {requestsCategories.map((category) => {
@@ -64,7 +66,7 @@ export default function CreatePharmReq() {
                     setStatusFilter(category.value)
                   }
                 >
-                  {category.text}
+                  {t(category.text)}
                 </button>
               );
             })}
@@ -75,13 +77,13 @@ export default function CreatePharmReq() {
               <Row
                 isFirst
                 data={{
-                  pharmacyName: "اسم الصيدلية",
-                  pharmaciestName: "اسم الصيدلي",
-                  address: "العنوان",
-                  date: "تاريخ الطلب",
-                  phone_number: "رقم الهاتف",
-                  status: "الحالة",
-                  interact: "التفاعل",
+                  pharmacyName: t("dashboard.pharmacyName"),
+                  pharmaciestName: t("dashboard.pharmacistName"),
+                  address: t("dashboard.address"),
+                  date: t("dashboard.requestDate"),
+                  phone_number: t("dashboard.phoneNumber"),
+                  status: t("dashboard.status"),
+                  interact: t("dashboard.actions"),
                 }}
                 columnClassNames={{
                   pharmacyName: "flex-1",
@@ -97,13 +99,13 @@ export default function CreatePharmReq() {
 
             {loadingPharm && (
               <p className="py-6 text-center">
-                جاري التحميل...
+                {t("dashboard.loading")}
               </p>
             )}
 
             {!loadingPharm && errorPharm && (
               <p className="py-6 text-center text-red-500">
-                {errorPharm}
+                {errorPharm === "حدث خطأ أثناء تحميل الطلبات" ? t("dashboard.couldNotLoadRequests") : errorPharm}
               </p>
             )}
 
@@ -111,7 +113,7 @@ export default function CreatePharmReq() {
               !errorPharm &&
               pharmacyRequests.length === 0 && (
                 <p className="py-6 text-center text-gray-500">
-                  لا توجد طلبات
+                  {t("dashboard.noRequestsFound")}
                 </p>
               )}
 

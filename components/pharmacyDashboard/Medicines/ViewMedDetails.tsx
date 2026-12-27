@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslation } from "next-i18next";
+
 import Input from "@/components/register/input";
 import Card from "../PharmacyInfo/CardContainer";
 import PetrolBtn from "../PharmacyInfo/invitePopup/PetrolBtn";
@@ -30,6 +32,7 @@ const initialMedicineData: Medicine = {
 };
 
 export default function MedDetails() {
+  const { t, i18n } = useTranslation("common");
   const router = useRouter();
 
   const [medicineData, setMedicineData] =
@@ -65,8 +68,8 @@ export default function MedDetails() {
 
       showAlert({
         type: "Error",
-        title: "خطأ",
-        message: "بيانات الدواء أو الصيدلية غير صالحة",
+        title: i18n.t("dashboard.error"),
+        message: i18n.t("dashboard.invalidMedicineOrPharmacyInformation"),
       });
 
       return;
@@ -96,8 +99,8 @@ export default function MedDetails() {
 
           showAlert({
             type: "Error",
-            title: "خطأ",
-            message: "لم يتم العثور على الدواء",
+            title: i18n.t("dashboard.error"),
+            message: i18n.t("dashboard.medicineNotFound"),
           });
 
           return;
@@ -115,8 +118,8 @@ export default function MedDetails() {
 
         showAlert({
           type: "Error",
-          title: "خطأ",
-          message: "لم نتمكن من تحميل بيانات الدواء",
+          title: i18n.t("dashboard.error"),
+          message: i18n.t("dashboard.couldNotLoadMedicineInformation"),
         });
       } finally {
         setIsLoading(false);
@@ -125,6 +128,7 @@ export default function MedDetails() {
 
     void fetchMedicineDetails();
   }, [
+    i18n,
     router.isReady,
     router.query.id,
     router.query.pharmacy_id,
@@ -137,11 +141,11 @@ export default function MedDetails() {
   if (isLoading) {
     return (
       <div
-        dir="rtl"
+        
         className="flex min-h-64 w-full items-center justify-center"
       >
         <p className="text-black-500">
-          جاري تحميل بيانات الدواء...
+          {t("dashboard.loadingMedicineInformation")}
         </p>
       </div>
     );
@@ -150,11 +154,11 @@ export default function MedDetails() {
   if (hasError) {
     return (
       <div
-        dir="rtl"
+        
         className="flex min-h-64 w-full items-center justify-center"
       >
         <p className="text-black-500">
-          تعذر عرض بيانات الدواء
+          {t("dashboard.couldNotDisplayMedicineInformation")}
         </p>
       </div>
     );
@@ -162,23 +166,23 @@ export default function MedDetails() {
 
   return (
     <div
-      dir="rtl"
+      
       className="mb-40 mt-13 flex w-full flex-col gap-10"
     >
       <div className="flex flex-row items-center gap-5 cursor-pointer ">
           <div onClick={() => router.push("/pharmacy-dashboard/my-medicines")}><ArrowRight className="text-black-600 hover:text-blue-1000" /></div>
         
         <h1 className="text-27px font-semibold">
-          بيانات الدواء
+          {t("dashboard.medicineDetails")}
         </h1>
       </div>
 
 
-      <Card title="معلومات الدواء">
+      <Card title={t("dashboard.medicineInformation")}>
         <div className="flex w-full flex-col px-10">
           <div className="text-inpt text-black-500">
             <Dropdown
-              label="الاسم العلمي"
+              label={t("dashboard.scientificName")}
               placeholder=""
               value={String(medicineData.id)}
               options={[
@@ -194,9 +198,9 @@ export default function MedDetails() {
 
             <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
               <Input
-                label="الاسم التجاري"
+                label={t("dashboard.brandName")}
                 type="text"
-                inputText="الاسم التجاري"
+                inputText={t("dashboard.brandName")}
                 value={medicineData.trade_name}
                 onChange={() => undefined}
                 isTrue={Boolean(medicineData.trade_name)}
@@ -205,9 +209,9 @@ export default function MedDetails() {
               />
 
               <Input
-                label="الشكل"
+                label={t("dashboard.form")}
                 type="text"
-                inputText="الشكل الدوائي"
+                inputText={t("dashboard.dosageForm")}
                 value={medicineData.dosage_form}
                 onChange={() => undefined}
                 isTrue={Boolean(medicineData.dosage_form)}
@@ -216,9 +220,9 @@ export default function MedDetails() {
               />
 
               <Input
-                label="التركيز"
+                label={t("dashboard.strength")}
                 type="text"
-                inputText="التركيز"
+                inputText={t("dashboard.strength")}
                 value={medicineData.strength ?? ""}
                 onChange={() => undefined}
                 isTrue={Boolean(medicineData.strength)}
@@ -227,9 +231,9 @@ export default function MedDetails() {
               />
 
               <Input
-                label="السعر"
+                label={t("dashboard.price")}
                 type="number"
-                inputText="السعر"
+                inputText={t("dashboard.price")}
                 value={
                   medicineData.price !== null
                     ? String(medicineData.price)
@@ -246,8 +250,8 @@ export default function MedDetails() {
             </div>
 
             <div className="mt-3 flex flex-col gap-2">
-              <label className="text-right text-sm font-bold">
-                صورة الدواء
+              <label className="text-start text-sm font-bold">
+                {t("dashboard.medicineImage")}
               </label>
               {imageToDisplay ? (
                 <Image
@@ -258,8 +262,8 @@ export default function MedDetails() {
                   className="rounded-[14px] border mt-10"
                 />
                 
-              ) : <p>لا توجد صورة لهذا الدواء</p>}
-              {!medicineData.medication_photo && <p>ملاحظة: هذه صورة مضافة تلقائياً من موقعنا بناء على نوع الدواء</p>}
+              ) : <p>{t("dashboard.noImageIsAvailableForThisMedicine")}</p>}
+              {!medicineData.medication_photo && <p>{t("dashboard.thisImageWasAutomaticallySelectedBasedOn")}</p>}
             </div>
           </div>
         </div>
@@ -267,7 +271,7 @@ export default function MedDetails() {
 
       <div className="flex flex-row gap-5">
         <PetrolBtn
-          text="حذف الدواء"
+          text={t("dashboard.deleteMedicine")}
           onClick={() => setShowPopup(true)}
         />
       </div>

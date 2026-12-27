@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Breadcrumb from "@/components/Breadcrumb";
 import EditProfile from "@/components/EditProfile/EditProfile";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
@@ -7,20 +8,21 @@ import Head from "next/head";
 import { useEffect } from "react";
 
 export default function EditProfilePage() {
+  const { t } = useTranslation("common");
   const { crumbs, setCrumbs } = useBreadcrumb()
   useEffect(() => {
     setCrumbs([
-      { title: "الصفحة الرئيسية", link: "/" },
-      { title: "تعديل الحساب", link: "/editProfile" }
+      { title: t("accountFlows.home"), link: "/" },
+      { title: t("accountFlows.account"), link: "/editProfile" }
       ])
-  }, [])
+  }, [t, setCrumbs])
     return (
             <>
               <Head>
-                <title>تعديل الحساب | شفاء</title>
+                <title>{t("accountFlows.accountTitle")}</title>
                 <meta
                   name="description"
-                  content="حدث بياناتك."
+                  content={t("accountFlows.accountDescription")}
                 />
                 <meta name="robots" content="noindex, nofollow" />
               </Head>

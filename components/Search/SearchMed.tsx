@@ -16,12 +16,14 @@ import {
   MedicinesPaginationMeta,
 } from "@/services/medication";
 import { searchMedicines } from "@/services/searchMedicine";
+import { useTranslation } from "next-i18next";
 
 const MEDICINES_PER_PAGE = 9;
 const SEARCH_DEBOUNCE_MS = 400;
 
 export default function SearchMed() {
   const router = useRouter();
+  const { t } = useTranslation("common");
 
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
@@ -270,7 +272,7 @@ export default function SearchMed() {
         setError(
           error instanceof Error
             ? error.message
-            : "تعذر إيجاد الأدوية",
+            : t("search.loadError"),
         );
       } finally {
         if (requestId === searchRequestIdRef.current) {
@@ -339,7 +341,7 @@ export default function SearchMed() {
       setError(
         error instanceof Error
           ? error.message
-          : "تعذر تحميل المزيد من الأدوية",
+          : t("search.loadMoreError"),
       );
     } finally {
       setLoadingMore(false);
@@ -354,7 +356,7 @@ export default function SearchMed() {
           src={homeBgImg}
           alt="home hero image"
           width={610.77}
-          className="-mt-10 relative z-20 block rotate-180 scale-y-[-1] pointer-events-none lg:pt-[50px]"
+          className={`-mt-10 relative z-20 block rotate-180 scale-y-[-1] pointer-events-none lg:pt-[50px] ${router.locale === "en" ? "lg:mb-[130px] xl:mb-[50px]" : ""}`}
           loading="eager"
           fetchPriority="high"
         />
@@ -416,7 +418,7 @@ export default function SearchMed() {
           <SearchResultsContainer>
             {loading && (
               <div className="flex min-h-[360px] items-center justify-center">
-                <p>جاري البحث...</p>
+                <p>{t("search.searching")}</p>
               </div>
             )}
 
@@ -432,7 +434,7 @@ export default function SearchMed() {
               !error &&
               results.length === 0 && (
                 <div className="flex min-h-[60px] items-center justify-center">
-                  <p>لا توجد نتائج</p>
+                  <p>{t("search.noResults")}</p>
                 </div>
               )}
 
@@ -487,8 +489,8 @@ export default function SearchMed() {
                       "
                     >
                       {loadingMore
-                        ? "جاري التحميل..."
-                        : "عرض المزيد"}
+                        ? t("pharmacies.loading")
+                        : t("pharmacies.loadMore")}
                     </button>
                   </div>
                 )}

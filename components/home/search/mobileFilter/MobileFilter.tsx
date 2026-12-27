@@ -4,24 +4,11 @@ import x from "@/public/icons/header/x"
 import Box from "./FilterItemBox";
 import { Dispatch, SetStateAction } from "react";
 import MinimumDistanceSlider from "../PriceSlider";
+import { dosageForms } from "@/config/dosageForms";
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 
 
-const elements= [
-    {filter: "tablet", title: "أقراص", isSelected: false},
-    {filter: "Capsule", title:  "كبسولات", isSelected: false},
-    {filter: "Syrup", title:  "شراب", isSelected: false},
-    {filter: "MOUTH WASH SOLUTION", title: "معلّق فموي", isSelected: false},
-    {filter: "TOPICAL CREAM", title:  "كريم", isSelected: false},
-    {filter: "Ointment", title:  "مرهم", isSelected: false},
-    {filter: "Gel", title:  "جل", isSelected: false},
-    {filter: "Drops", title: " قطرات (عين، أذن، أنف)", isSelected: false},
-    {filter: 'Injection', title: "حقن", isSelected: false},
-    {filter: "SUPPOSITORY", title:  "تحاميل", isSelected: false},
-    {filter: "INHALATION", title: " بخاخ / مستنشق", isSelected: false},
-    {filter: "Spray", title: " رذاذ / بخاخ", isSelected: false},
-    {filter: 'Powder', title:  "مسحوق", isSelected: false},
-    {filter: 'Lotion', title:  "لوشن", isSelected: false},
-]
 type filterProps ={
     setIsFilterOpened:(isMenuOpened: boolean) => void,
     dosage: string,
@@ -40,6 +27,8 @@ export default function MobileFilter ({
     setSelectedDosageForm,
     min, max, setMin, setMax
 }:filterProps) {
+    const { t } = useTranslation("common");
+    const isEnglish = useRouter().locale === "en";
     const handleMinChange = (value: number) => {
         const clampedValue = Math.max(
         MIN_PRICE,
@@ -68,10 +57,10 @@ export default function MobileFilter ({
         setMax(MAX_PRICE);
     };
     return(
-        <div className="relative z-50 pointer-events-auto bg-white p-4 flex flex-col gap-3 py-5 rounded-[14px]">
+        <div dir={isEnglish ? "ltr" : "rtl"} className="relative z-50 pointer-events-auto bg-white p-4 flex flex-col gap-3 py-5 rounded-[14px]">
             <button
                 type="button"
-                aria-label="Close filters"
+                aria-label={t("search.closeFilters")}
                 onClick={() => setIsFilterOpened(false)}
                 className="w-fit cursor-pointer"
             >
@@ -79,28 +68,28 @@ export default function MobileFilter ({
             </button>
             
             <div className="flex flex-row items-center justify-center">
-                <p className="font-bold text-21px text-center">تعيين الفلاتر</p>
+                <p className="font-bold text-21px text-center">{t("search.filters")}</p>
             </div>
             <div className="flex flex-col gap-1">
                 <div className="flex flex-row justify-between items-center ml-5">
-                    <p className="font-[500] text-btn">الشكل الدوائي</p>
-                    <button onClick={()=> setSelectedDosageForm("")} className="hover:underline text-xs">اعادة الضبط</button>
+                    <p className="font-[500] text-btn">{t("search.dosageForm")}</p>
+                    <button onClick={()=> setSelectedDosageForm("")} className="hover:underline text-xs">{t("search.reset")}</button>
                 </div>
                 
                 <div className="flex flex-wrap gap-1">
-                    {elements.map((item, indx) => (
+                    {dosageForms.map((item) => (
                         <Box
-                            key={indx}
-                            title={item.title}
-                            isSelected={item.filter === dosage}
-                            onClick={() => setSelectedDosageForm(item.filter)}
+                            key={item.value}
+                            title={t(`search.forms.${item.key}`)}
+                            isSelected={item.value === dosage}
+                            onClick={() => setSelectedDosageForm(item.value)}
                         />
                     ))}
                 </div>
             </div>
             <div className="flex flex-row justify-between items-center ml-5">
-                <p className="font-[500] text-btn">السعر </p>
-                <button onClick={()=> handleResetPrice()} className="hover:underline text-xs">اعادة الضبط</button>
+                <p className="font-[500] text-btn">{t("search.price")}</p>
+                <button onClick={()=> handleResetPrice()} className="hover:underline text-xs">{t("search.reset")}</button>
             </div>
             <div className="flex flex-col items-center gap-1">
                 

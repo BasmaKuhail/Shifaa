@@ -1,3 +1,4 @@
+import { useTranslation } from "next-i18next";
 import Card from "../PharmacyInfo/CardContainer";
 import Row from "../PharmacyInfo/pharmacistsTable/Row";
 import StatusHolder from "../MedicineRequests/StatusHolder";
@@ -11,6 +12,7 @@ import { useRouter } from "next/router";
 import InteractJoinPharm from "./Interact";
 
 export default function Rquests() {
+  const { t, i18n } = useTranslation("common");
     const { pharmacy, loading: isPharmacyLoading } =
     useContext(PharmacyContext);
 
@@ -44,7 +46,7 @@ export default function Rquests() {
 
                 if (!isCancelled) {
                     setInvitations([]);
-                    setErrorMessage("تعذر تحميل الدعوات المرسلة");
+                    setErrorMessage("dashboard.couldNotLoadJoinRequests");
                 }
             } finally {
                 if (!isCancelled) {
@@ -65,11 +67,11 @@ export default function Rquests() {
     }
     return(
         <div className="flex flex-col gap-10 mt-13 mb-40 w-full">
-            <Card title="طلبات الانضمام" scrollable >
+            <Card title={t("dashboard.joinRequests")} scrollable >
                 <div className="flex w-full flex-col px-10">
                     <div className="text-black-500 text-inpt">
                         <Row 
-                            data={{pharmacistName: "اسم الصيدلي", phone: "رقم التواصل", email: "البريد الإلكتروني", date:"وقت الارسال", status: "حالة الدعوة", interact:"التفاعل"}} 
+                            data={{pharmacistName: t("dashboard.pharmacistName"), phone: t("dashboard.contactNumber"), email: t("dashboard.email"), date:t("dashboard.sentAt"), status: t("dashboard.invitationStatus"), interact:t("dashboard.actions")}} 
                             isFirst
                             columnClassNames={{
                                 pharmacistName: "flex-1",
@@ -81,11 +83,11 @@ export default function Rquests() {
                             }}
                         />
                     </div>
-                    {(isPharmacyLoading || isLoadingInvitations) && <p className="py-6 text-center text-black-500">جاري تحميل الدعوات المستقبلة...</p>}
+                    {(isPharmacyLoading || isLoadingInvitations) && <p className="py-6 text-center text-black-500">{t("dashboard.loadingReceivedInvitations")}</p>}
 
-                    {errorMessage &&  <p className="py-6 text-center text-red-500">{errorMessage}</p>}
+                    {errorMessage &&  <p className="py-6 text-center text-red-500">{t(errorMessage)}</p>}
 
-                    {!(isPharmacyLoading || isLoadingInvitations) && invitations.length === 0 && <p className="py-6 text-center text-black-500">لا توجد دعوات </p>}
+                    {!(isPharmacyLoading || isLoadingInvitations) && invitations.length === 0 && <p className="py-6 text-center text-black-500">{t("dashboard.noInvitations")} </p>}
                     
                     {invitations.map((invitation) => (
                         <div key={invitation.id}  className="flex border-t border-gray-200 w-full items-center text-inpt">
@@ -98,7 +100,7 @@ export default function Rquests() {
                                     email:
                                     invitation.pharmacist.user.email,
                                     date: formatInvitationDate(
-                                        invitation.created_at,
+                                        invitation.created_at, i18n.language,
                                         ),
                                     status: (
                                     <StatusHolder status={invitation.status} />

@@ -11,12 +11,14 @@ import facebook from "@/public/icons/footer/facebook"
 import linkedin from "@/public/icons/footer/linkedin"
 import Arrow from "@/public/icons/pharmacies/arrowHeadR";
 import ArrowRight from "@/public/icons/error/arrowRight";
+import { useRouter } from "next/router";
 
 
 export default function Footer(){
+    const isEnglish = useRouter().locale === "en";
     return(
         <div 
-            dir="rtl" 
+            dir={isEnglish ? "ltr" : "rtl"}
             className="
                 pt-20
                 lg:pt-15 md:pt-15
@@ -35,7 +37,7 @@ export default function Footer(){
                 >
                     <Image src={logo} alt="Logo"   />
                     <p className="lg:text-btn md:text-btn text-xs">
-                        تربط منصة شِفاء المرضى بالصيدليات في جميع أنحاء قطاع غزة، لتجعل عملية البحث عن الدواء أسرع، أسهل، وأكثر موثوقية.
+                        {isEnglish ? "Shifaa connects patients with pharmacies across Gaza, making it faster and easier to find medicines reliably." : "تربط منصة شِفاء المرضى بالصيدليات في جميع أنحاء قطاع غزة، لتجعل عملية البحث عن الدواء أسرع، أسهل، وأكثر موثوقية."}
                     </p>
                 </div>
                 <div className="
@@ -43,14 +45,17 @@ export default function Footer(){
                         lg:flex lg:flex-col lg:gap-6
                         md:flex md:flex-col md:gap-6"
                 >
-                    <nav dir="rtl" className="flex flex-row gap-6">
+                    <nav className="flex flex-row gap-6">
                         <Image src={phone} alt="phone" />
-                        <p className="lg:text-btn md:text-btn text-xs">970598400656+</p>
+                        <p className="lg:text-btn md:text-btn text-xs">970592374234+</p>
                     </nav>
                     <nav className="flex flex-row gap-6">
                         <Image src={msg} alt="msg" />
                         <p className="lg:text-btn md:text-btn text-xs">shifaawebsite@gmail.com</p>
                     </nav>
+
+
+                    
                 </div>
 
                 <div className="
@@ -58,9 +63,9 @@ export default function Footer(){
                         lg:flex lg:flex-col w-[26%]
                         md:w-[26%]"
                 >
-                    <p className="lg:text-btn md:text-btn text-sm font-bold">اشترك معنا</p>
+                    <p className="lg:text-btn md:text-btn text-sm font-bold">{isEnglish ? "Subscribe" : "اشترك معنا"}</p>
                     <p className="lg:text-btn md:text-btn text-xs text-black-500 "> 
-                        اشترك للحصول على تحديثات فورية للمدونة.
+                        {isEnglish ? "Subscribe for blog updates." : "اشترك للحصول على تحديثات فورية للمدونة."}
                     </p>
                     <div 
                         className="
@@ -73,23 +78,23 @@ export default function Footer(){
                         lg:rounded-[6px]
                         lg:p-4">
                         <input 
-                            className="w-full focus:outline-none" 
-                            placeholder="ادخل عنوان بريدك الالكتروني" 
+                            className={`w-full focus:outline-none ${isEnglish ? "pr-12" : "pl-12"}`}
+                            placeholder={isEnglish ? "Enter your email address" : "ادخل عنوان بريدك الالكتروني"}
                         />
                         <button 
-                            className="
-                                px-2 rounded-l-[9px]
-                                absolute left-0 top-0 h-full
-                                lg:rounded-l-[5px] lg:px-4 
+                            className={`
+                                px-2 ${isEnglish ? "right-0 rounded-r-[9px] lg:rounded-r-[5px]" : "left-0 rounded-l-[9px] lg:rounded-l-[5px]"}
+                                absolute top-0 h-full
+                                lg:px-4
                                 bg-blue-1000 text-white 
                                 flex items-center justify-center 
                                 cursor-pointer 
-                                hover:bg-blue-900 transition"
+                                hover:bg-blue-900 transition`}
                             
                             type="submit"
                             aria-label="Send message"
                         >
-                            <ArrowRight className="rotate-180 text-white" />
+                            <ArrowRight className={`${isEnglish ? "" : "rotate-180"} text-white`} />
                         </button>
                     </div>
                 </div>
@@ -133,8 +138,8 @@ export default function Footer(){
                     </div>
                     
                 </nav>
-                <p className="text-xs lg:text-inpt md:text-inpt">جميع الحقوق محفوظة لـ شِفاء © 2026.</p>
-                <Link className="text-xs lg:text-inpt md:text-inpt" href="#"><p className="hover:underline">سياسة الخصوصية</p></Link>
+                <p className="text-xs lg:text-inpt md:text-inpt">{isEnglish ? "© 2026 Shifaa. All rights reserved." : "جميع الحقوق محفوظة لـ شِفاء © 2026."}</p>
+                <Link className="text-xs lg:text-inpt md:text-inpt" href="#"><p className="hover:underline">{isEnglish ? "Privacy policy" : "سياسة الخصوصية"}</p></Link>
             </div>
         </div>
     )

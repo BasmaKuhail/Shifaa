@@ -2,14 +2,17 @@ import { IconImage as Image } from "@/components/home/Icon";
 import plus from "@/public/icons/about/plus"
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useRouter } from "next/router";
 export default function Quastion({question}:{question:{id:number, question:string, answer:string}}){
 
     const [viewAnswer, setViewAnswer] = useState(false);
+    const isEnglish = useRouter().locale === "en";
     return(
 
     <button
       type="button"
-      dir="rtl"
+      dir={isEnglish ? "ltr" : "rtl"}
+      aria-expanded={viewAnswer}
       onClick={() => setViewAnswer((prev) => !prev)}
       className="
         bg-white
@@ -23,7 +26,7 @@ export default function Quastion({question}:{question:{id:number, question:strin
         w-full
         cursor-pointer
         select-none
-        text-right
+        text-start
         active:scale-[0.99]
         transition
         relative

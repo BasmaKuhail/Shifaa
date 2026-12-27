@@ -1,4 +1,5 @@
 import ErrorMsg from "@/components/register/ErrorMsg";
+import { useTranslation } from "next-i18next";
 import React, {
   ChangeEvent,
   KeyboardEvent,
@@ -40,8 +41,9 @@ const Dropdown = React.memo(
     editable = true,
     loading = false,
     errorMsg,
-    noResultsText = "لا توجد نتائج",
+    noResultsText,
   }: DropdownProps) => {
+    const { t } = useTranslation("common");
     const [isOpen, setIsOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
     const [highlightedIndex, setHighlightedIndex] =
@@ -49,6 +51,12 @@ const Dropdown = React.memo(
 
     const dropdownRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
+
+    const closeDropdown = () => {
+      setIsOpen(false);
+      setSearchQuery("");
+      setHighlightedIndex(-1);
+    };
 
     const selectedOption = useMemo(
       () =>
@@ -97,12 +105,6 @@ const Dropdown = React.memo(
       }
 
       setIsOpen(true);
-    };
-
-    const closeDropdown = () => {
-      setIsOpen(false);
-      setSearchQuery("");
-      setHighlightedIndex(-1);
     };
 
     const handleSearchChange = (
@@ -212,10 +214,9 @@ const Dropdown = React.memo(
     return (
       <div
         ref={dropdownRef}
-        dir="rtl"
         className="relative flex flex-col gap-1"
       >
-        <label className="text-right text-sm font-bold">
+        <label className="text-start text-sm font-bold">
           {label}
         </label>
 
@@ -254,7 +255,7 @@ const Dropdown = React.memo(
               aria-expanded={isOpen}
               aria-controls="medicine-dropdown-options"
               className="
-                min-w-0 flex-1 bg-transparent text-right
+                min-w-0 flex-1 bg-transparent text-start
                 text-black outline-none
                 placeholder:text-gray-400
                 disabled:cursor-not-allowed
@@ -273,8 +274,8 @@ const Dropdown = React.memo(
               }}
               aria-label={
                 isOpen
-                  ? "إغلاق القائمة"
-                  : "فتح القائمة"
+                  ? t("dropdown.close")
+                  : t("dropdown.open")
               }
               className="
                 flex shrink-0 items-center justify-center
@@ -314,8 +315,8 @@ const Dropdown = React.memo(
               "
             >
               {loading ? (
-                <p className="px-3 py-3 text-right text-sm text-gray-500">
-                  جاري البحث...
+                <p className="px-3 py-3 text-start text-sm text-gray-500">
+                  {t("search.searching")}
                 </p>
               ) : options.length > 0 ? (
                 options.map((option, index) => {
@@ -341,7 +342,7 @@ const Dropdown = React.memo(
                       }
                       className={`
                         flex w-full items-center rounded-md
-                        px-3 py-2 text-right text-sm
+                        px-3 py-2 text-start text-sm
                         transition-colors
                         ${
                           isSelected
@@ -359,8 +360,8 @@ const Dropdown = React.memo(
                   );
                 })
               ) : (
-                <p className="px-3 py-3 text-right text-sm text-gray-500">
-                  {noResultsText}
+                <p className="px-3 py-3 text-start text-sm text-gray-500">
+                  {noResultsText ?? t("search.noResults")}
                 </p>
               )}
             </div>

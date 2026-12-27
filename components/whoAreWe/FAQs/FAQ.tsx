@@ -1,5 +1,7 @@
 import Link from "next/link"
 import Quastion from "./Quation"
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 
 const questions = [
     {id:1, question:"ما هي منصة شفاء؟", answer:"شفاء هي منصة رقمية عبر الويب تساعد المستخدمين في العثور على الأدوية المتوفرة في الصيدليات القريبة والتواصل المباشر مع الصيادلة. تهدف المنصة إلى تحسين الوصول إلى الأدوية، خاصة في المناطق التي يصعب فيها التأكد من توفر الدواء."},
@@ -14,13 +16,19 @@ const questions = [
     {id:10, question:"من المستفيد من استخدام منصة شفاء؟", answer:"يستفيد كل من المرضى والصيادلة؛ حيث يمكن للمرضى العثور على الأدوية بشكل أسرع، بينما يمكن للصيدليات إدارة المخزون بشكل أفضل والتواصل المباشر مع العملاء."},
 ]
 export default function FAQ (){
+    const { t } = useTranslation("common");
+    const isEnglish = useRouter().locale === "en";
+    const translatedQuestions = t("about.questions", { returnObjects: true });
+    const displayedQuestions = isEnglish && Array.isArray(translatedQuestions)
+        ? (translatedQuestions as { question: string; answer: string }[]).map((item, index) => ({ ...item, id: index + 1 }))
+        : questions;
     return(
-        <div dir="rtl" className="w-full  flex flex-col gap-4 items-center">
-            {questions.map((qua) => <Quastion key={qua.id} question={qua}/>)}
+        <div dir={isEnglish ? "ltr" : "rtl"} className="w-full  flex flex-col gap-4 items-center">
+            {displayedQuestions.map((qua) => <Quastion key={qua.id} question={qua}/>)}
 
             <p className="text-inpt text-black-500">
-                إذا كان لديكم المزيد من الاستفسارات، 
-                <Link href={"/#contact"} className="underline text-black-600 cursor-pointer">يرجى التواصل معنا.</Link>
+                {t("about.moreQuestions")}
+                <Link href={"/#contact"} className="underline text-black-600 cursor-pointer">{t("about.contact")}</Link>
             </p>
         </div>
     )

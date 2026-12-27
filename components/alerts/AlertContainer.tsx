@@ -1,5 +1,6 @@
 import { alertType } from "@/types/Alert";
 import { toast, ToastContainer } from "react-toastify";
+import { useRouter } from "next/router";
 
 type AppAlertProps = {
     type: alertType;
@@ -15,9 +16,10 @@ const alertStyles: Record<alertType, string> = {
 };
 
 function AppAlert({ type, title, message }: AppAlertProps) {
+    const isEnglish = useRouter().locale === "en";
     return (
         <div
-            dir="rtl"
+            dir={isEnglish ? "ltr" : "rtl"}
             className={`
                 flex w-full flex-col
                 border px-5 py-4 shadow-md

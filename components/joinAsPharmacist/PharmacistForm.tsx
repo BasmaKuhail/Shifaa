@@ -1,3 +1,5 @@
+import { useTranslation } from "next-i18next";
+import { localizeValidation } from "@/utils/localizeValidation";
 import { useContext, useEffect, useState } from "react";
 import Input from "../register/input";
 import { UserContext } from "@/contexts/UserContext";
@@ -11,18 +13,16 @@ import { useBreadcrumb } from "@/contexts/BreadcrumbContext"
 
 import {switchToPharmasist} from "@/services/switchToPharmacist"
 import PetrolBtn from "../pharmacyDashboard/PharmacyInfo/invitePopup/PetrolBtn";
-import { useRouter } from "next/router";
 import { showAlert } from "../alerts/AlertContainer";
 import HasPharmacistApplication from "./HasForm";
 import ErrorMsg from "../register/ErrorMsg";
 import { addUserNotification } from "@/lib/notifications";
 export default function PharmacistForm(){
+  const { t } = useTranslation("common");
 
     const [checkBoxChecked, setCheckBoxChecked] = useState(false)
     
-    const router = useRouter();
-    
-    const {user, loading} = useContext(UserContext);
+    const {user} = useContext(UserContext);
     const handlePreviousPage = () => {
         window.history.back();
     };
@@ -39,15 +39,11 @@ export default function PharmacistForm(){
 
     const { setCrumbs  } = useBreadcrumb()
     useEffect(() => {
-        setUserInfo(getInitialUserInfo());
-    },[user])
-    
-    useEffect(() => {
         setCrumbs([
-            { title: "الصفحة الرئيسية", link: "/" },
-            { title: "انضمام كصيدلي", link: "/switch-to-pharmacist" }
+            { title: t("accountFlows.home"), link: "/" },
+            { title: t("accountFlows.joinPharmacist"), link: "/switch-to-pharmacist" }
         ])
-    }, [])
+    }, [t, setCrumbs])
     const [submitLoading, setSubmitLoading] = useState(false);
     const [isSubmited, setIsSubmited] = useState(false);
     
@@ -63,8 +59,8 @@ export default function PharmacistForm(){
         ) {
             showAlert({
                 type: "Warning",
-                title: "تحذير",
-                message: "يجب تعبئة البيانات المطلوبة",
+                title: t("accountFlows.warning"),
+                message: t("accountFlows.requiredFields"),
             });
             setSubmitLoading(false)
             return;
@@ -72,8 +68,8 @@ export default function PharmacistForm(){
         if (!checkBoxChecked) {
             showAlert({
                 type: "Warning",
-                title: "تحذير",
-                message: "يجب التأكيد على أن هذه الوثائق تخصك",
+                title: t("accountFlows.warning"),
+                message: t("accountFlows.confirmDocuments"),
             });
             setSubmitLoading(false)
             console.log(userInfo);
@@ -90,8 +86,8 @@ export default function PharmacistForm(){
             console.log("sth went wrong")
             showAlert({
                 type: "Error",
-                title: "خطأ",
-                message: "خطأ في البيانات المدخلة لأحد الحقول",
+                title: t("accountFlows.error"),
+                message: t("accountFlows.invalidField"),
             });
             setSubmitLoading(false)
             return
@@ -102,31 +98,28 @@ export default function PharmacistForm(){
         if (user) {
             addUserNotification(user.id, {
                 type: "success",
-                title: "تم تقديم الطلب",
-                message: "تم تقديم طلب الانضمام كصيدلي للمراجعة.",
+                title: t("accountFlows.applicationSubmitted"),
+                message: t("accountFlows.applicationReview"),
                 href: "/switch-to-pharmacist",
             });
         }
         setSubmitLoading(false);
         showAlert({
             type: "Success",
-            title: "تم تقديم الطلب بنجاح",
-            message: "سيتم مراجعة طلبك خلال 3-5 أيام عمل",
+            title: t("accountFlows.applicationSuccess"),
+            message: t("accountFlows.reviewTime"),
         });
         setIsSubmited(true)
         
-    } catch (err: any) {
-        console.log(err.response?.data);
+    } catch (err: unknown) {
         showAlert({
             type: "Error",
-            title: "خطأ",
-            message: err.response?.data.message || "حدث خطأ غير متوقع",
+            title: t("accountFlows.error"),
+            message: err instanceof Error ? err.message : t("accountFlows.unexpected"),
         });
-
+        setSubmitLoading(false);
     }
 };
-    const { crumbs } = useBreadcrumb()
-
     if(user?.has_pharmacist_application || isSubmited){
         return <HasPharmacistApplication/>
     }
@@ -136,10 +129,10 @@ export default function PharmacistForm(){
             <div className="flex flex-col gap-10">
                 <nav className="flex items-center gap-4">
                     <Image src={arrowL} alt="arrow left" className="transform rotate-180 cursor-pointer hidden md:block" onClick={handlePreviousPage}/>
-                    <p className="font-semibold text-27px">انضم كصيدلي</p>
+                    <p className="font-semibold text-27px">{t("accountFlows.becomePharmacist")}</p>
                 </nav>
-                <p className="text-sm">لا يمكنك الانضمام كصيدلي لأن لديك صيدلية بالفعل</p>
-                <Link href={"/"} className="underline text-sm text-gray-600"> العودة للصفحة الرئيسية </Link>
+                <p className="text-sm">{t("accountFlows.alreadyPharmacy")}</p>
+                <Link href={"/"} className="underline text-sm text-gray-600"> {t("accountFlows.backHome")} </Link>
             </div>
         )
     }
@@ -147,81 +140,81 @@ export default function PharmacistForm(){
         <div className="flex flex-col gap-10">
                     <nav className="flex items-center gap-4">
                         <Image src={arrowL} alt="arrow left" className="transform rotate-180 cursor-pointer hidden md:block" onClick={handlePreviousPage}/>
-                        <p className="font-semibold text-27px">انضم كصيدلي</p>
+                        <p className="font-semibold text-27px">{t("accountFlows.becomePharmacist")}</p>
                     </nav>
-                    <p className="text-sm">قدم طلب للانضمام كصيدلي</p>
+                    <p className="text-sm">{t("accountFlows.applyPharmacist")}</p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-7 w-full">
                         <Input 
-                            label="الاسم" 
+                            label={t("accountFlows.name")} 
                             type="text" 
-                            inputText={user? userInfo.fullName : ""} 
-                            value={userInfo.fullName} 
+                            inputText={user ? `${user.firstName} ${user.lastName}` : ""} 
+                            value={user ? `${user.firstName} ${user.lastName}` : ""} 
                             onChange={(value) => setUserInfo({ ...userInfo, fullName: typeof value === 'string' ? value : '' })} 
-                            isTrue={validateInput(userInfo.fullName, 'text').isValid} 
+                            isTrue={validateInput(user ? `${user.firstName} ${user.lastName}` : "", 'text').isValid} 
                             editable={false}
                         />
                         <Input 
-                            label="البريد الالكتروني" 
+                            label={t("accountFlows.email")} 
                             type="text" 
                             inputText={user? user.email : ""} 
-                            value={userInfo.email} 
+                            value={user?.email || ""} 
                             onChange={(value) => setUserInfo({ ...userInfo, email: typeof value === 'string' ? value : '' })} 
-                            isTrue={validateInput(userInfo.email, 'email').isValid} 
+                            isTrue={validateInput(user?.email || "", 'email').isValid} 
                             editable={false}
                         />
-                        <ErrorMsg text={validateInput(userInfo.email, 'email').errorMsg}/>
+                        <ErrorMsg text={localizeValidation(validateInput(user?.email || "", 'email').errorMsg, t)}/>
                         <div className="relative flex flex-col gap-1">
                             <Input 
-                                label="صورة الهوية"
+                                label={t("accountFlows.idPhoto")}
                                 type="file"
                                 inputText=""
                                 value={userInfo.identity_document}
                                 onChange={(file) => setUserInfo({ ...userInfo, identity_document: file as File | null})} 
                                 isTrue={validateInput(userInfo.identity_document, 'file').isValid}
                             /> 
-                            <ErrorMsg text={validateInput(userInfo.identity_document, 'file').errorMsg}/>  
+                            <ErrorMsg text={localizeValidation(validateInput(userInfo.identity_document, 'file').errorMsg, t)}/>
                         </div>    
                         <div className="relative flex flex-col gap-1">                 
                             <Input 
-                                label="مزاولة المهنة" 
+                                label={t("accountFlows.license")} 
                                 type="file" 
                                 inputText="" 
                                 value={userInfo.license_certificate} 
                                 onChange={(file) => setUserInfo({ ...userInfo, license_certificate: file as File | null})} 
                                 isTrue={validateInput(userInfo.license_certificate, 'file').isValid}
                             />
-                            <ErrorMsg text={validateInput(userInfo.license_certificate, 'file').errorMsg}/>
+                            <ErrorMsg text={localizeValidation(validateInput(userInfo.license_certificate, 'file').errorMsg, t)}/>
                         </div>
                         <div className="relative flex flex-col gap-1">
                             <Input 
-                                label="صورة شخصية" 
+                                label={t("accountFlows.personalPhoto")} 
                                 type="file" 
                                 inputText="" 
                                 value={userInfo.personal_photo} 
                                 onChange={(file) => setUserInfo({ ...userInfo, personal_photo: file as File | null })} 
                                 isTrue={validateInput(userInfo.personal_photo, 'file').isValid}
                             />
-                            <ErrorMsg text={validateInput(userInfo.personal_photo, 'file').errorMsg}/>
+                            <ErrorMsg text={localizeValidation(validateInput(userInfo.personal_photo, 'file').errorMsg, t)}/>
                         </div>
                         <div className="relative flex flex-col gap-1">
                         <Input 
-                            label="رقم الهاتف" 
+                            label={t("accountFlows.phone")} 
                             type="text" 
-                            inputText="ادخل رقم هاتفك" 
+                            inputText={t("accountFlows.enterPhone")} 
                             value={userInfo.phone_number} 
                             onChange={(value) => setUserInfo({ ...userInfo, phone_number: typeof value === 'string' ? value : ''})}
                             isTrue={validateInput(userInfo.phone_number, 'mobile').isValid}
                         />
-                        <ErrorMsg text={validateInput(userInfo.phone_number, 'mobile').errorMsg}/></div>
+                        <ErrorMsg text={localizeValidation(validateInput(userInfo.phone_number, 'mobile').errorMsg, t)}/></div>
                     </div>
                     <div className="flex items-center gap-2">
                         <input checked={checkBoxChecked} onChange={() => {setCheckBoxChecked(!checkBoxChecked)}} type="checkbox" id="confirm" name="confirm" className="w-4 h-4" />
-                        <p className="text-12px">أؤكد أن هذه الوثائق تخصني وأن المعلومات دقيقة</p>
+                        <p className="text-12px">{t("accountFlows.documentConfirmation")}</p>
                     </div>
                     <div className="flex flex-row items-center gap-5 ">
-                        <PetrolBtn text={submitLoading? "جاري التسليم": "تقديم الطلب"} onClick={handleSubmitForm} />
-                        <Link href={"/"} className="underline text-sm text-gray-600"> إلغاء </Link>
+                        <PetrolBtn text={submitLoading? t("accountFlows.submitting"): t("accountFlows.apply")} onClick={handleSubmitForm} />
+                        <Link href={"/"} className="underline text-sm text-gray-600"> {t("accountFlows.cancel")} </Link>
                     </div>
                 </div>
 

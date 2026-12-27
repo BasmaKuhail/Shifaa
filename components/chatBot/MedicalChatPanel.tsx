@@ -3,8 +3,10 @@ import { User } from "@/types/UserType";
 import MedicalChatComposer from "./medicalChatPanel/MedicalChatComposer";
 import MedicalChatHeader from "./medicalChatPanel/MedicalChatHeader";
 import MedicalChatMessageList from "./medicalChatPanel/MedicalChatMessageList";
-import { getChatStorageKey, loadStoredMessages } from "./medicalChatPanel/chatStorage";
+import { getChatStorageKey, introMessage, loadStoredMessages } from "./medicalChatPanel/chatStorage";
 import { ChatMessage } from "./medicalChatPanel/types";
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
 
 type Props = {
   user?: User | undefined;
@@ -63,6 +65,8 @@ function getMessagesForRequest(messages: ChatMessage[]) {
 }
 
 export default function MedicalChatPanel({ user, onClose }: Props) {
+  const { t } = useTranslation("common");
+  const isEnglish = useRouter().locale === "en";
   const chatStorageKey = getChatStorageKey(user?.id || 0);
   const [messages, setMessages] = useState<ChatMessage[]>(() =>
     loadStoredMessages(chatStorageKey)
@@ -96,7 +100,7 @@ export default function MedicalChatPanel({ user, onClose }: Props) {
       await navigator.clipboard.writeText(content);
       setCopiedMessageKey(messageKey);
     } catch {
-      setError("تعذر نسخ الرسالة");
+      setError(t("chat.copyError"));
     }
   };
 
@@ -130,7 +134,7 @@ export default function MedicalChatPanel({ user, onClose }: Props) {
 
       if (!response.ok || !data.answer) {
         throw new Error(
-          getArabicErrorMessage(data.error || "", "تعذر إرسال الرسالة")
+          isEnglish ? t("chat.sendError") : getArabicErrorMessage(data.error || "", t("chat.sendError"))
         );
       }
 
@@ -141,8 +145,8 @@ export default function MedicalChatPanel({ user, onClose }: Props) {
     } catch (err) {
       const errorMessage =
         err instanceof Error
-          ? getArabicErrorMessage(err.message, "حدث خطأ غير متوقع")
-          : "حدث خطأ غير متوقع";
+          ? (isEnglish ? err.message : getArabicErrorMessage(err.message, t("chat.unexpectedError")))
+          : t("chat.unexpectedError");
 
       setError(errorMessage);
     } finally {
@@ -153,11 +157,11 @@ export default function MedicalChatPanel({ user, onClose }: Props) {
   return (
     <div
       className="flex h-[34rem] rounded-[30px] max-h-[78vh] flex-col overflow-hidden bg-[#F5F6F8] shadow-[0_16px_36px_rgba(18,51,66,0.16)]"
-      dir="rtl"
+      dir={isEnglish ? "ltr" : "rtl"}
     >
       <MedicalChatHeader onClose={onClose} />
       <MedicalChatMessageList
-        messages={messages}
+        messages={messages.map((message, index) => index === 0 && message.content === introMessage.content ? { ...message, content: t("chat.intro") } : message)}
         isSending={isSending}
         copiedMessageKey={copiedMessageKey}
         scrollRef={scrollRef}
