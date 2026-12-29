@@ -156,6 +156,7 @@ export default function Home (){
                         button={item.button}
                         image={item.image}
                         dir={item.dir}
+                        inlineHeader={isEnglish && index === 0}
                     />)}
             </div>
            

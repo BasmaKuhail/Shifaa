@@ -11,9 +11,10 @@ type textSecProps ={
     paragraphText:string,
     button: {btnText: string, onClick: () => void},
     image:StaticImageData,
-    dir:string
+    dir:string,
+    inlineHeader?: boolean
 }
-export default function TextSec({secTitle, header, paragraphText, button, image,dir}:textSecProps){
+export default function TextSec({secTitle, header, paragraphText, button, image,dir, inlineHeader = false}:textSecProps){
     const isEnglish = useRouter().locale === "en";
     const desktopLayoutDirection =
         dir === "rtl" ? "lg:flex-row-reverse" : "lg:flex-row";
@@ -48,9 +49,19 @@ export default function TextSec({secTitle, header, paragraphText, button, image,
             
             <div dir={isEnglish ? "ltr" : "rtl"} className="flex flex-col gap-4 lg:gap-7 lg:w-[50%] xl:w-[45%]  w-full">
                 <Title title={secTitle} bgColor="blue"/>
-                <nav className="flex lg:flex-col xl:flex-row gap-1">
-                    {header?.map((item, index) => <HeaderText key={index} text={item.text} color={item.color}/>)}
-                </nav>
+                {inlineHeader ? (
+                    <p className="font-bold text-lg lg:text-47px md:text-47px text-start">
+                        {header.map((item, index) => (
+                            <span key={index} className={item.color === "blue" ? "bg-gradient-to-r from-[#329CCB] to-[#668DCA] bg-clip-text text-transparent" : undefined}>
+                                {index > 0 && " "}{item.text}
+                            </span>
+                        ))}
+                    </p>
+                ) : (
+                    <nav className="flex lg:flex-col xl:flex-row gap-1">
+                        {header?.map((item, index) => <HeaderText key={index} text={item.text} color={item.color}/>)}
+                    </nav>
+                )}
                 <div className="lg:hidden">
                     <Image className="rounded-[10px]" src={image} alt="image" width={570}/>
                 </div>

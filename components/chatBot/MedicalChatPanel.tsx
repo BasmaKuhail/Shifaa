@@ -156,7 +156,7 @@ export default function MedicalChatPanel({ user, onClose }: Props) {
 
   return (
     <div
-      className="flex h-[34rem] rounded-[30px] max-h-[78vh] flex-col overflow-hidden bg-[#F5F6F8] shadow-[0_16px_36px_rgba(18,51,66,0.16)]"
+      className="flex h-[34rem] rounded-[30px] max-h-[78vh] flex-col overflow-hidden bg-[#F5F6F8] shadow-[0_16px_36px_rgba(18,51,66,0.16)] dark:bg-[#10222c] dark:shadow-[0_16px_36px_rgba(0,0,0,0.4)]"
       dir={isEnglish ? "ltr" : "rtl"}
     >
       <MedicalChatHeader onClose={onClose} />
@@ -168,7 +168,7 @@ export default function MedicalChatPanel({ user, onClose }: Props) {
         onCopyMessage={copyMessage}
       />
 
-      {error && <p className="px-5 pb-2 text-xs text-red">{error}</p>}
+      {error && <p className="px-5 pb-2 text-xs text-red dark:text-[#ff9da5]">{error}</p>}
 
       <MedicalChatComposer
         input={input}

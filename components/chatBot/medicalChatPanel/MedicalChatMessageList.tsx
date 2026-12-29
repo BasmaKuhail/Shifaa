@@ -37,7 +37,7 @@ export default function MedicalChatMessageList({
 
       {isSending && (
         <div className="flex justify-start">
-          <div className="rounded-[10px] rounded-br-[2px] bg-[#DDE1E5] px-4 py-3 text-sm text-[#727272] shadow-sm">
+          <div className="rounded-[10px] rounded-br-[2px] bg-[#DDE1E5] px-4 py-3 text-sm text-[#727272] shadow-sm dark:bg-[#29424e] dark:text-[#b0c0c9]">
             {t("chat.typing")}
           </div>
         </div>

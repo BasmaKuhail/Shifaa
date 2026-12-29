@@ -172,10 +172,10 @@ export default function ChatIconContainer({
               absolute bottom-full left-0 mb-3
               w-[260px] max-w-[calc(100vw-5rem)]
               rounded-normal bg-white px-4 py-3
-              text-start text-inpt leading-6 text-blue-900
+              text-start text-inpt leading-6 text-blue-900 dark:bg-[#29424e] dark:text-[#f1f5f7]
               shadow-[0_12px_30px_rgba(18,51,66,0.16)]
               before:absolute before:bottom-[-7px] before:left-6
-              before:h-4 before:w-4 before:rotate-45 before:bg-white
+              before:h-4 before:w-4 before:rotate-45 before:bg-white dark:before:bg-[#29424e]
             "
             dir={isEnglish ? "ltr" : "rtl"}
           >

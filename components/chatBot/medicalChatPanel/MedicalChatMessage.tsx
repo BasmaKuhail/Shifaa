@@ -26,8 +26,8 @@ export default function MedicalChatMessage({
         dir={getMessageDirection(message.content)}
         className={`max-w-[82%] whitespace-pre-wrap rounded-[10px] px-4 py-3 text-sm leading-6 shadow-sm ${
           isUser
-            ? "rounded-bl-[2px] bg-[#1F6680] text-white"
-            : "rounded-br-[2px] bg-[#DDE1E5] text-[#454545]"
+            ? "rounded-bl-[2px] bg-[#1F6680] text-white dark:bg-[#246b85]"
+            : "rounded-br-[2px] bg-[#DDE1E5] text-[#454545] dark:bg-[#29424e] dark:text-[#f1f5f7]"
         }`}
       >
         {renderMessageContent(message.content)}

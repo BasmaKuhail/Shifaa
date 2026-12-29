@@ -20,21 +20,21 @@ export default function MedicalChatComposer({
   const { t } = useTranslation("common");
   const isEnglish = useRouter().locale === "en";
   return (
-    <form onSubmit={onSubmit} className="bg-white px-4 pb-4 pt-3">
-      <div className="flex items-end gap-2 rounded-[14px] bg-[#EEF1F5] px-4 py-3">
+    <form onSubmit={onSubmit} className="bg-white px-4 pb-4 pt-3 dark:bg-[#182b35]">
+      <div className="flex items-end gap-2 rounded-[14px] bg-[#EEF1F5] px-4 py-3 dark:bg-[#29424e]">
         <textarea
           value={input}
           onChange={(event) => onInputChange(event.target.value)}
           placeholder={t("chat.placeholder")}
           aria-label={t("chat.placeholder")}
           dir="auto"
-          className="max-h-24 min-h-8 flex-1 resize-none bg-transparent text-sm text-[#454545] outline-none placeholder:text-[#727272]"
+          className="max-h-24 min-h-8 flex-1 resize-none bg-transparent text-sm text-[#454545] outline-none placeholder:text-[#727272] dark:text-[#f1f5f7] dark:placeholder:text-[#b0c0c9]"
           rows={1}
         />
         <button
           type="submit"
           disabled={isSending || !input.trim()}
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#31A8D9] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-45 ${isEnglish ? "" : "rotate-180"}`}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#31A8D9] transition hover:bg-white dark:text-[#8bcbe7] dark:hover:bg-[#3c5561] disabled:cursor-not-allowed disabled:opacity-45 ${isEnglish ? "" : "rotate-180"}`}
           aria-label={t("chat.send")}
         >
           <Image

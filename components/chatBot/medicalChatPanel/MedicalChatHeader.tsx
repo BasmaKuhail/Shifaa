@@ -9,7 +9,7 @@ type Props = {
 export default function MedicalChatHeader({ onClose }: Props) {
   const { t } = useTranslation("common");
   return (
-    <div className="shadow-b-[0_16px_36px_rgba(18,51,66,0.16)] flex items-center justify-between bg-gradient-to-r from-[#329CCB] to-[#668DCA] px-6 py-5 text-white rounded-t-[30px]">
+    <div className="shadow-b-[0_16px_36px_rgba(18,51,66,0.16)] flex items-center justify-between bg-gradient-to-r from-[#329CCB] to-[#668DCA] dark:from-[#18536a] dark:to-[#304c78] px-6 py-5 text-white rounded-t-[30px]">
       <div className="flex items-center gap-3">
         <div className="flex items-center justify-center">
           <Image src={chatbotIcon} alt="" width={40} height={40} />
