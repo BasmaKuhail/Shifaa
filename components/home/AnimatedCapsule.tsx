@@ -122,9 +122,9 @@ export default function AnimatedCapsule({
                     <stop offset="0%" stopColor="#CAE5F0" />
                     <stop offset="30%" stopColor="#C4E1ED" />
                     <stop offset="55%" stopColor="#B2D6EA" />
-                    <stop offset="78%" stopColor="#7CCBEF" />
-                    <stop offset="92%" stopColor="#6ABBE6" />
-                    <stop offset="100%" stopColor="#2688E5" />
+                    <stop offset="78%" stopColor="#76BCEB" />
+                    <stop offset="92%" stopColor="#588FD8" />
+                    <stop offset="100%" stopColor="#6659A8" />
                 </radialGradient>
 
                 <radialGradient id={`${prefix}-pearl`} cx="29%" cy="16%" r="89%">
@@ -136,10 +136,10 @@ export default function AnimatedCapsule({
                 </radialGradient>
 
                 <linearGradient id={`${prefix}-glass-back`} x1="0" x2="0.25" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.68" />
-                    <stop offset="42%" stopColor="#e6f4fb" stopOpacity="0.25" />
-                    <stop offset="76%" stopColor="#e1eef4" stopOpacity="0.38" />
-                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0.76" />
+                    <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+                    <stop offset="42%" stopColor="#e6f4fb" stopOpacity="0.55" />
+                    <stop offset="76%" stopColor="#e1eef4" stopOpacity="0.65" />
+                    <stop offset="100%" stopColor="#ffffff" stopOpacity="0.9" />
                 </linearGradient>
 
                 <linearGradient id={`${prefix}-glass-front`} x1="0" x2="0.1" y1="0" y2="1">
@@ -158,12 +158,12 @@ export default function AnimatedCapsule({
                 </linearGradient>
 
                 <linearGradient id={`${prefix}-cap`} x1="0.16" x2="0.72" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#BADCF1" />
-                    <stop offset="13%" stopColor="#B4D8ED" />
-                    <stop offset="33%" stopColor="#ABD4ED" />
-                    <stop offset="66%" stopColor="#A0CEE9" />
-                    <stop offset="87%" stopColor="#7EBBE2" />
-                    <stop offset="100%" stopColor="#BDD8EB" />
+                    <stop offset="0%" stopColor="#AED4EB" />
+                    <stop offset="13%" stopColor="#A5CEE8" />
+                    <stop offset="33%" stopColor="#93C2E3" />
+                    <stop offset="66%" stopColor="#80B4D9" />
+                    <stop offset="87%" stopColor="#569ACA" />
+                    <stop offset="100%" stopColor="#9CC4DF" />
                 </linearGradient>
 
                 <radialGradient id={`${prefix}-cap-light`} cx="68%" cy="3%" r="83%">
@@ -190,7 +190,7 @@ export default function AnimatedCapsule({
             </defs>
 
             {/* Back layer of the transparent capsule */}
-            <g transform="translate(325 228) rotate(-25)">
+            <g transform="translate(325 228) rotate(-17)">
                 <path
                     d={glassBody}
                     fill={`url(#${prefix}-glass-back)`}
@@ -210,7 +210,7 @@ export default function AnimatedCapsule({
             </g>
 
             {/* The opening of the blue cap, behind the floating spheres */}
-            <g transform="translate(465 226) rotate(27)">
+            <g transform="translate(465 226) rotate(32)">
                 <ellipse
                     cx={0}
                     cy={0}
@@ -223,7 +223,7 @@ export default function AnimatedCapsule({
             </g>
 
             {/* Real, independent bubbles constrained inside the glass shell */}
-            <g transform="translate(325 228) rotate(-25)">
+            <g transform="translate(325 228) rotate(-17)">
                 <g clipPath={`url(#${prefix}-inside)`}>
                     {insideBubbles.map((bubble, index) => (
                         <AnimatedBubble
@@ -287,7 +287,7 @@ export default function AnimatedCapsule({
             ))}
 
             {/* Opaque cap occludes any bubbles passing behind its rim */}
-            <g transform="translate(465 226) rotate(27)">
+            <g transform="translate(465 226) rotate(32)">
                 <path
                     d="M 2 -82 H 155 A 82 82 0 0 1 155 82 H 2 Q 15 0 2 -82 Z"
                     fill={`url(#${prefix}-cap)`}

@@ -1,7 +1,5 @@
 import SecondaryHeader from "./secondaryHeader/SecondaryHeader";
 import SearchHome from "./search/Search";
-import Image from "next/image";
-import homeBgImg from "@/public/images/homeBgImg.webp"
 import Title from "./SectionTitle";
 import HeaderText from "./HeaderText";
 import SubHeader from "./SubHeader";
@@ -19,10 +17,7 @@ import whoAreWe from "@/public/images/whoAreWe.jpg"
 import RequestMed from "@/public/images/RequestMed.png"
 import ContatcSec from "./contactForm/ContactFormSec";
 
-import homeHeroImg from "@/public/images/empty.png"
-
-
-import AnimatedCapsule from "./AnimatedCapsule";
+import HeroArtwork from "./HeroArtwork";
 
 import { useRef, type PointerEvent } from "react";
 
@@ -89,22 +84,7 @@ export default function Home (){
                 ref={heroRef}
                 className={`relative w-fit max-w-full lg:w-[45%] lg:max-w-[611px] lg:pt-[50px] ${isEnglish ? "ml-auto scale-x-[-1]" : "mr-auto"}`}
             >
-                {/* Background Image */}
-                <Image
-                    src={homeHeroImg}
-                    alt=""
-                    width={611}
-                    height={500}
-                    className="block h-auto max-w-full"
-                    loading="eager"
-                    fetchPriority="high"
-                />
-
-                
-                <AnimatedCapsule
-                    isHovered={isCapsuleHovered}
-                    className="absolute inset-0 z-[1] h-full w-full pointer-events-none -scale-y-100"
-                />
+                <HeroArtwork isHovered={isCapsuleHovered} mirrored={isEnglish} />
 
             </div>
 
